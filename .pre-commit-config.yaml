@@ -9,4 +9,4 @@ repos:
 
 files:
   glob:
-    - "photofilmstrip/**/*.py"
+    - "**/*.py"

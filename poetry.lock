@@ -960,6 +960,7 @@ python-versions = "*"
 groups = ["gst"]
 markers = "sys_platform == \"win32\""
 files = [
+    {file = "pfs_gi-2.6-cp314-none-win32.whl", hash = "sha256:92095215601a6cb005e2fc08f58d583b5a2ff18d3eae0f03d341a8275b7c2774"},
     {file = "pfs_gi-2.6-cp314-none-win_amd64.whl", hash = "sha256:7dbe6fc22a0840837aa188e90d76c39fe3cc2ea053f9ab80005be7e4445fcd22"},
 ]
 
