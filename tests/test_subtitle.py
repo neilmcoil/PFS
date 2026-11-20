@@ -4,13 +4,10 @@
 # Copyright (C) 2019 Jens Goepfert
 #
 
-import unittest
-
-import os
-import io
-import tempfile
+import pytest
 
 from photofilmstrip.core.Subtitle import SrtParser
+
 
 SRT_DATA = """
 1
@@ -49,34 +46,24 @@ Großstadtrevier
 """
 
 
-class TestSrt(unittest.TestCase):
-
-    def setUp(self):
-        td = tempfile.gettempdir()
-        self.tmpFilename = os.path.join(td, "test.srt")
-
-        tmpFile = io.open(self.tmpFilename, "w", encoding="utf-8", newline="\n")
-        tmpFile.write(SRT_DATA)
-        tmpFile.close()
-
-    def tearDown(self):
-        os.remove(self.tmpFilename)
-
-    def test1(self):
-        sp = SrtParser(self.tmpFilename, 25.0)
-        sp.Parse()
-
-        self.assertEqual(sp.Get(400), "Cooles Auto")
-        self.assertEqual(sp.Get(432), "Cooles Auto")
-
-        self.assertEqual(sp.Get(433), "")
-
-        self.assertEqual(sp.Get(479), "")
-        self.assertNotEqual(sp.Get(480), "Großstadtrevier")
-        self.assertNotEqual(sp.Get(494), "Großstadtrevier")
-        self.assertEqual(sp.Get(495), "Kleine süße Schweine")
+@pytest.fixture
+def srt_file(tmp_path):
+    tmp_file = tmp_path / "test.srt"
+    with open(tmp_file, "w", encoding="utf-8", newline="\n") as f:
+        f.write(SRT_DATA)
+    return str(tmp_file)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test1(srt_file):
+    sp = SrtParser(srt_file, 25.0)
+    sp.Parse()
 
+    assert sp.Get(400) == "Cooles Auto"
+    assert sp.Get(432) == "Cooles Auto"
+
+    assert sp.Get(433) == ""
+
+    assert sp.Get(479) == ""
+    assert sp.Get(480) != "Großstadtrevier"
+    assert sp.Get(494) != "Großstadtrevier"
+    assert sp.Get(495) == "Kleine süße Schweine"

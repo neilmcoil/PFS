@@ -5,50 +5,62 @@
 # Copyright (C) 2018 Jens Goepfert
 #
 
-import unittest
+import pytest
 
 from photofilmstrip.gui.PnlStory import TreeItm
 
 
-class TestGeom(unittest.TestCase):
+@pytest.fixture
+def tree_setup():
+    root = TreeItm()
 
-    def setUp(self):
-        self.root = TreeItm()
+    child1 = TreeItm()
+    child2 = TreeItm()
+    child3 = TreeItm()
 
-        self.child1 = TreeItm()
-        self.child2 = TreeItm()
-        self.child3 = TreeItm()
+    for idx in range(3):
+        child1.Insert(idx, TreeItm())
+        child2.Insert(idx, TreeItm())
+        child3.Insert(idx, TreeItm())
 
-        for idx in range(3):
-            self.child1.Insert(idx, TreeItm())
-            self.child2.Insert(idx, TreeItm())
-            self.child3.Insert(idx, TreeItm())
+    root.Insert(0, child1)
+    root.Insert(1, child2)
+    root.Insert(2, child3)
 
-        self.root.Insert(0, self.child1)
-        self.root.Insert(1, self.child2)
-        self.root.Insert(2, self.child3)
-
-    def testIndex3(self):
-        idx = self.child3.Index()
-        self.assertEqual(idx, 2)
-
-    def testRow1(self):
-        row = self.child1.Row()
-        self.assertEqual(row, 1)
-
-    def testRow2(self):
-        row = self.child2.Row()
-        self.assertEqual(row, 5)
-
-    def testRow3(self):
-        row = self.child3.Row()
-        self.assertEqual(row, 9)
-
-    def testRowLast(self):
-        lastChild = self.child3.GetChildren()[-1]
-        row = lastChild.Row()
-        self.assertEqual(row, 12)
+    return {
+        "root": root,
+        "child1": child1,
+        "child2": child2,
+        "child3": child3,
+    }
 
 
-if __name__ == "__main__":
-    unittest.main()
+def testIndex3(tree_setup):
+    child3 = tree_setup["child3"]
+    idx = child3.Index()
+    assert idx == 2
+
+
+def testRow1(tree_setup):
+    child1 = tree_setup["child1"]
+    row = child1.Row()
+    assert row == 1
+
+
+def testRow2(tree_setup):
+    child2 = tree_setup["child2"]
+    row = child2.Row()
+    assert row == 5
+
+
+def testRow3(tree_setup):
+    child3 = tree_setup["child3"]
+    row = child3.Row()
+    assert row == 9
+
+
+def testRowLast(tree_setup):
+    child3 = tree_setup["child3"]
+    lastChild = child3.GetChildren()[-1]
+    row = lastChild.Row()
+    assert row == 12
