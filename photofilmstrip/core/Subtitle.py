@@ -5,7 +5,6 @@
 # Copyright (C) 2010 Jens Goepfert
 #
 
-import codecs
 import os
 
 
@@ -48,8 +47,7 @@ class SubtitleSrt(object):
         if self.__outFile is None:
             return
         idx = 1
-        fd = codecs.open(self.__outFile + ".srt", 'w', "utf-8", "replace")
-        fd.write(codecs.BOM_UTF8.decode("utf-8"))
+        fd = open(self.__outFile + ".srt", 'w', encoding="utf-8-sig", errors="replace", newline="")
         for pic in pics:
             data = self.__ProcessPic(idx, pic)
             if data is not None:
@@ -75,13 +73,17 @@ class SrtParser(object):
 
     def Parse(self):
         self.__data = []
-        fd = codecs.open(self.__path, 'r', "utf-8")
-        fd.read(len(codecs.BOM_UTF8.decode("utf-8")))
+        fd = open(self.__path, 'r', encoding="utf-8-sig")
         try:
             while 1:
                 lineIdx = fd.readline()
+                if not lineIdx:
+                    break
+                lineIdx = lineIdx.strip()
+                if not lineIdx:
+                    continue
                 try:
-                    _idx = int(lineIdx.strip())
+                    _idx = int(lineIdx)
                 except:
                     break
 
