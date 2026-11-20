@@ -136,37 +136,3 @@ class SrtParser(object):
             if dIdx == idx:
                 return text, start, end - start
         return None, None, None
-
-
-def testWrite():
-    from photofilmstrip.core.Picture import Picture
-    p1 = Picture(None)
-    p1.SetComment("this is my first picture")
-    p1.SetDuration(25)
-
-    p2 = Picture(None)
-    p2.SetComment("this is my second picture")
-    p2.SetDuration(10)
-
-    p3 = Picture(None)
-    p3.SetComment("this is my third picture")
-    p3.SetDuration(20)
-
-    p4 = Picture(None)
-    p4.SetComment("this is my third picture")
-    p4.SetDuration(3740)
-
-    s = SubtitleSrt("output")
-    s.Start([p1, p2, p3, p4])
-
-
-def testRead():
-    stp = SrtParser('output.srt', 25.0)
-
-    for f in range(800):
-        print(f, stp.Get(f))
-
-
-if __name__ == "__main__":
-    testWrite()
-    testRead()

@@ -4,10 +4,10 @@
 # Copyright (C) 2019 Jens Goepfert
 #
 
+import os
 import pytest
-
-from photofilmstrip.core.Subtitle import SrtParser
-
+from photofilmstrip.core.Subtitle import SrtParser, SubtitleSrt
+from photofilmstrip.core.Picture import Picture
 
 SRT_DATA = """
 1
@@ -67,3 +67,59 @@ def test1(srt_file):
     assert sp.Get(480) != "Großstadtrevier"
     assert sp.Get(494) != "Großstadtrevier"
     assert sp.Get(495) == "Kleine süße Schweine"
+
+
+@pytest.fixture
+def srt_file_from_pictures(tmp_path):
+    p1 = Picture(None)
+    p1.SetComment("this is my first picture")
+    p1.SetDuration(25)
+    p1.SetTransitionDuration(0.0)
+
+    p2 = Picture(None)
+    p2.SetComment("this is my second picture")
+    p2.SetDuration(10)
+    p2.SetTransitionDuration(0.0)
+
+    p3 = Picture(None)
+    p3.SetComment("this is my third picture")
+    p3.SetDuration(20)
+    p3.SetTransitionDuration(0.0)
+
+    p4 = Picture(None)
+    p4.SetComment("this is my third picture")
+    p4.SetDuration(3740)
+    p4.SetTransitionDuration(0.0)
+
+    srt_base = str(tmp_path / "output")
+    s = SubtitleSrt(srt_base)
+    s.Start([p1, p2, p3, p4])
+    return str(tmp_path / "output.srt")
+
+
+def test_write_creates_file(tmp_path):
+    p1 = Picture(None)
+    p1.SetComment("test")
+    p1.SetDuration(1)
+    p1.SetTransitionDuration(0.0)
+
+    srt_base = str(tmp_path / "test_output")
+    s = SubtitleSrt(srt_base)
+    s.Start([p1])
+
+    assert os.path.exists(srt_base + ".srt")
+
+
+def test_read_from_generated_file(srt_file_from_pictures):
+    stp = SrtParser(srt_file_from_pictures, 25.0)
+
+    # p1: 0-25s, "this is my first picture"
+    # p2: 25-35s, "this is my second picture"
+    # p3: 35-55s, "this is my third picture"
+    # p4: 55-3795s, "this is my third picture"
+
+    assert stp.Get(0) == "this is my first picture"
+    assert stp.Get(624) == "this is my first picture"
+    assert stp.Get(625) == "this is my first picture"
+    assert stp.Get(626) == "this is my second picture"
+    assert stp.Get(799) == "this is my second picture"
