@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,19 +10,16 @@ import time
 
 import wx
 
-import photofilmstrip.res.cursors as cursors
-
-from photofilmstrip.lib.common.ObserverPattern import Observable, Observer
-
-from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core import PILBackend
+from photofilmstrip.core.Aspect import Aspect
+from photofilmstrip.lib.common.ObserverPattern import Observable, Observer
+from photofilmstrip.res import cursors
 
 EVT_RECT_CHANGED_TYPE = wx.NewEventType()
 EVT_RECT_CHANGED = wx.PyEventBinder(EVT_RECT_CHANGED_TYPE, 1)
 
 
 class RectChangedEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId, rect):
         wx.PyCommandEvent.__init__(self, EVT_RECT_CHANGED_TYPE, wxId)
         self._rect = rect
@@ -40,7 +36,6 @@ class RectChangedEvent(wx.PyCommandEvent):
 
 
 class ImageSectionEditor(wx.Panel, Observer):
-
     BORDER_TOLERANCE = 20
 
     POSITION_INSIDE = 0x01
@@ -52,9 +47,15 @@ class ImageSectionEditor(wx.Panel, Observer):
 
     INFO_TIME_OUT = 2.0
 
-    def __init__(self, parent, id=wx.ID_ANY,
-                 pos=wx.DefaultPosition, size=wx.DefaultSize,
-                 style=0, name='panel'):
+    def __init__(
+        self,
+        parent,
+        id=wx.ID_ANY,
+        pos=wx.DefaultPosition,
+        size=wx.DefaultSize,
+        style=0,
+        name="panel",
+    ):
         wx.Panel.__init__(self, parent, id, pos, size, style, name)
 
         self.SetSizeHints(200, 150)
@@ -136,10 +137,12 @@ class ImageSectionEditor(wx.Panel, Observer):
 
     def __SectRectToClientRect(self):
         left, top = self.__GetBmpTopLeft()
-        sectRect = wx.Rect(left + int(round(self._sectRect.GetLeft() * self._zoom)),
-                           top + int(round(self._sectRect.GetTop() * self._zoom)),
-                           int(round(self._sectRect.GetWidth() * self._zoom)),
-                           int(round(self._sectRect.GetHeight() * self._zoom)))
+        sectRect = wx.Rect(
+            left + int(round(self._sectRect.GetLeft() * self._zoom)),
+            top + int(round(self._sectRect.GetTop() * self._zoom)),
+            int(round(self._sectRect.GetWidth() * self._zoom)),
+            int(round(self._sectRect.GetHeight() * self._zoom)),
+        )
         return sectRect
 
     def __DrawSection(self, dc):
@@ -157,8 +160,18 @@ class ImageSectionEditor(wx.Panel, Observer):
 
         # draw rule of thirds guides
         ss = sectRect.GetSize()
-        dc.DrawRectangle(wx.Rect(sectRect.GetPosition() + wx.Size((0, ss[1] // 3)), wx.Size((ss[0], ss[1] // 3))))
-        dc.DrawRectangle(wx.Rect(sectRect.GetPosition() + wx.Size((ss[0] // 3, 0)), wx.Size((ss[0] // 3, ss[1]))))
+        dc.DrawRectangle(
+            wx.Rect(
+                sectRect.GetPosition() + wx.Size((0, ss[1] // 3)),
+                wx.Size((ss[0], ss[1] // 3)),
+            )
+        )
+        dc.DrawRectangle(
+            wx.Rect(
+                sectRect.GetPosition() + wx.Size((ss[0] // 3, 0)),
+                wx.Size((ss[0] // 3, ss[1])),
+            )
+        )
 
         # draw background
         color = wx.Colour(0, 0, 0, 153)
@@ -172,17 +185,23 @@ class ImageSectionEditor(wx.Panel, Observer):
         left = iRect.x + iRect.GetWidth()
         dc.DrawRectangle(left, top, lWidth, bmpHeight)
         dc.DrawRectangle(iRect.x, top, iRect.GetWidth(), iRect.y - top)
-        dc.DrawRectangle(iRect.x, iRect.y + iRect.GetHeight(),
-                         iRect.GetWidth(),
-                         top + bmpHeight - iRect.GetHeight() - iRect.y)
+        dc.DrawRectangle(
+            iRect.x,
+            iRect.y + iRect.GetHeight(),
+            iRect.GetWidth(),
+            top + bmpHeight - iRect.GetHeight() - iRect.y,
+        )
 
         now = time.time()
         alpha = 255
         if now - self._lastRectUpdate > self.INFO_TIME_OUT // 2:
-            alpha = (1 - ((now - self._lastRectUpdate) - (self.INFO_TIME_OUT // 2)) / (self.INFO_TIME_OUT // 2)) * 255
+            alpha = (
+                1
+                - ((now - self._lastRectUpdate) - (self.INFO_TIME_OUT // 2))
+                / (self.INFO_TIME_OUT // 2)
+            ) * 255
             alpha = int(round(alpha))
-        if alpha < 0:
-            alpha = 0
+        alpha = max(alpha, 0)
         dc.SetTextForeground(wx.Colour(255, 255, 255, alpha))
         font = wx.SystemSettings.GetFont(wx.SYS_SYSTEM_FONT)
         font.SetPointSize(16)
@@ -191,9 +210,11 @@ class ImageSectionEditor(wx.Panel, Observer):
         dc.SetPen(wx.WHITE_PEN)
         dc.SetBrush(wx.TRANSPARENT_BRUSH)
         dc.DrawRectangle(sectRect)
-        dc.DrawLabel("%d, %d - %d x %d" % tuple(self._sectRect),
-                     sectRect,
-                     wx.ALIGN_CENTER_HORIZONTAL | wx.ALIGN_CENTER_VERTICAL)
+        dc.DrawLabel(
+            "%d, %d - %d x %d" % tuple(self._sectRect),
+            sectRect,
+            wx.ALIGN_CENTER_HORIZONTAL | wx.ALIGN_CENTER_VERTICAL,
+        )
 
     def OnPaint(self, event):
         sz = self.GetClientSize()
@@ -218,8 +239,7 @@ class ImageSectionEditor(wx.Panel, Observer):
             # be made (multiple selected images)
             # this rectangle should only be drawn if this windows is set to
             # disabled programmatically and not when a modal dialog is shown
-            dc.SetBrush(wx.Brush(wx.Colour(90, 90, 90, 255),
-                                 wx.HORIZONTAL_HATCH))
+            dc.SetBrush(wx.Brush(wx.Colour(90, 90, 90, 255), wx.HORIZONTAL_HATCH))
             dc.DrawRectangle(0, 0, sz[0], sz[1])
         elif self._imgProxy is not None:
             self.__DrawBitmap(dc)
@@ -236,9 +256,9 @@ class ImageSectionEditor(wx.Panel, Observer):
     def OnInfoTimer(self, event):
         if (time.time() - self._lastRectUpdate) > self.INFO_TIME_OUT:
             self._infoTimer.Stop()
-#        iRect = self.__SectRectToClientRect()
-#        iRect.Inflate((220 - iRect.GetWidth()) / 2, (50 - iRect.GetHeight()) / 2)
-#        self.RefreshRect(iRect)
+        # iRect = self.__SectRectToClientRect()
+        # iRect.Inflate((220 - iRect.GetWidth()) / 2, (50 - iRect.GetHeight()) / 2)
+        # self.RefreshRect(iRect)
         self.Refresh()
         event.Skip()
 
@@ -254,16 +274,28 @@ class ImageSectionEditor(wx.Panel, Observer):
 
         # first Check the Corners
         # topleft
-        if abs(cpx - tlx) < self.BORDER_TOLERANCE and abs(cpy - tly) < self.BORDER_TOLERANCE:
+        if (
+            abs(cpx - tlx) < self.BORDER_TOLERANCE
+            and abs(cpy - tly) < self.BORDER_TOLERANCE
+        ):
             return self.POSITION_TOP | self.POSITION_LEFT
         # topright
-        elif abs(cpx - brx) < self.BORDER_TOLERANCE and abs(cpy - tly) < self.BORDER_TOLERANCE:
+        elif (
+            abs(cpx - brx) < self.BORDER_TOLERANCE
+            and abs(cpy - tly) < self.BORDER_TOLERANCE
+        ):
             return self.POSITION_TOP | self.POSITION_RIGHT
         # bottom left
-        elif abs(cpx - tlx) < self.BORDER_TOLERANCE and abs(cpy - bry) < self.BORDER_TOLERANCE:
+        elif (
+            abs(cpx - tlx) < self.BORDER_TOLERANCE
+            and abs(cpy - bry) < self.BORDER_TOLERANCE
+        ):
             return self.POSITION_BOTTOM | self.POSITION_LEFT
         # bottom right
-        elif abs(cpx - brx) < self.BORDER_TOLERANCE and abs(cpy - bry) < self.BORDER_TOLERANCE:
+        elif (
+            abs(cpx - brx) < self.BORDER_TOLERANCE
+            and abs(cpy - bry) < self.BORDER_TOLERANCE
+        ):
             return self.POSITION_BOTTOM | self.POSITION_RIGHT
 
         # then the Borders
@@ -441,7 +473,6 @@ class ImageSectionEditor(wx.Panel, Observer):
                 self._sectRect.SetY(int(round(ny)))
                 self._sectRect.SetWidth(int(round(width)))
                 self._sectRect.SetHeight(int(round(height)))
-#
             self._SendRectChangedEvent()
 
             self.__UpdateSectRect()
@@ -499,7 +530,12 @@ class ImageSectionEditor(wx.Panel, Observer):
             self._sectRect.SetWidth(width)
             self._sectRect.SetHeight(int(round(width / self.RATIO)))
         elif key == wx.WXK_NUMPAD_MULTIPLY:
-            self._sectRect = wx.Rect(0, 0, self._imgProxy.GetWidth(), int(round(self._imgProxy.GetWidth() / self.RATIO)))
+            self._sectRect = wx.Rect(
+                0,
+                0,
+                self._imgProxy.GetWidth(),
+                int(round(self._imgProxy.GetWidth() / self.RATIO)),
+            )
         elif key == wx.WXK_LEFT:
             if event.ShiftDown():
                 self._sectRect.Offset(-50, 0)
@@ -520,9 +556,9 @@ class ImageSectionEditor(wx.Panel, Observer):
                 self._sectRect.Offset(0, 50)
             else:
                 self._sectRect.Offset(0, 10)
-        elif event.GetModifiers() == wx.MOD_CONTROL and key == ord('C'):
+        elif event.GetModifiers() == wx.MOD_CONTROL and key == ord("C"):
             self.OnCopy(event)
-        elif event.GetModifiers() == wx.MOD_CONTROL and key == ord('V'):
+        elif event.GetModifiers() == wx.MOD_CONTROL and key == ord("V"):
             self.OnPaste(event)
         else:
             event.Skip()
@@ -548,13 +584,11 @@ class ImageSectionEditor(wx.Panel, Observer):
                 height = self._imgProxy.GetHeight()
                 width = int(round(height * self.RATIO))
 
-            if left < 0:
-                left = 0
+            left = max(left, 0)
             if left + width > self._imgProxy.GetWidth():
                 left = self._imgProxy.GetWidth() - width
 
-            if top < 0:
-                top = 0
+            top = max(top, 0)
             if top + height > self._imgProxy.GetHeight():
                 top = self._imgProxy.GetHeight() - height
 
@@ -581,8 +615,12 @@ class ImageSectionEditor(wx.Panel, Observer):
                     if sectData:
                         sectData = sectData[0]
                         try:
-                            rect = wx.Rect(int(sectData[0]), int(sectData[1]),
-                                           int(sectData[2]), int(sectData[3]))
+                            rect = wx.Rect(
+                                int(sectData[0]),
+                                int(sectData[1]),
+                                int(sectData[2]),
+                                int(sectData[3]),
+                            )
                             self._lock = False
                             self.SetSection(rect)
                             self._SendRectChangedEvent(checkImageDimensionLock=True)
@@ -591,7 +629,7 @@ class ImageSectionEditor(wx.Panel, Observer):
             finally:
                 wx.TheClipboard.Close()
 
-# ============================
+    # ============================
 
     def GetSection(self):
         return self._sectRect
@@ -605,7 +643,6 @@ class ImageSectionEditor(wx.Panel, Observer):
 
 
 class ScaleThread(threading.Thread):
-
     def __init__(self, picture, callbackOnDone):
         threading.Thread.__init__(self, name="reload %s" % picture.GetFilename())
         self._picture = picture
@@ -630,7 +667,6 @@ class ScaleThread(threading.Thread):
 
 
 class ImageProxy(Observable):
-
     def __init__(self, imageCache):
         Observable.__init__(self)
         self._curThread = None
@@ -686,4 +722,4 @@ class ImageProxy(Observable):
         return self._curSize
 
     def GetBitmap(self):
-        return  self._wxBmp
+        return self._wxBmp

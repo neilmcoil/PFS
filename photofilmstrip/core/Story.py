@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,12 +6,11 @@
 
 import os
 
-from photofilmstrip.lib.common.ObserverPattern import Observable
 from photofilmstrip.core.Aspect import Aspect
+from photofilmstrip.lib.common.ObserverPattern import Observable
 
 
 class Story(Observable):
-
     def __init__(self, filename=None):
         Observable.__init__(self)
         self.__medias = []

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,11 +8,16 @@ import wx
 
 
 class PyListView(wx.ListView):
-
-    def __init__(self, parent, id,
-                 pos=wx.DefaultPosition, size=wx.DefaultSize,
-                 style=wx.LC_ICON, validator=wx.DefaultValidator,
-                 name=wx.ListCtrlNameStr):
+    def __init__(
+        self,
+        parent,
+        id,
+        pos=wx.DefaultPosition,
+        size=wx.DefaultSize,
+        style=wx.LC_ICON,
+        validator=wx.DefaultValidator,
+        name=wx.ListCtrlNameStr,
+    ):
         wx.ListView.__init__(self, parent, id, pos, size, style, validator, name)
 
         self.__data = {}

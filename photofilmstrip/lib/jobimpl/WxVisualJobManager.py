@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -6,8 +5,8 @@
 import wx
 
 from photofilmstrip.lib.jobimpl.IVisualJobManager import IVisualJobManager
-from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.lib.jobimpl.Job import Job
+from photofilmstrip.lib.jobimpl.JobManager import JobManager
 
 _EVT_REGISTER_JOB_TYPE = wx.NewEventType()
 EVT_REGISTER_JOB = wx.PyEventBinder(_EVT_REGISTER_JOB_TYPE, 1)
@@ -17,7 +16,6 @@ EVT_REMOVE_JOB = wx.PyEventBinder(_EVT_REMOVE_JOB_TYPE, 1)
 
 
 class WxVisualJobManager(IVisualJobManager):
-
     def __init__(self, win=None):
         self.__id = wx.NewIdRef()
         if win is None:
@@ -43,7 +41,6 @@ class WxVisualJobManager(IVisualJobManager):
 
 
 class JobEvent(wx.PyEvent):
-
     def __init__(self, ident, job, evtType):
         wx.PyEvent.__init__(self, ident, evtType)
         assert isinstance(job, Job)

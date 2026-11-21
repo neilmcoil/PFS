@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -7,20 +6,19 @@ import logging
 import queue
 
 from .IJobContext import IJobContext
-from .WorkLoad import WorkLoad
 from .IWorkLoad import IWorkLoad
-from .ResultObject import NoResultObject
 from .JobAbortedException import JobAbortedException
+from .ResultObject import NoResultObject
+from .WorkLoad import WorkLoad
 
 
 class Job(IJobContext):
-    '''
+    """
     A Job implements the JobContext interface and handles the smaller workloads
     in a queue.
-    '''
+    """
 
-    def __init__(self, target=None, args=None, kwargs=None,
-                 groupId="general"):
+    def __init__(self, target=None, args=None, kwargs=None, groupId="general"):
         IJobContext.__init__(self)
         self.__groupId = groupId
 
@@ -114,9 +112,9 @@ class Job(IJobContext):
 
 
 class SingleWorkLoad(WorkLoad):
-    '''
+    """
     A helper class to wrap a simple method call as a Workload.
-    '''
+    """
 
     def __init__(self, job, target, args=None, kwargs=None):
         WorkLoad.__init__(self)
@@ -126,10 +124,10 @@ class SingleWorkLoad(WorkLoad):
             kwargs = {}
 
         assert callable(target), "target must be callable"
-        assert isinstance(args, list) or isinstance(args, tuple), \
-                    "args must be of type list or tuple"
-        assert isinstance(kwargs, dict), \
-                    "kwargs must be of type dict"
+        assert isinstance(args, list) or isinstance(args, tuple), (
+            "args must be of type list or tuple"
+        )
+        assert isinstance(kwargs, dict), "kwargs must be of type dict"
 
         self.__job = job
         self.__target = target

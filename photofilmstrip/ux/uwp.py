@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -13,11 +12,10 @@ import sys
 
 from photofilmstrip.lib.jobimpl.IVisualJobManager import IVisualJobManager
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
-from photofilmstrip.ux.Ux import UxAdapter, Ux, UxPreventStartupSignal
+from photofilmstrip.ux.Ux import Ux, UxAdapter, UxPreventStartupSignal
 
 
 class UwpAdapter(UxAdapter, IVisualJobManager):
-
     def __init__(self, svcClientPath):
         self.svcClientPath = svcClientPath
         self.svcClient = None
@@ -26,8 +24,8 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
         startupinfo = subprocess.STARTUPINFO()
         startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         self.svcClient = subprocess.Popen(
-            [self.svcClientPath], stdin=subprocess.PIPE,
-            startupinfo=startupinfo)
+            [self.svcClientPath], stdin=subprocess.PIPE, startupinfo=startupinfo
+        )
 
         JobManager().AddVisual(self)
 
@@ -35,11 +33,13 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
         if self.svcClient is None:
             return
 
-        logging.getLogger('UwpService').debug("Current Exit-Code %s", self.svcClient.poll())
+        logging.getLogger("UwpService").debug(
+            "Current Exit-Code %s", self.svcClient.poll()
+        )
 
         for line in lines:
             self.svcClient.stdin.write(line.encode("utf-8"))
-            self.svcClient.stdin.write("\r\n".encode("utf-8"))
+            self.svcClient.stdin.write(b"\r\n")
         self.svcClient.stdin.flush()
 
     def OnDestroy(self):
@@ -47,11 +47,11 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
         self.__SendLines(lines)
 
     def ShowToast(self, title, msg, image, launch):
-        lines = ["notify", title, msg, image, "--uwp-open \"" + launch + "\"", "process"]
+        lines = ["notify", title, msg, image, '--uwp-open "' + launch + '"', "process"]
         self.__SendLines(lines)
 
     def LogEvent(self, eventName):
-        lines = ['event', eventName, "process"]
+        lines = ["event", eventName, "process"]
         self.__SendLines(lines)
 
     def RegisterJob(self, job):
@@ -63,9 +63,12 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
         if job.GetGroupId() != "render":
             return
         if not job.IsAborted():
-            self.ShowToast(_("Slideshow created!"), job.GetName(),
-                           job.GetOutputFile(),
-                           job.GetOutputFile())
+            self.ShowToast(
+                _("Slideshow created!"),
+                job.GetName(),
+                job.GetOutputFile(),
+                job.GetOutputFile(),
+            )
 
     def OnStart(self):
         parser = optparse.OptionParser(usage=optparse.SUPPRESS_USAGE)
@@ -75,6 +78,7 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
 
         if options.uwp_open:
             from photofilmstrip.action.ActionOpenFolder import ActionOpenFolder
+
             ActionOpenFolder(options.uwp_open).Execute()
 
             raise UxPreventStartupSignal()
@@ -83,8 +87,7 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
 def ux_init():
     pfsPath = os.path.dirname(sys.argv[0])
     svcClientPath = os.path.join(pfsPath, "..", "UwpBridge", "UwpBridge.exe")
-    logging.getLogger('UwpAdapter').debug(
-        "trying UwpBridge.exe in '%s'", svcClientPath)
+    logging.getLogger("UwpAdapter").debug("trying UwpBridge.exe in '%s'", svcClientPath)
 
     if os.path.isfile(svcClientPath):
         return UwpAdapter(svcClientPath)

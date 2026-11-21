@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -7,7 +6,6 @@ from .IWorkLoad import IWorkLoad
 
 
 class WorkLoad(IWorkLoad):
-
     def __init__(self):
         pass
 

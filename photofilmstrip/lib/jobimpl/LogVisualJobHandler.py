@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -8,7 +7,6 @@ from .LogVisualJobManager import LOGGER
 
 
 class LogVisualJobHandler(IVisualJobHandler):
-
     def OnHandleJobBegin(self, jobContext):
         LOGGER.debug("OnHandleJobBegin %s", jobContext)
 

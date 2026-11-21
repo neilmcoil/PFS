@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -6,25 +5,23 @@
 #
 
 import argparse
-import os, time, logging
+import logging
+import os
+import time
 
 from photofilmstrip import Constants
-
-from photofilmstrip.lib.util import CheckFile
-
-from photofilmstrip.core.Aspect import Aspect
-from photofilmstrip.core.OutputProfile import (
-    GetOutputProfiles, GetMPEGProfiles)
-from photofilmstrip.core.ProjectFile import ProjectFile
-from photofilmstrip.core.Renderers import RENDERERS
-from photofilmstrip.core.renderer.StreamRenderer import StreamRenderer
 from photofilmstrip.action.ActionRender import ActionRender
-from photofilmstrip.lib.jobimpl.JobManager import JobManager
+from photofilmstrip.core.Aspect import Aspect
+from photofilmstrip.core.OutputProfile import GetMPEGProfiles, GetOutputProfiles
+from photofilmstrip.core.ProjectFile import ProjectFile
+from photofilmstrip.core.renderer.StreamRenderer import StreamRenderer
+from photofilmstrip.core.Renderers import RENDERERS
 from photofilmstrip.lib.jobimpl.IVisualJobHandler import IVisualJobHandler
+from photofilmstrip.lib.jobimpl.JobManager import JobManager
+from photofilmstrip.lib.util import CheckFile
 
 
 class CliGui(IVisualJobHandler):
-
     def __init__(self):
         self._maxProgress = 100
         self._curProgress = 0
@@ -37,7 +34,7 @@ class CliGui(IVisualJobHandler):
         chars = chars[:width]
         line = "|%-3d%%%-37s| %s" % (int(percent * 100), chars, self._info)
         line = line[:80]
-        print("%-80s\r" % (line), end=' ')
+        print("%-80s\r" % (line), end=" ")
 
     def OnHandleJobBegin(self, jobContext):
         pass
@@ -47,11 +44,11 @@ class CliGui(IVisualJobHandler):
         self.__Output()
 
     def OnHandleJobUpdate(self, jobContext, fields=None):
-        if 'maxProgress' in fields:
+        if "maxProgress" in fields:
             self._maxProgress = jobContext.GetMaxProgress()
-        if 'progress' in fields:
+        if "progress" in fields:
             self._curProgress = jobContext.GetProgress()
-        if 'info' in fields:
+        if "info" in fields:
             self._info = jobContext.GetInfo()
         self.__Output()
 
@@ -63,10 +60,8 @@ class CliGui(IVisualJobHandler):
         print()
         print("%-20s: %s" % (_("processing project"), project))
         print("%-20s: %s" % (_("using renderer"), rendererClass.GetName()))
-        print("%-20s: %s" % (_("output format"), profile.GetName(
-            withRes=True)))
-        print("%-20s: %1.f" % (_("framerate"),
-                               profile.GetFrameRate().AsFloat()))
+        print("%-20s: %s" % (_("output format"), profile.GetName(withRes=True)))
+        print("%-20s: %1.f" % (_("framerate"), profile.GetFrameRate().AsFloat()))
         print()
 
     def Write(self, text):
@@ -74,7 +69,6 @@ class CliGui(IVisualJobHandler):
 
 
 class DummyGui(IVisualJobHandler):
-
     def Info(self, project, rendererClass, profile):
         pass
 
@@ -92,20 +86,57 @@ def main(showHelp=False):
     parser = argparse.ArgumentParser(prog="%s-cli" % Constants.APP_NAME.lower())
 
     profiles = GetOutputProfiles() + GetMPEGProfiles()
-    profStr = ", ".join(["%d=%s" % (
-        idx,
-        prof.GetName()) for idx, prof in enumerate(profiles)])
+    profStr = ", ".join(
+        ["%d=%s" % (idx, prof.GetName()) for idx, prof in enumerate(profiles)]
+    )
 
-    formatStr = ", ".join(["%d=%s" % (idx, rdr.GetName()) for idx, rdr in enumerate(RENDERERS)])
+    formatStr = ", ".join(
+        ["%d=%s" % (idx, rdr.GetName()) for idx, rdr in enumerate(RENDERERS)]
+    )
 
     parser.add_argument("-p", "--project", help=_("specifies the project file"))
-    parser.add_argument("-o", "--outputpath", help=_("The path where to save the output files. Use - for stdout."), metavar="PATH")
-    parser.add_argument("-t", "--profile", help=profStr + " [default: %(default)s]", default=0, type=int)
-    parser.add_argument("-n", "--videonorm", help=_("Option videonorm is deprecated, use an appropriate profile!"))
-    parser.add_argument("-f", "--format", help=formatStr + " [default: %(default)s]", default=4, type=int)
-    parser.add_argument("-a", "--draft", action="store_true", default=False, help="%s - %s" % (_("enable draft mode"), _("Activate this option to generate a preview of your PhotoFilmStrip. The rendering process will speed up dramatically, but results in lower quality.")))
-    parser.add_argument("-d", "--debug", action="store_true", default=False, help="enable debug logging")
-    parser.add_argument('--version', action='version', version='%(prog)s {version}'.format(version=Constants.APP_VERSION_SUFFIX))
+    parser.add_argument(
+        "-o",
+        "--outputpath",
+        help=_("The path where to save the output files. Use - for stdout."),
+        metavar="PATH",
+    )
+    parser.add_argument(
+        "-t", "--profile", help=profStr + " [default: %(default)s]", default=0, type=int
+    )
+    parser.add_argument(
+        "-n",
+        "--videonorm",
+        help=_("Option videonorm is deprecated, use an appropriate profile!"),
+    )
+    parser.add_argument(
+        "-f",
+        "--format",
+        help=formatStr + " [default: %(default)s]",
+        default=4,
+        type=int,
+    )
+    parser.add_argument(
+        "-a",
+        "--draft",
+        action="store_true",
+        default=False,
+        help="%s - %s"
+        % (
+            _("enable draft mode"),
+            _(
+                "Activate this option to generate a preview of your PhotoFilmStrip. The rendering process will speed up dramatically, but results in lower quality."
+            ),
+        ),
+    )
+    parser.add_argument(
+        "-d", "--debug", action="store_true", default=False, help="enable debug logging"
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {Constants.APP_VERSION_SUFFIX}",
+    )
 
     if showHelp:
         parser.print_help()
@@ -165,7 +196,10 @@ def main(showHelp=False):
         try:
             profile = profile.ToPortraitMode()
         except ValueError:
-            logging.error(_("The selected profile '%s' is not available in portrait mode!") % profile.GetName())
+            logging.error(
+                _("The selected profile '%s' is not available in portrait mode!")
+                % profile.GetName()
+            )
             return 9
 
     ar = ActionRender(project, profile, rendererClass, False, outpath)
@@ -200,5 +234,3 @@ def main(showHelp=False):
     result = resultObj.GetResult()
     if result:
         cliGui.Write(_("all done"))
-#    else:
-#        logging.error(_("Error: %s"), renderEngine.GetErrorMessage())

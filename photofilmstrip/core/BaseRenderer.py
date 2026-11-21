@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,7 +9,6 @@ import logging
 
 
 class MetaBaseRenderer(type):
-
     def __new__(cls, name, bases, dic):
         newBaseRendererClass = type.__new__(cls, name, bases, dic)
         newBaseRendererClass.PROP_VALUES = {}
@@ -18,7 +16,6 @@ class MetaBaseRenderer(type):
 
 
 class BaseRenderer(metaclass=MetaBaseRenderer):
-
     def __init__(self):
         self._outFile = None
         self._profile = None
@@ -80,8 +77,8 @@ class BaseRenderer(metaclass=MetaBaseRenderer):
             except:
                 if warn:
                     self.__class__.Log(
-                           logging.WARN,
-                           "{0} must be of type {1}".format(prop, pyType))
+                        logging.WARNING, f"{prop} must be of type {pyType}"
+                    )
                 value = None
         return value
 
@@ -89,9 +86,9 @@ class BaseRenderer(metaclass=MetaBaseRenderer):
         self._audioFiles = audioFiles
 
     def GetAudioFile(self):
-        '''
+        """
         compatibility
-        '''
+        """
         if self._audioFiles:
             return self._audioFiles[0]
         else:
@@ -107,10 +104,10 @@ class BaseRenderer(metaclass=MetaBaseRenderer):
         return self._profile
 
     def GetFinalizeHandler(self):
-        '''
+        """
         :rtype: ImageDataFinalizeHandler
-        '''
-        return ImageDataFinalizeHandler('JPEG', 95)
+        """
+        return ImageDataFinalizeHandler("JPEG", 95)
 
     def Finalize(self):
         raise NotImplementedError()
@@ -122,14 +119,12 @@ class BaseRenderer(metaclass=MetaBaseRenderer):
         raise NotImplementedError()
 
 
-class FinalizeHandler(object):
-
+class FinalizeHandler:
     def ProcessFinalize(self, pilImg):
         raise NotImplementedError()
 
 
 class ImageDataFinalizeHandler(FinalizeHandler):
-
     def __init__(self, formt, quality=None):
         self._format = formt
         self._quality = quality

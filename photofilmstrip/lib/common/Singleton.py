@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,7 +6,6 @@
 
 
 class SingletonType(type):
-
     def __init__(self, name, bases, dict):
         type.__init__(self, name, bases, dict)
         self.instance = None

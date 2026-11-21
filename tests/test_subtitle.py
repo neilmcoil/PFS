@@ -6,9 +6,11 @@
 
 import codecs
 import os
+
 import pytest
-from photofilmstrip.core.Subtitle import SrtParser, SubtitleSrt
+
 from photofilmstrip.core.Picture import Picture
+from photofilmstrip.core.Subtitle import SrtParser, SubtitleSrt
 
 SRT_DATA = """
 1

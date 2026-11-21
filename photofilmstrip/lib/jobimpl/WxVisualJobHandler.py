@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -21,7 +20,6 @@ EVT_JOB_UIINTERACT = wx.PyEventBinder(_EVT_JOB_UIINTERACT_TYPE, 1)
 
 
 class WxVisualJobHandler(IVisualJobHandler):
-
     def __init__(self, win=None):
         self.__id = wx.NewIdRef()
         if win is None:
@@ -66,7 +64,6 @@ class WxVisualJobHandler(IVisualJobHandler):
 
 
 class ResultEvent(wx.PyEvent):
-
     def __init__(self, ident, resultObj):
         wx.PyEvent.__init__(self, ident, _EVT_JOB_RESULT_TYPE)
         assert isinstance(resultObj, ResultObject)
@@ -80,7 +77,6 @@ class ResultEvent(wx.PyEvent):
 
 
 class UpdateEvent(wx.PyEvent):
-
     KIND_UPDATE = 1
     KIND_BEGIN = 2
     KIND_DONE = 4
@@ -106,7 +102,6 @@ class UpdateEvent(wx.PyEvent):
 
 
 class WxInteractionEvent(wx.PyEvent):
-
     def __init__(self):
         wx.PyEvent.__init__(self, eventType=_EVT_JOB_UIINTERACT_TYPE)
         self._threadEvt = None

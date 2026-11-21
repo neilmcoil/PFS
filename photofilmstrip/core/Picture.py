@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,7 +10,6 @@ from photofilmstrip.lib.common.ObserverPattern import Observable
 
 
 class Picture(Observable):
-
     EFFECT_NONE = 0
     EFFECT_BLACK_WHITE = 1
     EFFECT_SEPIA = 2
@@ -106,7 +104,7 @@ class Picture(Observable):
         if comment == self._comment:
             return
         self._comment = comment
-        self.Notify('comment')
+        self.Notify("comment")
 
     def GetComment(self):
         return self._comment
@@ -115,7 +113,7 @@ class Picture(Observable):
         if effect == self._effect:
             return
         self._effect = effect
-        self.Notify('effect')
+        self.Notify("effect")
         self.Notify("bitmap")
 
     def GetEffect(self):
@@ -149,8 +147,8 @@ class Picture(Observable):
         if transition == self._trans:
             return
         self._trans = transition
-        self.Notify('transition')
-        self.Notify('duration')  # if set to no transition
+        self.Notify("transition")
+        self.Notify("duration")  # if set to no transition
 
     def GetTransition(self):
         return self._trans
@@ -159,7 +157,7 @@ class Picture(Observable):
         if transDur == self._transDur:
             return
         self._transDur = transDur
-        self.Notify('duration')
+        self.Notify("duration")
 
     def GetTransitionDuration(self, rawValue=False):
         if not rawValue and self._trans == Picture.TRANS_NONE:
@@ -183,7 +181,5 @@ class Picture(Observable):
         self.Notify("bitmap")
 
     def GetKey(self):
-        key = "%s:%s:%s" % (self.GetFilename(),
-                            self.GetRotation(),
-                            self.GetEffect())
+        key = "%s:%s:%s" % (self.GetFilename(), self.GetRotation(), self.GetEffect())
         return key

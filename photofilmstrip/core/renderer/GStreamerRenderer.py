@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,24 +6,20 @@
 
 import logging
 import os
+import queue
 import threading
 
-import queue
+from gi.repository import GObject, Gst, Pango
 
-from gi.repository import Gst
-from gi.repository import GObject
-from gi.repository import Pango
-
-from photofilmstrip.core.OutputProfile import OutputProfile
+from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core.BaseRenderer import BaseRenderer
-from photofilmstrip.core.Subtitle import SrtParser
 from photofilmstrip.core.exceptions import RendererException
 from photofilmstrip.core.GMainLoop import GMainLoop
-from photofilmstrip.core.Aspect import Aspect
+from photofilmstrip.core.OutputProfile import OutputProfile
+from photofilmstrip.core.Subtitle import SrtParser
 
 
 class _GStreamerRenderer(BaseRenderer):
-
     def __init__(self):
         BaseRenderer.__init__(self)
         self._Log = _GStreamerRenderer.Log
@@ -56,12 +51,14 @@ class _GStreamerRenderer(BaseRenderer):
         else:
             to = Gst.ElementFactory.find("textoverlay")
             if to is None:
-                _GStreamerRenderer.Log(logging.WARN, "GStreamer element textoverlay not found! Subtitles cannot rendered into video file.")
+                _GStreamerRenderer.Log(
+                    logging.WARNING,
+                    "GStreamer element textoverlay not found! Subtitles cannot rendered into video file.",
+                )
 
     @staticmethod
     def GetProperties():
-        return ["Bitrate",
-                "Subtitle", "SubtitleSettings", "SubtitleLanguage"]
+        return ["Bitrate", "Subtitle", "SubtitleSettings", "SubtitleLanguage"]
 
     @staticmethod
     def GetDefaultProperty(prop):
@@ -77,15 +74,15 @@ class _GStreamerRenderer(BaseRenderer):
         self.resQueue.put(data)
 
     def GetOutputFile(self):
-        outFile = '{0}.{1}'.format(self._outFile, self._GetExtension())
+        outFile = f"{self._outFile}.{self._GetExtension()}"
         return outFile
 
     def __CleanUp(self):
-        '''
+        """
         Waits until the ready event is set and finished the GTK-Mainloop.
         The ready event is set within _GstOnMessage if the end-of-stream event
         was handled.
-        '''
+        """
         if self.ready is None:
             return
 
@@ -125,19 +122,19 @@ class _GStreamerRenderer(BaseRenderer):
             return None
 
     def ProcessAbort(self):
-        '''
+        """
         Called if the user aborts the rendering. Sets the active flag to false
         and waits until everything is cleaned up.
-        '''
+        """
         if self.active:
             self.active = False
 
         self.__CleanUp()
 
     def Prepare(self):
-        '''
+        """
         Build the gstreamer pipeline and all necessary objects and bindings.
-        '''
+        """
         GObject.threads_init()
 
         self.ready = threading.Event()
@@ -154,11 +151,10 @@ class _GStreamerRenderer(BaseRenderer):
 
         if self.GetProfile().IsMPEGProfile():
             caps = Gst.caps_from_string(
-                "image/jpeg,framerate={0},pixel-aspect-ratio={1}".format(
-                    frameRate.AsStr(), Aspect.AsStr(self._aspect)))
+                f"image/jpeg,framerate={frameRate.AsStr()},pixel-aspect-ratio={Aspect.AsStr(self._aspect)}"
+            )
         else:
-            caps = Gst.caps_from_string(
-                "image/jpeg,framerate={0}".format(frameRate.AsStr()))
+            caps = Gst.caps_from_string(f"image/jpeg,framerate={frameRate.AsStr()}")
         videoSrc = Gst.ElementFactory.make("appsrc")
         videoSrc.set_property("block", True)
         videoSrc.set_property("caps", caps)
@@ -181,9 +177,11 @@ class _GStreamerRenderer(BaseRenderer):
         subtitleEnc = None
         if self._GetSubtitleFile():
             self.srtParse = SrtParser(
-                self._GetSubtitleFile(),
-                self.GetProfile().GetFrameRate().AsFloat())
-            if self.GetTypedProperty("Subtitle", str) == "render" and Gst.ElementFactory.find("textoverlay"):
+                self._GetSubtitleFile(), self.GetProfile().GetFrameRate().AsFloat()
+            )
+            if self.GetTypedProperty(
+                "Subtitle", str
+            ) == "render" and Gst.ElementFactory.find("textoverlay"):
                 self.textoverlay = Gst.ElementFactory.make("textoverlay")
                 self.textoverlay.set_property("text", "")
                 self._SetupTextOverlay()
@@ -194,8 +192,7 @@ class _GStreamerRenderer(BaseRenderer):
 
         vcaps = None
         if self.GetProfile().IsMPEGProfile():
-            vcaps = Gst.caps_from_string(
-                "video/x-raw,format=I420")
+            vcaps = Gst.caps_from_string("video/x-raw,format=I420")
 
         # link elements for video stream
         videoSrc.link(jpegDecoder)
@@ -213,8 +210,10 @@ class _GStreamerRenderer(BaseRenderer):
             self.pipeline.add(self.concat)
 
             srcpad = self.concat.get_static_pad("src")
-            srcpad.add_probe(Gst.PadProbeType.BUFFER,  # | Gst.PadProbeType.EVENT_DOWNSTREAM,
-                             self._GstProbeBuffer)
+            srcpad.add_probe(
+                Gst.PadProbeType.BUFFER,  # | Gst.PadProbeType.EVENT_DOWNSTREAM,
+                self._GstProbeBuffer,
+            )
 
             self._GstAddAudioFile(self.GetAudioFiles()[self.idxAudioFile])
 
@@ -297,8 +296,10 @@ class _GStreamerRenderer(BaseRenderer):
 
                 srcPad.link(subPad)
             else:
-                self._Log(logging.WARNING,
-                          "Want to mux subtitle but container does not support it!")
+                self._Log(
+                    logging.WARNING,
+                    "Want to mux subtitle but container does not support it!",
+                )
 
         sink = Gst.ElementFactory.make("filesink")
         sink.set_property("location", self.GetOutputFile())
@@ -318,10 +319,10 @@ class _GStreamerRenderer(BaseRenderer):
         self.ready.clear()
 
     def _GstAddAudioFile(self, audioFile):
-        '''
+        """
         Inserts new elements to refer a new audio file in the gstreamer pipeline.
         :param audioFile: the full path to the audio file
-        '''
+        """
         audioSrc = Gst.ElementFactory.make("filesrc")
         audioSrc.set_property("location", audioFile)
         self.pipeline.add(audioSrc)
@@ -340,24 +341,27 @@ class _GStreamerRenderer(BaseRenderer):
         self.__CleanUp()
 
     def _GetBitrate(self):
-        bitrate = self.GetTypedProperty("Bitrate", int,
-                                        self.GetProfile().GetBitrate())
+        bitrate = self.GetTypedProperty("Bitrate", int, self.GetProfile().GetBitrate())
         if bitrate is None:
             raise RendererException(_("Bitrate must be a number!"))
         return bitrate
 
     def _GstOnMessage(self, bus, msg):  # pylint: disable=unused-argument
-        '''
+        """
         Gstreamer message handler for messages in gstreamer event bus.
         :param bus:
         :param msg:
-        '''
-        self._Log(logging.DEBUG, '_GstOnMessage: %s', msg.type)
+        """
+        self._Log(logging.DEBUG, "_GstOnMessage: %s", msg.type)
 
         if msg.type == Gst.MessageType.ERROR:
             err, debug = msg.parse_error()
-            self._Log(logging.ERROR, "Error received from element %s: %s",
-                          msg.src.get_name(), err)
+            self._Log(
+                logging.ERROR,
+                "Error received from element %s: %s",
+                msg.src.get_name(),
+                err,
+            )
             self._Log(logging.DEBUG, "Debugging information: %s", debug)
 
         elif msg.type == Gst.MessageType.LATENCY:
@@ -366,10 +370,11 @@ class _GStreamerRenderer(BaseRenderer):
         elif msg.type == Gst.MessageType.EOS:
             self.pipeline.set_state(Gst.State.NULL)
             self.ready.set()
-#         return Gst.BusSyncReply.PASS
+
+        # return Gst.BusSyncReply.PASS
 
     def _GstNeedData(self, src, need_bytes):  # pylint: disable=unused-argument
-        '''
+        """
         Gstreamer need-data probe callback to feed the appsrc with image data.
         The image data comes from a queue that is filled from other worker
         threads. If the queue is empty and the finish flag is set send
@@ -378,8 +383,8 @@ class _GStreamerRenderer(BaseRenderer):
         rendered subtitle will be set.
         :param src: GstElement appsrc
         :param need_bytes: unused size
-        '''
-        self._Log(logging.DEBUG, '_GstNeedData: %s', self.idxFrame)
+        """
+        self._Log(logging.DEBUG, "_GstNeedData: %s", self.idxFrame)
 
         pts = self.idxFrame * self.imgDuration
 
@@ -389,21 +394,29 @@ class _GStreamerRenderer(BaseRenderer):
                 result = self.resQueue.get(True, 0.25)
                 break
             except queue.Empty:
-                self._Log(logging.DEBUG, '_GstNeedData: Queue.Empty')
+                self._Log(logging.DEBUG, "_GstNeedData: Queue.Empty")
                 if self.finished:
-                    self._Log(logging.DEBUG, '_GstNeedData: finished, emitting end-of-stream (finalTime %s)', pts)
+                    self._Log(
+                        logging.DEBUG,
+                        "_GstNeedData: finished, emitting end-of-stream (finalTime %s)",
+                        pts,
+                    )
                     self.finalTime = pts
                     src.emit("end-of-stream")
                     return
                 else:
                     continue
         else:
-            self._Log(logging.DEBUG, '_GstNeedData: not active anymore, emitting end-of-stream (finalTime %s)', pts)
+            self._Log(
+                logging.DEBUG,
+                "_GstNeedData: not active anymore, emitting end-of-stream (finalTime %s)",
+                pts,
+            )
             self.finalTime = pts
             src.emit("end-of-stream")
             return
 
-        self._Log(logging.DEBUG, '_GstNeedData: push to buffer (%s)', len(result))
+        self._Log(logging.DEBUG, "_GstNeedData: push to buffer (%s)", len(result))
 
         buf = Gst.Buffer.new_wrapped(result)
         buf.pts = pts
@@ -413,7 +426,7 @@ class _GStreamerRenderer(BaseRenderer):
             return
 
         if self.textoverlay:
-#             self.textoverlay.set_property("text", "Frame: %s" % self.idxFrame)
+            #             self.textoverlay.set_property("text", "Frame: %s" % self.idxFrame)
             subtitle = self.srtParse.Get(self.idxFrame)
             escaped_subtitle = self._GetPangoEscapedSubtitle(subtitle)
 
@@ -434,22 +447,37 @@ class _GStreamerRenderer(BaseRenderer):
 
             text_escaped = GObject.markup_escape_text(text)
             if err.domain != "g-markup-error-quark":  # pylint: disable=no-member
-                self._Log(logging.ERROR, "Unexpected error while parsing subtitle '%s' with pango! Using escaped text '%s'", text, text_escaped)
+                self._Log(
+                    logging.ERROR,
+                    "Unexpected error while parsing subtitle '%s' with pango! Using escaped text '%s'",
+                    text,
+                    text_escaped,
+                )
             else:
-                self._Log(logging.WARNING, "Subtitle '%s' is not well formed pango markup. Using escaped text '%s'", text, text_escaped)
+                self._Log(
+                    logging.WARNING,
+                    "Subtitle '%s' is not well formed pango markup. Using escaped text '%s'",
+                    text,
+                    text_escaped,
+                )
             return text_escaped
 
     def _GstNeedSubtitleData(self, src, need_bytes):  # pylint: disable=unused-argument
-        self._Log(logging.DEBUG,
-                  "_GstNeedSubtitleData: %s, pango=%s",
-                  self.idxSub, self.usePangoSubtitle)
+        self._Log(
+            logging.DEBUG,
+            "_GstNeedSubtitleData: %s, pango=%s",
+            self.idxSub,
+            self.usePangoSubtitle,
+        )
         while 1:
             subtitle, start, duration = self.srtParse.GetByIndex(self.idxSub)
             if start is not None and not subtitle:
                 self._Log(
                     logging.WARNING,
                     "_GstNeedSubtitleData: skipping empty subtitle: %s-%s",
-                    start, duration)
+                    start,
+                    duration,
+                )
                 self.idxSub += 1
             else:
                 break
@@ -458,7 +486,8 @@ class _GStreamerRenderer(BaseRenderer):
             return
         else:
             subtitle = self._GetPangoEscapedSubtitle(
-                subtitle, not self.usePangoSubtitle)
+                subtitle, not self.usePangoSubtitle
+            )
 
             subText = subtitle.encode()
             subBuf = Gst.Buffer.new_allocate(None, len(subText), None)
@@ -470,12 +499,12 @@ class _GStreamerRenderer(BaseRenderer):
         self.idxSub += 1
 
     def _GstPadAddedAudio(self, decodebin, pad):
-        '''
+        """
         Gstreamer pad-added probe callback to attach a new audio file to the
         pipeline.
         :param decodebin: GstElement decodebin (decoder for audio data)
         :param pad: GstPad object
-        '''
+        """
         self._Log(logging.DEBUG, "_GstPadAddedAudio: %s - %s", decodebin, pad)
         caps = pad.get_current_caps()
         compatible_pad = self.concat.get_compatible_pad(pad, caps)
@@ -485,21 +514,30 @@ class _GStreamerRenderer(BaseRenderer):
         self._Log(logging.DEBUG, "_GstNoMorePadsAudio: %s", decodebin)
         self.idxAudioFile += 1
         if self.idxAudioFile < len(self.GetAudioFiles()):
-#             self.pipeline.set_state(Gst.State.PAUSED)
+            # self.pipeline.set_state(Gst.State.PAUSED)
             self._GstAddAudioFile(self.GetAudioFiles()[self.idxAudioFile])
-#             self.pipeline.set_state(Gst.State.PLAYING)
+            # self.pipeline.set_state(Gst.State.PLAYING)
 
     def _GstProbeBuffer(self, srcPad, probeInfo):  # pylint: disable=unused-argument
-        '''
+        """
         Gstreamer pad probe callback to check if the current stream time has
         reached the final time (usually the length of the overall audio stream).
         If final time has reached send eos event (end of stream) to finish the
         pipeline
         :param srcPad: src pad of the muxer
         :param probeInfo: GstPadProbeInfo object
-        '''
+        """
         buf = probeInfo.get_buffer()
-        self._Log(logging.DEBUG, "_GstProbeBuffer: buffer %s", (buf, buf.pts // Gst.MSECOND, self.ptsOffset // Gst.MSECOND, self.finalTime))
+        self._Log(
+            logging.DEBUG,
+            "_GstProbeBuffer: buffer %s",
+            (
+                buf,
+                buf.pts // Gst.MSECOND,
+                self.ptsOffset // Gst.MSECOND,
+                self.finalTime,
+            ),
+        )
         if buf.pts < self.ptsLast:
             self.ptsOffset += self.ptsLast
         self.ptsLast = buf.pts
@@ -551,7 +589,6 @@ class _GStreamerRenderer(BaseRenderer):
 
 
 class MkvX264AC3(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "x264/AC3 (MKV)"
@@ -584,7 +621,10 @@ class MkvX264AC3(_GStreamerRenderer):
     @staticmethod
     def GetProperties():
         return _GStreamerRenderer.GetProperties() + [
-            "SpeedPreset", "Profile", "HardwareEncoding"]
+            "SpeedPreset",
+            "Profile",
+            "HardwareEncoding",
+        ]
 
     def _GetExtension(self):
         return "mkv"
@@ -595,11 +635,13 @@ class MkvX264AC3(_GStreamerRenderer):
 
     def _GetAudioEncoder(self):
         audioEnc = Gst.ElementFactory.make("avenc_ac3")
-#         audioEnc.set_property("bitrate", 192)
+        # audioEnc.set_property("bitrate", 192)
         return audioEnc
 
     def _GetVideoEncoder(self):
-        if self.GetTypedProperty("HardwareEncoding", bool) and Gst.ElementFactory.find("vaapih264enc"):
+        if self.GetTypedProperty("HardwareEncoding", bool) and Gst.ElementFactory.find(
+            "vaapih264enc"
+        ):
             videoEnc = Gst.ElementFactory.make("vaapih264enc")
         else:
             videoEnc = Gst.ElementFactory.make("x264enc")
@@ -613,20 +655,19 @@ class MkvX264AC3(_GStreamerRenderer):
     def _GetVideoEncoderCaps(self):
         profile = self.GetTypedProperty("Profile", str)
         if profile in ("main", "high", "baseline", "constrained-baseline"):
-            caps = Gst.caps_from_string("video/x-h264,profile={}".format(profile))
+            caps = Gst.caps_from_string(f"video/x-h264,profile={profile}")
             return caps
         elif profile:
-            self._Log(logging.WARN,
-                      "value '%s' for profile not supported!",
-                      profile)
+            self._Log(logging.WARNING, "value '%s' for profile not supported!", profile)
         return None
 
     def _GetSubtitleEncoder(self):
         kateEnc = Gst.ElementFactory.make("kateenc")
         if kateEnc:
             kateEnc.set_property("category", "SUB")
-            kateEnc.set_property("language",
-                                 self.GetTypedProperty("SubtitleLanguage", str))
+            kateEnc.set_property(
+                "language", self.GetTypedProperty("SubtitleLanguage", str)
+            )
         return kateEnc
 
     def _GetSubtitleEncoderCaps(self):
@@ -634,7 +675,6 @@ class MkvX264AC3(_GStreamerRenderer):
 
 
 class Mp4X264AAC(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "x264/AAC (MP4)"
@@ -667,7 +707,10 @@ class Mp4X264AAC(_GStreamerRenderer):
     @staticmethod
     def GetProperties():
         return _GStreamerRenderer.GetProperties() + [
-            "SpeedPreset", "Profile", "HardwareEncoding"]
+            "SpeedPreset",
+            "Profile",
+            "HardwareEncoding",
+        ]
 
     def _GetExtension(self):
         return "mp4"
@@ -681,7 +724,9 @@ class Mp4X264AAC(_GStreamerRenderer):
         return audioEnc
 
     def _GetVideoEncoder(self):
-        if self.GetTypedProperty("HardwareEncoding", bool) and Gst.ElementFactory.find("vaapih264enc"):
+        if self.GetTypedProperty("HardwareEncoding", bool) and Gst.ElementFactory.find(
+            "vaapih264enc"
+        ):
             videoEnc = Gst.ElementFactory.make("vaapih264enc")
         else:
             videoEnc = Gst.ElementFactory.make("x264enc")
@@ -694,17 +739,14 @@ class Mp4X264AAC(_GStreamerRenderer):
     def _GetVideoEncoderCaps(self):
         profile = self.GetTypedProperty("Profile", str)
         if profile in ("main", "high", "baseline", "constrained-baseline"):
-            caps = Gst.caps_from_string("video/x-h264,profile={}".format(profile))
+            caps = Gst.caps_from_string(f"video/x-h264,profile={profile}")
             return caps
         elif profile:
-            self._Log(logging.WARN,
-                      "value '%s' for profile not supported!",
-                      profile)
+            self._Log(logging.WARNING, "value '%s' for profile not supported!", profile)
         return None
 
 
 class Mp4X265AAC(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "x265/AAC (MP4)"
@@ -750,7 +792,6 @@ class Mp4X265AAC(_GStreamerRenderer):
 
 
 class OggTheoraVorbis(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "Theora/Vorbis (OGV)"
@@ -791,8 +832,9 @@ class OggTheoraVorbis(_GStreamerRenderer):
         kateEnc = Gst.ElementFactory.make("kateenc")
         if kateEnc:
             kateEnc.set_property("category", "SUB")
-            kateEnc.set_property("language",
-                                 self.GetTypedProperty("SubtitleLanguage", str))
+            kateEnc.set_property(
+                "language", self.GetTypedProperty("SubtitleLanguage", str)
+            )
         return kateEnc
 
     def _GetSubtitleEncoderCaps(self):
@@ -800,7 +842,6 @@ class OggTheoraVorbis(_GStreamerRenderer):
 
 
 class VCDFormat(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "VCD (MPG)"
@@ -849,7 +890,6 @@ class VCDFormat(_GStreamerRenderer):
 
 
 class SVCDFormat(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "SVCD (MPG)"
@@ -901,7 +941,6 @@ class SVCDFormat(_GStreamerRenderer):
 
 
 class DVDFormat(_GStreamerRenderer):
-
     @staticmethod
     def GetName():
         return "DVD (MPG)"
@@ -938,7 +977,10 @@ class DVDFormat(_GStreamerRenderer):
 
     def _GetVideoEncoder(self):
         videoEnc = Gst.ElementFactory.make("avenc_mpeg2video")
-        videoEnc.set_property("video-format", 1 if self.GetProfile().GetVideoNorm() == OutputProfile.PAL else 2)
+        videoEnc.set_property(
+            "video-format",
+            1 if self.GetProfile().GetVideoNorm() == OutputProfile.PAL else 2,
+        )
         videoEnc.set_property("bitrate", self._GetBitrate() * 1000)
         videoEnc.set_property("gop-size", 15)
         return videoEnc

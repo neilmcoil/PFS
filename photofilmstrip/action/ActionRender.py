@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,23 +8,20 @@ import logging
 import os
 
 from photofilmstrip.action.IAction import IAction
-
+from photofilmstrip.core.exceptions import RenderException
+from photofilmstrip.core.GPlayer import GPlayer
+from photofilmstrip.core.RenderEngine import (
+    RenderEngineSlideshow,
+    RenderEngineTimelapse,
+)
+from photofilmstrip.core.Renderers import RENDERERS
+from photofilmstrip.core.RenderJob import RenderJob
 from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.lib.util import CheckFile
-from photofilmstrip.core.Renderers import RENDERERS
-from photofilmstrip.core.RenderEngine import RenderEngineSlideshow, \
-    RenderEngineTimelapse
-from photofilmstrip.core.RenderJob import RenderJob
-from photofilmstrip.core.GPlayer import GPlayer
-from photofilmstrip.core.exceptions import RenderException
 
 
 class ActionRender(IAction):
-
-    def __init__(self, photoFilmStrip,
-                 profile,
-                 rendererClass, draftMode,
-                 outpath=None):
+    def __init__(self, photoFilmStrip, profile, rendererClass, draftMode, outpath=None):
         self.__photoFilmStrip = photoFilmStrip
         self.__profile = profile
         self.__rendererClass = rendererClass
@@ -47,8 +43,7 @@ class ActionRender(IAction):
         if not os.path.isdir(baseDir):
             os.makedirs(baseDir)
 
-        outFile = os.path.join(baseDir,
-                               os.path.basename(os.path.splitext(projFile)[0]))
+        outFile = os.path.join(baseDir, os.path.basename(os.path.splitext(projFile)[0]))
         return outFile
 
     def _SaveSettings(self):
@@ -74,15 +69,19 @@ class ActionRender(IAction):
                     invalidAudioFiles.append(audioFile)
                 else:
                     audioFiles.append(audioFile)
-                    logging.debug("Using audiofile '%s' with length: %s", audioFile, length)
+                    logging.debug(
+                        "Using audiofile '%s' with length: %s", audioFile, length
+                    )
                     audioLength += length
             else:
                 logging.warning("Missing audiofile '%s'!", audioFile)
 
         if len(audioFiles) != len(self.__photoFilmStrip.GetAudioFiles()):
             raise RenderException(
-                _("The following audio files are invalid or missing:") + "\n\n" + "\n".join(
-                    invalidAudioFiles))
+                _("The following audio files are invalid or missing:")
+                + "\n\n"
+                + "\n".join(invalidAudioFiles)
+            )
 
         outFile = self._CheckAndGetOutFile()
 
@@ -98,30 +97,28 @@ class ActionRender(IAction):
             totalLength = int(round((audioLength + 500) / 1000.0))
 
         renderer = self.__rendererClass()
-        renderer.Init(self.__profile,
-                      self.__photoFilmStrip.GetAspect(),
-                      outFile)
+        renderer.Init(self.__profile, self.__photoFilmStrip.GetAspect(), outFile)
 
         renderer.SetAudioFiles(audioFiles)
 
         if self.__photoFilmStrip.GetTimelapse():
             uxEvent = "RenderTimeLapse"
-            renderEngine = RenderEngineTimelapse(self.__profile,
-                                                 self.__photoFilmStrip.GetPictures(),
-                                                 self.__draftMode)
+            renderEngine = RenderEngineTimelapse(
+                self.__profile, self.__photoFilmStrip.GetPictures(), self.__draftMode
+            )
         else:
             uxEvent = "RenderSlideshow"
-            renderEngine = RenderEngineSlideshow(self.__profile,
-                                                 self.__photoFilmStrip.GetPictures(),
-                                                 self.__draftMode,
-                                                 totalLength,
-                                                 self.__photoFilmStrip.GetLoop())
+            renderEngine = RenderEngineSlideshow(
+                self.__profile,
+                self.__photoFilmStrip.GetPictures(),
+                self.__draftMode,
+                totalLength,
+                self.__photoFilmStrip.GetLoop(),
+            )
 
-        name = "%s (%s)" % (self.__photoFilmStrip.GetName(),
-                            self.__profile.GetName())
+        name = "%s (%s)" % (self.__photoFilmStrip.GetName(), self.__profile.GetName())
 
-        self.__renderJob = RenderJob(name, renderer,
-                                     renderEngine.GetTasks())
+        self.__renderJob = RenderJob(name, renderer, renderEngine.GetTasks())
         self.__renderJob.AddUxEvent(uxEvent)
         self.__renderJob.AddUxEvent(self.__profile.GetName())
 

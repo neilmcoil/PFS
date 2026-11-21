@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,7 +6,6 @@
 
 
 class Aspect:
-
     ASPECT_5_4 = "5:4"
     ASPECT_4_3 = "4:3"
     ASPECT_3_2 = "3:2"
@@ -89,6 +87,10 @@ class Aspect:
 
     @classmethod
     def IsPortraitMode(cls, aspect):
-        return aspect in (cls.ASPECT_10_16, cls.ASPECT_9_16,
-                          cls.ASPECT_4_5,
-                          cls.ASPECT_3_4, cls.ASPECT_2_3)
+        return aspect in (
+            cls.ASPECT_10_16,
+            cls.ASPECT_9_16,
+            cls.ASPECT_4_5,
+            cls.ASPECT_3_4,
+            cls.ASPECT_2_3,
+        )

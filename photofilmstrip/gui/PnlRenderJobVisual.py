@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,29 +6,32 @@
 
 import wx
 
-from photofilmstrip.action.WxAction import WxAction
-from photofilmstrip.action.ActionPlayVideo import ActionPlayVideo
 from photofilmstrip.action.ActionOpenFolder import ActionOpenFolder
-from photofilmstrip.lib.jobimpl.PnlJobVisual import PnlJobVisual
+from photofilmstrip.action.ActionPlayVideo import ActionPlayVideo
+from photofilmstrip.action.WxAction import WxAction
 from photofilmstrip.gui.Art import Art
+from photofilmstrip.lib.jobimpl.PnlJobVisual import PnlJobVisual
 
 
 class PnlRenderJobVisual(PnlJobVisual):
-
     def __init__(self, parent, pnlJobManager, jobContext):
         PnlJobVisual.__init__(self, parent, pnlJobManager, jobContext)
 
         self._actPlay = WxAction(
-                _("Play video"),
-                self._PlayVideo,
-                bmp={wx.ART_MENU: Art.GetBitmapBundle('PFS_PLAY', wx.ART_MENU),
-                     wx.ART_TOOLBAR: Art.GetBitmapBundle('PFS_PLAY', wx.ART_TOOLBAR)}
+            _("Play video"),
+            self._PlayVideo,
+            bmp={
+                wx.ART_MENU: Art.GetBitmapBundle("PFS_PLAY", wx.ART_MENU),
+                wx.ART_TOOLBAR: Art.GetBitmapBundle("PFS_PLAY", wx.ART_TOOLBAR),
+            },
         )
         self._actOpenFldr = WxAction(
-                    _("Open folder"),
-                self._OpenFolder,
-                bmp={wx.ART_MENU: Art.GetBitmapBundle('PFS_FOLDER_OPEN', wx.ART_MENU),
-                     wx.ART_TOOLBAR: Art.GetBitmapBundle('PFS_FOLDER_OPEN', wx.ART_TOOLBAR)}
+            _("Open folder"),
+            self._OpenFolder,
+            bmp={
+                wx.ART_MENU: Art.GetBitmapBundle("PFS_FOLDER_OPEN", wx.ART_MENU),
+                wx.ART_TOOLBAR: Art.GetBitmapBundle("PFS_FOLDER_OPEN", wx.ART_TOOLBAR),
+            },
         )
 
     def _OnMenuActions(self, menu):

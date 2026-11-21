@@ -1,5 +1,4 @@
 #!/usr/bin/python
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,29 +7,30 @@
 
 import logging
 import os
-import tempfile
 import sys
+import tempfile
 
+from photofilmstrip import Constants
 from photofilmstrip.AppMixin import AppMixin
 from photofilmstrip.lib.util import StreamToLogger
-from photofilmstrip.ux.Ux import UxService, UxPreventStartupSignal
-from photofilmstrip import Constants
+from photofilmstrip.ux.Ux import UxPreventStartupSignal, UxService
 
 
 class GuiApp(AppMixin):
-
     def _OnStart(self):
         import wx
+
         assert wx.VERSION[0] == 4
 
         UxService.GetInstance().Initialize()
 
         from photofilmstrip.gui.PhotoFilmStripApp import PhotoFilmStripApp
+
         app = PhotoFilmStripApp(0)
         app.MainLoop()
 
     def _GetLogFilename(self):
-        if getattr(sys, 'frozen', None):
+        if getattr(sys, "frozen", None):
             stdOutLogger = StreamToLogger("OUT", logging.INFO)
             stdErrLogger = StreamToLogger("ERR", logging.ERROR)
             sys.stdout = stdOutLogger
@@ -42,8 +42,9 @@ class GuiApp(AppMixin):
 
 
 def main():
-    if os.name == "nt" and not getattr(sys, 'frozen', None):
+    if os.name == "nt" and not getattr(sys, "frozen", None):
         import ctypes
+
         ctypes.windll.shcore.SetProcessDpiAwareness(1)
 
     guiApp = GuiApp()

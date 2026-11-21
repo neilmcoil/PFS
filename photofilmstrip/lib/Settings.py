@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,16 +8,14 @@ import locale
 import logging
 import os
 import tempfile
-
 from configparser import ConfigParser
+
+from photofilmstrip import Constants
 from photofilmstrip.lib.common.Singleton import Singleton
 from photofilmstrip.lib.util import IsPathWritable
 
-from photofilmstrip import Constants
-
 
 class Settings(Singleton):
-
     def __init__(self):
         self.cp = None
 
@@ -30,7 +27,7 @@ class Settings(Singleton):
                 userpath = tempfile.gettempdir()
             setPath = userpath
 
-        self.filename = os.path.join(setPath, '.%s' % Constants.APP_NAME)
+        self.filename = os.path.join(setPath, ".%s" % Constants.APP_NAME)
 
         logging.debug("settings file: %s", self.filename)
 
@@ -54,10 +51,10 @@ class Settings(Singleton):
 
     def Save(self):
         try:
-            fd = open(self.filename, 'w', encoding='utf-8')
+            fd = open(self.filename, "w", encoding="utf-8")
             self.cp.write(fd)
             fd.close()
-        except IOError:
+        except OSError:
             pass
 
     def SetLanguage(self, lang):

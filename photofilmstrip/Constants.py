@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -18,7 +17,7 @@ if getattr(sys, "frozen", False):
 else:
     APP_DIR = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..")
 
-VERSION_SUFFIX = ''
+VERSION_SUFFIX = ""
 try:
     from photofilmstrip._pkgInfo import VERSION  # IGNORE:F0401
 except ImportError:

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,8 +7,7 @@
 import os
 
 
-class SubtitleSrt(object):
-
+class SubtitleSrt:
     def __init__(self, outFile, factor=1.0):
         self.__outFile = outFile
         self.__curTime = 0.0
@@ -33,13 +31,12 @@ class SubtitleSrt(object):
         start = self.__FormatTime(self.__curTime)
         end = self.__FormatTime(self.__curTime + self.__GetPicDuration(pic))
 
-        result = "%(idx)d\n" \
-                 "%(start)s --> %(end)s\n" \
-                 "%(text)s\n" \
-                 "\n" % {'idx': idx,
-                         'start': start,
-                         'end': end,
-                         'text': text}
+        result = "%(idx)d\n%(start)s --> %(end)s\n%(text)s\n\n" % {
+            "idx": idx,
+            "start": start,
+            "end": end,
+            "text": text,
+        }
 
         return result
 
@@ -47,21 +44,27 @@ class SubtitleSrt(object):
         if self.__outFile is None:
             return
         idx = 1
-        fd = open(self.__outFile + ".srt", 'w', encoding="utf-8-sig", errors="replace", newline="")
+        fd = open(
+            self.__outFile + ".srt",
+            "w",
+            encoding="utf-8-sig",
+            errors="replace",
+            newline="",
+        )
         for pic in pics:
             data = self.__ProcessPic(idx, pic)
             if data is not None:
                 idx += 1
                 fd.write(data)
 
-            self.__curTime += self.__GetPicDuration(pic) + \
-                              (pic.GetTransitionDuration() * self.__factor)
+            self.__curTime += self.__GetPicDuration(pic) + (
+                pic.GetTransitionDuration() * self.__factor
+            )
 
         fd.close()
 
 
-class SrtParser(object):
-
+class SrtParser:
     def __init__(self, path, framerate):
         self.__path = path
         self.__framerate = framerate
@@ -73,7 +76,7 @@ class SrtParser(object):
 
     def Parse(self):
         self.__data = []
-        fd = open(self.__path, 'r', encoding="utf-8-sig")
+        fd = open(self.__path, "r", encoding="utf-8-sig")
         try:
             while 1:
                 lineIdx = fd.readline()
@@ -112,13 +115,13 @@ class SrtParser(object):
         return millis
 
     def Get(self, pic):
-        '''
+        """
         Returns the subtitle for the given frame number considering the frame
         rate.
         :param pic: the frame number
         :type pic: int
         :rtype: int
-        '''
+        """
         msec = pic * (1.0 / self.__framerate) * 1000.0
         for start, end, text in self.__data:
             if msec >= start and msec <= end:
@@ -126,14 +129,14 @@ class SrtParser(object):
         return ""
 
     def GetByIndex(self, idx):
-        '''
+        """
         Returns a result tuple with the text, start time and end time for the
         given index. time stamps are in milliseconds
         :param idx: the index in the srt file
         :type idx: int
         :rtype: tuple
         :return: (text, start, end)
-        '''
+        """
         for dIdx, (start, end, text) in enumerate(self.__data):
             if dIdx == idx:
                 return text, start, end - start

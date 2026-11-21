@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,7 +6,6 @@
 
 
 class Observable:
-
     def __init__(self):
         self.__observers = []
 
@@ -27,6 +25,5 @@ class Observable:
 
 
 class Observer:
-
     def ObservableUpdate(self, obj, arg):
         raise NotImplementedError()

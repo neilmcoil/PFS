@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,12 +6,12 @@
 
 import base64
 import glob
-import sys, os
-import unittest
-import zipfile
 import logging
+import os
+import sys
+import zipfile
 
-from setuptools import setup, Command
+from setuptools import Command, setup
 from setuptools.command.build import build
 from setuptools.command.sdist import sdist
 
@@ -27,8 +26,8 @@ except ImportError:
     Sphinx = None
 
 try:
-    from cx_Freeze.command.build_exe import build_exe
     from cx_Freeze import Executable
+    from cx_Freeze.command.build_exe import build_exe
 except ImportError:
     build_exe = None
 
@@ -37,11 +36,10 @@ log = logging.getLogger()
 
 
 class pfs_version_info(Command):
-
     description = "generates _scmInfo.py and _pkgInfo.py in source folder"
 
     user_options = [
-        ('scm-rev=', None, 'The SCM revision'),
+        ("scm-rev=", None, "The SCM revision"),
     ]
 
     sub_commands = []
@@ -60,8 +58,8 @@ class pfs_version_info(Command):
             if os.path.exists(scm_info_path):
                 with open(scm_info_path, "r") as f:
                     content = f.read()
-                    if 'SCM_REV' in content:
-                        self.scm_rev = content.split('=')[1].strip().strip('"\'')
+                    if "SCM_REV" in content:
+                        self.scm_rev = content.split("=")[1].strip().strip("\"'")
                     else:
                         self.scm_rev = "src"
             else:
@@ -76,67 +74,80 @@ class pfs_version_info(Command):
 
 
 class pfs_sdist(sdist):
-
     sub_commands = [
-        ('version_info', lambda x: True),
+        ("version_info", lambda x: True),
     ] + sdist.sub_commands
 
 
 class pfs_docs(Command):
-
     description = "generates sphinx docs"
 
     user_options = [
-        ('config-dir=', 'c', 'Location of the configuration directory'),
-        ('builder=', 'b', 'The builder (or builders) to use.')
+        ("config-dir=", "c", "Location of the configuration directory"),
+        ("builder=", "b", "The builder (or builders) to use."),
     ]
     sub_commands = []
 
     def initialize_options(self):
         self.config_dir = None
-        self.builder = ['html']
+        self.builder = ["html"]
 
     def finalize_options(self):
         pass
 
     def run(self):
-        build = self.get_finalized_command('build')
-        build_dir = os.path.join(os.path.abspath(build.build_base), 'sphinx')
-        doctree_dir = os.path.join(build_dir, 'doctrees')
+        build = self.get_finalized_command("build")
+        build_dir = os.path.join(os.path.abspath(build.build_base), "sphinx")
+        doctree_dir = os.path.join(build_dir, "doctrees")
         self.mkpath(build_dir)
         self.mkpath(doctree_dir)
         version_split = self.distribution.metadata.version.split("-")
         confoverrides = {}
-        confoverrides['project'] = str(self.distribution.metadata.name)
-        confoverrides['version'] = version_split[0]
-        confoverrides['release'] = str(self.distribution.metadata.version)
+        confoverrides["project"] = str(self.distribution.metadata.name)
+        confoverrides["version"] = version_split[0]
+        confoverrides["release"] = str(self.distribution.metadata.version)
 
         for builder in self.builder:
             builder_target_dir = os.path.join(build_dir, builder)
             self.mkpath(builder_target_dir)
 
-            app = Sphinx(self.config_dir, self.config_dir,
-                         builder_target_dir, doctree_dir,
-                         builder, confoverrides)
+            app = Sphinx(
+                self.config_dir,
+                self.config_dir,
+                builder_target_dir,
+                doctree_dir,
+                builder,
+                confoverrides,
+            )
             app.build()
 
-        self.distribution.data_files.extend([
+        self.distribution.data_files.extend(
+            [
                 (os.path.join("share", "doc", "photofilmstrip"), glob.glob("docs/*.*")),
-                (os.path.join("share", "doc", "photofilmstrip", "html"), glob.glob("build/sphinx/html/*.*")),
-                (os.path.join("share", "doc", "photofilmstrip", "html", "_sources"), glob.glob("build/sphinx/html/_sources/*.*")),
-                (os.path.join("share", "doc", "photofilmstrip", "html", "_static"), glob.glob("build/sphinx/html/_static/*.*"))
-        ])
+                (
+                    os.path.join("share", "doc", "photofilmstrip", "html"),
+                    glob.glob("build/sphinx/html/*.*"),
+                ),
+                (
+                    os.path.join("share", "doc", "photofilmstrip", "html", "_sources"),
+                    glob.glob("build/sphinx/html/_sources/*.*"),
+                ),
+                (
+                    os.path.join("share", "doc", "photofilmstrip", "html", "_static"),
+                    glob.glob("build/sphinx/html/_static/*.*"),
+                ),
+            ]
+        )
 
 
 class pfs_build(build):
-
     sub_commands = [
-        ('version_info', lambda x: True),
-        ('build_sphinx', lambda x: True if Sphinx else False),
+        ("version_info", lambda x: True),
+        ("build_sphinx", lambda x: True if Sphinx else False),
     ] + build.sub_commands
 
     user_options = [
-        ('build-exe=', None, 'Location of the configuration directory'),
+        ("build-exe=", None, "Location of the configuration directory"),
     ]
 
     def initialize_options(self):
@@ -157,11 +168,11 @@ class pfs_build(build):
         try:
             from wx.tools.img2py import img2py
         except ImportError:
-            log.warn("Cannot update image resources! Using images.py from source")
+            log.warning("Cannot update image resources! Using images.py from source")
             return
 
         if sys.platform.startswith("linux") and os.getenv("DISPLAY") is None:
-            log.warn("Cannot update image resources! img2py needs X")
+            log.warning("Cannot update image resources! img2py needs X")
             return
 
         imgDir = os.path.abspath(os.path.join("res", "icons"))
@@ -171,79 +182,70 @@ class pfs_build(build):
         target = os.path.join("photofilmstrip", "res", "images.py")
 
         imgResources = (
-                        ("ICON", "photofilmstrip.svg"),
-
-                        ("PROJECT_NEW", "project_new.svg"),
-                        ("PROJECT_OPEN", "project_open.svg"),
-                        ("PROJECT_SAVE", "project_save.svg"),
-                        ("PROJECT_SAVE_D", "project_save_d.svg"),
-                        ("PROJECT_CLOSE", "project_close.svg"),
-                        ("PROJECT_CLOSE_D", "project_close_d.svg"),
-                        ("FOLDER_OPEN", "folder_open.svg"),
-
-                        ("MOTION_START_TO_END", "motion_start_to_end.svg"),
-                        ("MOTION_END_TO_START", "motion_end_to_start.svg"),
-                        ("MOTION_SWAP", "motion_swap.svg"),
-                        ("MOTION_MANUAL", "motion_manual.svg"),
-                        ("MOTION_RANDOM", "motion_random.svg"),
-                        ("MOTION_RANDOM_D", "motion_random_d.svg"),
-                        ("MOTION_CENTER", "motion_center.svg"),
-                        ("MOTION_CENTER_D", "motion_center_d.svg"),
-                        ("LOCK", "lock.svg"),
-                        ("UNLOCK", "unlock.svg"),
-
-                        ("MENU", "menu.svg"),
-                        ("ABORT", "abort.svg"),
-                        ("LIST_REMOVE", "list_remove.svg"),
-
-                        ("RENDER", "render.svg"),
-                        ("RENDER_D", "render_d.svg"),
-                        ("IMPORT_PICTURES", "import_pictures.svg"),
-                        ("IMPORT_PICTURES_D", "import_pictures_d.svg"),
-                        ("JOB_QUEUE", "job_queue.svg"),
-                        ("JOB_QUEUE_D", "job_queue_d.svg"),
-
-                        ("IMAGE_ROTATION_LEFT", "image_rotation_left.svg"),
-                        ("IMAGE_ROTATION_LEFT_D", "image_rotation_left_d.svg"),
-                        ("IMAGE_ROTATION_RIGHT", "image_rotation_right.svg"),
-                        ("IMAGE_ROTATION_RIGHT_D", "image_rotation_right_d.svg"),
-                        ("IMAGE_MOVING_LEFT", "image_moving_left.svg"),
-                        ("IMAGE_MOVING_LEFT_D", "image_moving_left_d.svg"),
-                        ("IMAGE_MOVING_RIGHT", "image_moving_right.svg"),
-                        ("IMAGE_MOVING_RIGHT_D", "image_moving_right_d.svg"),
-                        ("IMAGE_REMOVE", "image_remove.svg"),
-                        ("IMAGE_REMOVE_D", "image_remove_d.svg"),
-
-                        ("MUSIC", "music.svg"),
-                        ("MUSIC_DURATION", "music_duration.svg"),
-                        ("PLAY", "play.svg"),
-                        ("PLAY_PAUSE", "play_pause.svg"),
-                        ("PLAY_PAUSE_d", "play_pause_d.svg"),
-                        ("ARROW_UP", "arrow_up.svg"),
-                        ("ARROW_UP_D", "arrow_up_d.svg"),
-                        ("ARROW_DOWN", "arrow_down.svg"),
-                        ("ARROW_DOWN_D", "arrow_down_d.svg"),
-                        ("REMOVE", "remove.svg"),
-                        ("REMOVE_D", "remove_d.svg"),
-                        ("VIDEO_FORMAT", "video_format.svg"),
-
-                        ("ADD", "add.svg"),
-                        ("ALERT", "alert.svg"),
-                        ("PROPERTIES", "properties.svg"),
-                        ("EXIT", "exit.svg"),
-                        ("HELP", "help.svg"),
-                        ("ABOUT", "about.svg"),
-
-                        ("FILMSTRIP", "filmstrip.png"),
-                        ("DIA", "dia.svg"),
-                        ("DIA_S", "dia_s.svg"),
-
-                       )
+            ("ICON", "photofilmstrip.svg"),
+            ("PROJECT_NEW", "project_new.svg"),
+            ("PROJECT_OPEN", "project_open.svg"),
+            ("PROJECT_SAVE", "project_save.svg"),
+            ("PROJECT_SAVE_D", "project_save_d.svg"),
+            ("PROJECT_CLOSE", "project_close.svg"),
+            ("PROJECT_CLOSE_D", "project_close_d.svg"),
+            ("FOLDER_OPEN", "folder_open.svg"),
+            ("MOTION_START_TO_END", "motion_start_to_end.svg"),
+            ("MOTION_END_TO_START", "motion_end_to_start.svg"),
+            ("MOTION_SWAP", "motion_swap.svg"),
+            ("MOTION_MANUAL", "motion_manual.svg"),
+            ("MOTION_RANDOM", "motion_random.svg"),
+            ("MOTION_RANDOM_D", "motion_random_d.svg"),
+            ("MOTION_CENTER", "motion_center.svg"),
+            ("MOTION_CENTER_D", "motion_center_d.svg"),
+            ("LOCK", "lock.svg"),
+            ("UNLOCK", "unlock.svg"),
+            ("MENU", "menu.svg"),
+            ("ABORT", "abort.svg"),
+            ("LIST_REMOVE", "list_remove.svg"),
+            ("RENDER", "render.svg"),
+            ("RENDER_D", "render_d.svg"),
+            ("IMPORT_PICTURES", "import_pictures.svg"),
+            ("IMPORT_PICTURES_D", "import_pictures_d.svg"),
+            ("JOB_QUEUE", "job_queue.svg"),
+            ("JOB_QUEUE_D", "job_queue_d.svg"),
+            ("IMAGE_ROTATION_LEFT", "image_rotation_left.svg"),
+            ("IMAGE_ROTATION_LEFT_D", "image_rotation_left_d.svg"),
+            ("IMAGE_ROTATION_RIGHT", "image_rotation_right.svg"),
+            ("IMAGE_ROTATION_RIGHT_D", "image_rotation_right_d.svg"),
+            ("IMAGE_MOVING_LEFT", "image_moving_left.svg"),
+            ("IMAGE_MOVING_LEFT_D", "image_moving_left_d.svg"),
+            ("IMAGE_MOVING_RIGHT", "image_moving_right.svg"),
+            ("IMAGE_MOVING_RIGHT_D", "image_moving_right_d.svg"),
+            ("IMAGE_REMOVE", "image_remove.svg"),
+            ("IMAGE_REMOVE_D", "image_remove_d.svg"),
+            ("MUSIC", "music.svg"),
+            ("MUSIC_DURATION", "music_duration.svg"),
+            ("PLAY", "play.svg"),
+            ("PLAY_PAUSE", "play_pause.svg"),
+            ("PLAY_PAUSE_d", "play_pause_d.svg"),
+            ("ARROW_UP", "arrow_up.svg"),
+            ("ARROW_UP_D", "arrow_up_d.svg"),
+            ("ARROW_DOWN", "arrow_down.svg"),
+            ("ARROW_DOWN_D", "arrow_down_d.svg"),
+            ("REMOVE", "remove.svg"),
+            ("REMOVE_D", "remove_d.svg"),
+            ("VIDEO_FORMAT", "video_format.svg"),
+            ("ADD", "add.svg"),
+            ("ALERT", "alert.svg"),
+            ("PROPERTIES", "properties.svg"),
+            ("EXIT", "exit.svg"),
+            ("HELP", "help.svg"),
+            ("ABOUT", "about.svg"),
+            ("FILMSTRIP", "filmstrip.png"),
+            ("DIA", "dia.svg"),
+            ("DIA_S", "dia_s.svg"),
+        )
 
         for idx, (imgName, imgFile) in enumerate(imgResources):
-            file2py(os.path.join(imgDir, imgFile),
-                    target, append=idx > 0,
-                    resName=imgName)
+            file2py(
+                os.path.join(imgDir, imgFile), target, append=idx > 0, resName=imgName
+            )
 
     def _make_locale(self):
         app_name = self.distribution.metadata.name
@@ -263,22 +265,19 @@ class pfs_build(build):
                         moFd.write(msgfmt.getAsFile().getbuffer())
 
                 targetPath = os.path.join("share", "locale", lang, "LC_MESSAGES")
-                self.distribution.data_files.append(
-                    (targetPath, (moFile,))
-                )
+                self.distribution.data_files.append((targetPath, (moFile,)))
 
 
 class pfs_exe(Command):
-
     description = "create an executable dist for MS Windows (py2exe)"
 
     user_options = [
-        ('target-dir=', 't', 'target directory'),
+        ("target-dir=", "t", "target directory"),
     ]
     sub_commands = [
-        ('build', lambda x: True),
-        ('build_exe', lambda x: True if build_exe else False)
-                   ]
+        ("build", lambda x: True),
+        ("build_exe", lambda x: True if build_exe else False),
+    ]
 
     def initialize_options(self):
         self.target_dir = os.path.join("build", "dist")
@@ -287,26 +286,32 @@ class pfs_exe(Command):
         self.mkpath(self.target_dir)
 
     def run(self):
-        build_exe = self.get_finalized_command('build_exe')
+        build_exe = self.get_finalized_command("build_exe")
         build_exe.build_exe = self.target_dir
 
         app_name = self.distribution.metadata.name
 
         self.distribution.executables = [
-                 Executable(os.path.join("photofilmstrip", "GUI.py"),
-                            base="gui",
-                            init_script=os.path.join(os.path.dirname(__file__), "windows", "cx_init_pygi.py"),
-                            target_name=app_name + ".exe",
-                            icon=os.path.join("res", "icon", "photofilmstrip.ico")
-                            )
+            Executable(
+                os.path.join("photofilmstrip", "GUI.py"),
+                base="gui",
+                init_script=os.path.join(
+                    os.path.dirname(__file__), "windows", "cx_init_pygi.py"
+                ),
+                target_name=app_name + ".exe",
+                icon=os.path.join("res", "icon", "photofilmstrip.ico"),
+            )
         ]
         self.distribution.executables[0]._manifest = MANIFEST_TEMPLATE.encode("utf-8")
         self.distribution.executables.append(
-                 Executable(os.path.join("photofilmstrip", "CLI.py"),
-                            init_script=os.path.join(os.path.dirname(__file__), "windows", "cx_init_pygi.py"),
-                            target_name=app_name + "-cli.exe",
-                            icon=os.path.join("res", "icon", "photofilmstrip.ico")
-                            )
+            Executable(
+                os.path.join("photofilmstrip", "CLI.py"),
+                init_script=os.path.join(
+                    os.path.dirname(__file__), "windows", "cx_init_pygi.py"
+                ),
+                target_name=app_name + "-cli.exe",
+                icon=os.path.join("res", "icon", "photofilmstrip.ico"),
+            )
         )
 
         # Run all sub-commands (at least those that need to be run)
@@ -326,22 +331,23 @@ class pfs_exe(Command):
         targetDir = self.target_dir
         dllDirGnome = os.path.join(site_packages, "gst-dist")
         for dll in glob.glob(os.path.join(dllDirGnome, "bin", "*")):
-            self.copy_file(os.path.join(dllDirGnome, "bin", dll),
-                           os.path.join(targetDir, os.path.basename(dll)))
+            self.copy_file(
+                os.path.join(dllDirGnome, "bin", dll),
+                os.path.join(targetDir, os.path.basename(dll)),
+            )
 
         for subFolder in ("etc", "share", "lib"):
             targetDir = os.path.join(self.target_dir, subFolder)
-            self.copy_tree(os.path.join(dllDirGnome, subFolder),
-                           targetDir)
+            self.copy_tree(os.path.join(dllDirGnome, subFolder), targetDir)
 
 
 class pfs_win_portable(Command):
-
     description = "create a portable executable for MS Windows"
 
     user_options = []
-    sub_commands = [('bdist_win', lambda x: True),
-                   ]
+    sub_commands = [
+        ("bdist_win", lambda x: True),
+    ]
 
     def initialize_options(self):
         pass
@@ -356,7 +362,7 @@ class pfs_win_portable(Command):
 
         ver = self.distribution.metadata.version
 
-        is64Bit = sys.maxsize > 2 ** 32
+        is64Bit = sys.maxsize > 2**32
         if is64Bit:
             bitSuffix = "win64"
         else:
@@ -366,10 +372,12 @@ class pfs_win_portable(Command):
         if not os.path.exists("release"):
             os.makedirs("release")
 
-        Zip(os.path.join("dist", "photofilmstrip-{0}-{1}.zip".format(ver, bitSuffix)),
+        Zip(
+            os.path.join("dist", f"photofilmstrip-{ver}-{bitSuffix}.zip"),
             "build/dist",
-#            virtualFolder="PhotoFilmStrip-%s" % ver,
-            stripFolders=2)
+            # virtualFolder="PhotoFilmStrip-%s" % ver,
+            stripFolders=2,
+        )
         log.info("    done.")
 
 
@@ -436,7 +444,7 @@ def file2py(source, python_file, append, resName):
     while data:
         part = data[:72]
         data = data[72:]
-        output = '    %s' % part
+        output = "    %s" % part
         if not data:
             output += ")"
         lines.append(output)
@@ -445,7 +453,9 @@ def file2py(source, python_file, append, resName):
     mode = "a" if append else "w"
     with open(python_file, mode) as out:
         if not append:
-            out.write("# This file was generated by %s\n#\n" % os.path.basename(sys.argv[0]))
+            out.write(
+                "# This file was generated by %s\n#\n" % os.path.basename(sys.argv[0])
+            )
             out.write("catalog = {}\n")
             out.write("index = []\n\n")
 
@@ -490,90 +500,105 @@ else:
             icons = []
             for icon in glob.glob(os.path.join(category, "*")):
                 icons.append(icon)
-                platform_data.append(("share/icons/hicolor/%s/%s" % \
-                                      (os.path.basename(size), \
-                                       os.path.basename(category)), \
-                                       icons))
+                platform_data.append(
+                    (
+                        "share/icons/hicolor/%s/%s"
+                        % (os.path.basename(size), os.path.basename(category)),
+                        icons,
+                    )
+                )
 
 setup(
     cmdclass={
-                "sdist": pfs_sdist,
-                "build": pfs_build,
-                "bdist_win": pfs_exe,
-                "bdist_winport": pfs_win_portable,
-                "version_info": pfs_version_info,
-                'build_sphinx': pfs_docs,
-                "build_exe": build_exe,
-              },
+        "sdist": pfs_sdist,
+        "build": pfs_build,
+        "bdist_win": pfs_exe,
+        "bdist_winport": pfs_win_portable,
+        "version_info": pfs_version_info,
+        "build_sphinx": pfs_docs,
+        "build_exe": build_exe,
+    },
     verbose=False,
-    options={"build_exe": {
-#                          "bundle_files":1,
-                          "optimize": 2,
-                          "include_msvcr": False,
-                          "packages": ["gi", "photofilmstrip"],
-                          "includes": ["gi",
-                                       "PIL.Image",
-                                       "PIL.BlpImagePlugin",
-                                       "PIL.BmpImagePlugin",
-                                       "PIL.BufrStubImagePlugin",
-                                       "PIL.CurImagePlugin",
-                                       "PIL.DcxImagePlugin",
-                                       "PIL.DdsImagePlugin",
-                                       "PIL.EpsImagePlugin",
-                                       "PIL.FitsImagePlugin",
-                                       "PIL.FliImagePlugin",
-                                       "PIL.FpxImagePlugin",
-                                       "PIL.FtexImagePlugin",
-                                       "PIL.GbrImagePlugin",
-                                       "PIL.GifImagePlugin",
-                                       "PIL.GribStubImagePlugin",
-                                       "PIL.Hdf5StubImagePlugin",
-                                       "PIL.IcnsImagePlugin",
-                                       "PIL.IcoImagePlugin",
-                                       "PIL.ImImagePlugin",
-                                       "PIL.ImtImagePlugin",
-                                       "PIL.IptcImagePlugin",
-                                       "PIL.JpegImagePlugin",
-                                       "PIL.Jpeg2KImagePlugin",
-                                       "PIL.McIdasImagePlugin",
-                                       "PIL.MicImagePlugin",
-                                       "PIL.MpegImagePlugin",
-                                       "PIL.MpoImagePlugin",
-                                       "PIL.MspImagePlugin",
-                                       "PIL.PalmImagePlugin",
-                                       "PIL.PcdImagePlugin",
-                                       "PIL.PcxImagePlugin",
-                                       "PIL.PdfImagePlugin",
-                                       "PIL.PixarImagePlugin",
-                                       "PIL.PngImagePlugin",
-                                       "PIL.PpmImagePlugin",
-                                       "PIL.PsdImagePlugin",
-                                       "PIL.QoiImagePlugin",
-                                       "PIL.SgiImagePlugin",
-                                       "PIL.SpiderImagePlugin",
-                                       "PIL.SunImagePlugin",
-                                       "PIL.TgaImagePlugin",
-                                       "PIL.TiffImagePlugin",
-                                       "PIL.WebPImagePlugin",
-                                       "PIL.WmfImagePlugin",
-                                       "PIL.XbmImagePlugin",
-                                       "PIL.XpmImagePlugin",
-                                       "PIL.XVThumbImagePlugin",
-                                       ],
-                          "excludes": ["Tkconstants", "tkinter", "tcl",
-                                       "PIL._imagingtk", "PIL.ImageTk",
-                                       "_ssl", "numpy"]
-                          },
-               "sdist": {"formats": ["gztar"]},
-               'build_sphinx': {"config_dir": 'docs/help',
-                                "builder": ["html"]}
+    options={
+        "build_exe": {
+            #                          "bundle_files":1,
+            "optimize": 2,
+            "include_msvcr": False,
+            "packages": ["gi", "photofilmstrip"],
+            "includes": [
+                "gi",
+                "PIL.Image",
+                "PIL.BlpImagePlugin",
+                "PIL.BmpImagePlugin",
+                "PIL.BufrStubImagePlugin",
+                "PIL.CurImagePlugin",
+                "PIL.DcxImagePlugin",
+                "PIL.DdsImagePlugin",
+                "PIL.EpsImagePlugin",
+                "PIL.FitsImagePlugin",
+                "PIL.FliImagePlugin",
+                "PIL.FpxImagePlugin",
+                "PIL.FtexImagePlugin",
+                "PIL.GbrImagePlugin",
+                "PIL.GifImagePlugin",
+                "PIL.GribStubImagePlugin",
+                "PIL.Hdf5StubImagePlugin",
+                "PIL.IcnsImagePlugin",
+                "PIL.IcoImagePlugin",
+                "PIL.ImImagePlugin",
+                "PIL.ImtImagePlugin",
+                "PIL.IptcImagePlugin",
+                "PIL.JpegImagePlugin",
+                "PIL.Jpeg2KImagePlugin",
+                "PIL.McIdasImagePlugin",
+                "PIL.MicImagePlugin",
+                "PIL.MpegImagePlugin",
+                "PIL.MpoImagePlugin",
+                "PIL.MspImagePlugin",
+                "PIL.PalmImagePlugin",
+                "PIL.PcdImagePlugin",
+                "PIL.PcxImagePlugin",
+                "PIL.PdfImagePlugin",
+                "PIL.PixarImagePlugin",
+                "PIL.PngImagePlugin",
+                "PIL.PpmImagePlugin",
+                "PIL.PsdImagePlugin",
+                "PIL.QoiImagePlugin",
+                "PIL.SgiImagePlugin",
+                "PIL.SpiderImagePlugin",
+                "PIL.SunImagePlugin",
+                "PIL.TgaImagePlugin",
+                "PIL.TiffImagePlugin",
+                "PIL.WebPImagePlugin",
+                "PIL.WmfImagePlugin",
+                "PIL.XbmImagePlugin",
+                "PIL.XpmImagePlugin",
+                "PIL.XVThumbImagePlugin",
+            ],
+            "excludes": [
+                "Tkconstants",
+                "tkinter",
+                "tcl",
+                "PIL._imagingtk",
+                "PIL.ImageTk",
+                "_ssl",
+                "numpy",
+            ],
+        },
+        "sdist": {"formats": ["gztar"]},
+        "build_sphinx": {"config_dir": "docs/help", "builder": ["html"]},
     },
     data_files=[
-                (os.path.join("share", "doc", "photofilmstrip"), glob.glob("docs/*.*")),
-                (os.path.join("share", "photofilmstrip", "audio"), glob.glob("data/audio/*.mp3")),
-    ] + platform_data,
+        (os.path.join("share", "doc", "photofilmstrip"), glob.glob("docs/*.*")),
+        (
+            os.path.join("share", "photofilmstrip", "audio"),
+            glob.glob("data/audio/*.mp3"),
+        ),
+    ]
+    + platform_data,
     scripts=[
-             "scripts/photofilmstrip",
-             "scripts/photofilmstrip-cli",
-    ] + platform_scripts,
+        "scripts/photofilmstrip",
+        "scripts/photofilmstrip-cli",
+    ]
+    + platform_scripts,
 )

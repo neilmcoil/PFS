@@ -1,16 +1,15 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
 
 
 class IJobContext:
-    '''
+    """
     The JobContext interface handles the processing of a long running job.
     A Job can contain of multiple tasks (smaller workloads) that may processed
     on different worker threads. The JobContext belongs to a group that decides
     on which workers the workloads are processed.
-    '''
+    """
 
     def GetGroupId(self):
         raise NotImplementedError
@@ -53,6 +52,5 @@ class IJobContext:
 
 
 class IWorker:
-
     def GetContextGroupId(self):
         raise NotImplementedError()

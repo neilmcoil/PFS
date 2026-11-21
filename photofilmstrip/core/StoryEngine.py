@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,16 +10,14 @@ import re
 import threading
 import time
 
-from gi.repository import Gst, GES
-from gi.repository import GstPbutils
+from gi.repository import GES, Gst, GstPbutils
 
 from photofilmstrip.core.geom import Rect
-from photofilmstrip.core.Media import MediaOrientation, MediaAudioLevel
 from photofilmstrip.core.GMainLoop import GMainLoop
+from photofilmstrip.core.Media import MediaAudioLevel, MediaOrientation
 
 
-class StoryEngine(object):
-
+class StoryEngine:
     TRANSITION_DURATION = None  # Gst.SECOND * 1
 
     def _Log(self, lvl, msg, *args):
@@ -86,7 +83,8 @@ class StoryEngine(object):
         self.job.SetInfo(_("Rendering in progress..."))
 
         self.posPoller = PositionPoller(
-            self.job, self.pipeline, self.timeline.get_duration())
+            self.job, self.pipeline, self.timeline.get_duration()
+        )
         self.posPoller.start()
 
         self.pipeline.set_state(Gst.State.PLAYING)
@@ -105,10 +103,13 @@ class StoryEngine(object):
         factory = gst_element.get_factory()
         for propname, value in self.encoderSettings.items():
             if factory and factory.get_name() == "x264enc":
-                self._Log(logging.DEBUG, "Current value for property %s: %s",
-                          propname, gst_element.get_property(propname))
-                self._Log(logging.DEBUG, "Setting %s to %s",
-                          propname, value)
+                self._Log(
+                    logging.DEBUG,
+                    "Current value for property %s: %s",
+                    propname,
+                    gst_element.get_property(propname),
+                )
+                self._Log(logging.DEBUG, "Setting %s to %s", propname, value)
                 gst_element.set_property(propname, value)
 
     def _CreateGesElements(self):
@@ -184,36 +185,36 @@ class StoryEngine(object):
     def _GesGetSrcCaps(self, profile, full=False):
         factories = Gst.ElementFactory.find(profile)
         if not factories:
-            self._Log(
-                logging.ERROR,
-                "Could not find any element with name %s",
-                profile)
+            self._Log(logging.ERROR, "Could not find any element with name %s", profile)
             return
 
         for pad_template in factories.get_static_pad_templates():
             if pad_template.direction == Gst.PadDirection.SRC:
                 caps = Gst.caps_from_string(pad_template.get_caps().to_string())
                 return caps
-#                 else:
-#                     return caps.split(",")[0]
+            # else:
+            #     return caps.split(",")[0]
         return None
 
     def _GesMakeEncodingProfile(self):
         caps = self._GesGetSrcCaps(self.gstElements[0])
         profile = GstPbutils.EncodingContainerProfile.new(
-            "photofilmstrip", None, caps, None)
+            "photofilmstrip", None, caps, None
+        )
         profile.set_preset_name(self.gstElements[0])
 
         caps = self._GesGetSrcCaps(self.gstElements[1])
         stream = GstPbutils.EncodingVideoProfile.new(
-            caps, None, Gst.Caps("video/x-raw"), 0)
+            caps, None, Gst.Caps("video/x-raw"), 0
+        )
         stream.set_enabled(1)
         stream.set_preset_name(self.gstElements[1])
         profile.add_profile(stream)
 
         caps = self._GesGetSrcCaps(self.gstElements[2])
         stream = GstPbutils.EncodingAudioProfile.new(
-            caps, None, Gst.Caps("audio/x-raw,rate=44100,channels=2"), 0)
+            caps, None, Gst.Caps("audio/x-raw,rate=44100,channels=2"), 0
+        )
         stream.set_enabled(1)
         stream.set_preset_name(self.gstElements[2])
         profile.add_profile(stream)
@@ -225,8 +226,13 @@ class StoryEngine(object):
         self.project.save(self.timeline, outfile, None, True)
 
     def _GesOnAssetAdded(self, project, asset):  # pylint: disable=unused-argument
-        self._Log(logging.DEBUG, "Asset added: %s %s %s",
-                  asset, asset.get_id(), asset.get_extractable_type())
+        self._Log(
+            logging.DEBUG,
+            "Asset added: %s %s %s",
+            asset,
+            asset.get_id(),
+            asset.get_extractable_type(),
+        )
         self.assets_added_ctr += 1
 
     def _GetClipInfo(self, discovererInfo):
@@ -316,19 +322,25 @@ class StoryEngine(object):
                 assetDuration = asset.get_duration()
 
                 clipTrans = None
-                if self.TRANSITION_DURATION and \
-                        videoStartTime > self.TRANSITION_DURATION:
+                if (
+                    self.TRANSITION_DURATION
+                    and videoStartTime > self.TRANSITION_DURATION
+                ):
                     videoStartTime -= self.TRANSITION_DURATION
                     clipTrans = GES.TransitionClip.new(
-                        GES.VideoStandardTransitionType.CROSSFADE)
+                        GES.VideoStandardTransitionType.CROSSFADE
+                    )
                     clipTrans.set_start(videoStartTime)
                     clipTrans.set_duration(self.TRANSITION_DURATION)
                     self.layer_video.add_clip(clipTrans)
 
                 clip = self.layer_video.add_asset(
-                    asset, videoStartTime,
-                    0, assetDuration,
-                    asset.get_supported_formats())
+                    asset,
+                    videoStartTime,
+                    0,
+                    assetDuration,
+                    asset.get_supported_formats(),
+                )
 
                 videoOrientation = props.get(MediaOrientation.KEY())
                 videoDirection = None
@@ -349,14 +361,16 @@ class StoryEngine(object):
 
                 if clipSize.CheckIsVertical():
                     self._MakeVerticalClipEffect(
-                        asset, videoStartTime, assetDuration, clipSize,
-                        videoDirection)
+                        asset, videoStartTime, assetDuration, clipSize, videoDirection
+                    )
 
                 if clipInfo.hasAudio:
                     videoHasAudio = True
 
                     clip_audio_source = clip.find_track_element(None, GES.AudioSource)
-                    clip_audio_source.set_child_property("volume", props.get(MediaAudioLevel.KEY()).GetValue())
+                    clip_audio_source.set_child_property(
+                        "volume", props.get(MediaAudioLevel.KEY()).GetValue()
+                    )
 
                 clipSize = clipSize.FitInside(self.outResolution)
 
@@ -365,9 +379,11 @@ class StoryEngine(object):
                 video_source.set_child_property("height", clipSize.height)
 
                 video_source.set_child_property(
-                    "posx", clipSize.AlignCenter(self.outResolution).x)
+                    "posx", clipSize.AlignCenter(self.outResolution).x
+                )
                 video_source.set_child_property(
-                    "posy", clipSize.AlignCenter(self.outResolution).y)
+                    "posy", clipSize.AlignCenter(self.outResolution).y
+                )
 
                 videoDuration += assetDuration
                 videoStartTime += assetDuration
@@ -377,8 +393,7 @@ class StoryEngine(object):
             for idxAudio, audioFile in enumerate(audios):
                 assetAudioInfo = self.assets[audioFile]
 
-                assetAudio = self.project.get_asset(
-                    assetAudioInfo.uri, GES.UriClip)
+                assetAudio = self.project.get_asset(assetAudioInfo.uri, GES.UriClip)
                 assetAudioDuration = assetAudio.get_duration()
                 if audioDuration + assetAudioDuration > videoDuration:
                     assetAudioDuration = videoDuration - audioDuration
@@ -386,9 +401,12 @@ class StoryEngine(object):
                 audioDuration += assetAudioDuration
 
                 clipAudio = self.layer_audio.add_asset(
-                    assetAudio, audioStartTime,
-                    0, assetAudioDuration,
-                    assetAudio.get_supported_formats())
+                    assetAudio,
+                    audioStartTime,
+                    0,
+                    assetAudioDuration,
+                    assetAudio.get_supported_formats(),
+                )
                 if videoHasAudio:
                     clipAudio.set_child_property("volume", 0.5)
 
@@ -401,11 +419,12 @@ class StoryEngine(object):
 
         self.timeline.commit()
 
-    def _MakeVerticalClipEffect(self, asset, startTime, duration, clipSize,
-                                videoDirection):
+    def _MakeVerticalClipEffect(
+        self, asset, startTime, duration, clipSize, videoDirection
+    ):
         clip_vert = self.layer_vertical_effect.add_asset(
-            asset, startTime,
-            0, duration, asset.get_supported_formats())
+            asset, startTime, 0, duration, asset.get_supported_formats()
+        )
 
         if videoDirection is not None:
             effect = GES.Effect.new("videoflip")
@@ -420,16 +439,17 @@ class StoryEngine(object):
 
         clip_scale = clipSize.ApplyWidth(self.outResolution)
 
-        clip_vert_video_source = clip_vert.find_track_element(
-            None, GES.VideoSource)
+        clip_vert_video_source = clip_vert.find_track_element(None, GES.VideoSource)
 
         clip_vert_video_source.set_child_property("width", clip_scale.width)
         clip_vert_video_source.set_child_property("height", clip_scale.height)
 
         clip_vert_video_source.set_child_property(
-            "posx", clip_scale.AlignCenter(self.outResolution).x)
+            "posx", clip_scale.AlignCenter(self.outResolution).x
+        )
         clip_vert_video_source.set_child_property(
-            "posy", clip_scale.AlignCenter(self.outResolution).y)
+            "posy", clip_scale.AlignCenter(self.outResolution).y
+        )
 
         clip_vert_audio_source = clip_vert.find_track_element(None, GES.AudioSource)
         clip_vert_audio_source.set_child_property("mute", True)
@@ -439,17 +459,21 @@ class StoryEngine(object):
         self.readyEvent.set()
 
     def _GstOnMessage(self, bus, msg):  # pylint: disable=unused-argument
-        '''
+        """
         Gstreamer message handler for messages in gstreamer event bus.
         :param bus:
         :param msg:
-        '''
-        self._Log(logging.DEBUG, '_GstOnMessage: %s', msg.type)
+        """
+        self._Log(logging.DEBUG, "_GstOnMessage: %s", msg.type)
 
         if msg.type == Gst.MessageType.ERROR:
             err, debug = msg.parse_error()
-            self._Log(logging.ERROR, "Error received from element %s: %s",
-                          msg.src.get_name(), err)
+            self._Log(
+                logging.ERROR,
+                "Error received from element %s: %s",
+                msg.src.get_name(),
+                err,
+            )
             self._Log(logging.DEBUG, "Debugging information: %s", debug)
             self.readyEvent.set()
 
@@ -459,7 +483,7 @@ class StoryEngine(object):
         elif msg.type == Gst.MessageType.STATE_CHANGED:
             if msg.src == self.pipeline:
                 prev, new, pending = msg.parse_state_changed()
-                self._Log(logging.DEBUG, '_GstOnMessage: %s %s %s', prev, new, pending)
+                self._Log(logging.DEBUG, "_GstOnMessage: %s %s %s", prev, new, pending)
                 if prev == Gst.State.PAUSED and new == Gst.State.PLAYING:
                     self.posPoller.Enable()
                 elif prev == Gst.State.PLAYING and new == Gst.State.PAUSED:
@@ -467,13 +491,12 @@ class StoryEngine(object):
                     self.readyEvent.set()
         elif msg.type == Gst.MessageType.WARNING:
             warn = msg.parse_warning()
-            self._Log(logging.WARNING, '_GstOnMessage: %s %s', msg.src.get_name(), warn)
+            self._Log(logging.WARNING, "_GstOnMessage: %s %s", msg.src.get_name(), warn)
 
         return Gst.BusSyncReply.PASS
 
 
 class PositionPoller(threading.Thread):
-
     def __init__(self, job, pipeline, duration):
         threading.Thread.__init__(self, name="PositionPoller")
         self._job = job
@@ -490,7 +513,9 @@ class PositionPoller(threading.Thread):
             if self._enabled:
                 try:
                     res, cur = self._pipeline.query_position(Gst.Format.TIME)
-                    logging.getLogger("PositionPoller").log(logging.DEBUG, "query_position returned %s %s", res, cur)
+                    logging.getLogger("PositionPoller").log(
+                        logging.DEBUG, "query_position returned %s %s", res, cur
+                    )
                 except Exception:  # pylint: disable=broad-except
                     res = False
 
@@ -510,14 +535,12 @@ class PositionPoller(threading.Thread):
 
 
 class AssetInfo:
-
     def __init__(self, uri):
         self.uri = uri
         self.id = None
 
 
 class ClipInfo:
-
     def __init__(self):
         self.width = None
         self.height = None
@@ -525,5 +548,4 @@ class ClipInfo:
         self.hasAudio = None
 
     def __str__(self):
-        return "ClipInfo(width={}, height={}, isVertical={}, hasAudio={}".format(
-            self.width, self.height, self.isVertical, self.hasAudio)
+        return f"ClipInfo(width={self.width}, height={self.height}, isVertical={self.isVertical}, hasAudio={self.hasAudio}"

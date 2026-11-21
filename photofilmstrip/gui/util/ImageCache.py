@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,15 +6,13 @@
 
 import wx
 
+from photofilmstrip.core import PILBackend
 from photofilmstrip.lib.common.ObserverPattern import Observer
 from photofilmstrip.lib.jobimpl.Job import Job
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 
-from photofilmstrip.core import PILBackend
-
 
 class ImageCache(Observer):
-
     SIZE = 400
 
     def __init__(self, win, thumbSize, thumb=None):
@@ -37,12 +34,12 @@ class ImageCache(Observer):
         self._pilCache.clear()
 
     def ObservableUpdate(self, obj, arg):
-        if arg == 'bitmap':
+        if arg == "bitmap":
             self.UpdatePicture(obj)
 
     def RegisterPicture(self, picture, pilThumb=None):
-#        if pilThumb is None:
-#            pilThumb = PILBackend.GetThumbnail(picture, height=120)
+        # if pilThumb is None:
+        #     pilThumb = PILBackend.GetThumbnail(picture, height=120)
 
         key = picture.GetKey()
         self._picRegistry[key] = picture
@@ -87,9 +84,8 @@ class ImageCache(Observer):
 
 
 class ThumbnailGeneratorJob(Job):
-
     def __init__(self, pic, imgCache):
-        Job.__init__(self, groupId="scale" )
+        Job.__init__(self, groupId="scale")
         self.pic = pic
         self.imgCache = imgCache
         self.pilImg = None
@@ -109,7 +105,6 @@ EVT_THUMB_READY = wx.PyEventBinder(_EVT_THUMB_READY_TYPE, 1)
 
 
 class ThumbnailReadyEvent(wx.PyEvent):
-
     def __init__(self, pic):
         wx.PyEvent.__init__(self, eventType=_EVT_THUMB_READY_TYPE)
         self.__pic = pic

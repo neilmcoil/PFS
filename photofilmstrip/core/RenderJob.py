@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,14 +7,13 @@
 import logging
 import threading
 
-from photofilmstrip.ux.Ux import Ux
 from photofilmstrip.lib.jobimpl.VisualJob import VisualJob
 from photofilmstrip.lib.jobimpl.Worker import JobAbortedException
 from photofilmstrip.lib.jobimpl.WorkLoad import WorkLoad
+from photofilmstrip.ux.Ux import Ux
 
 
 class RenderJob(VisualJob, Ux):
-
     def __init__(self, name, renderer, tasks):
         VisualJob.__init__(self, name, groupId="render")
         Ux.__init__(self)
@@ -42,9 +40,11 @@ class RenderJob(VisualJob, Ux):
             self.renderer.ProcessAbort()
         self.renderer.Finalize()
 
-        self.__logger.debug("task cache: %s; result cache: %s",
-                           len(self.taskResultCache),
-                           len(self.resultsForRendererCache))
+        self.__logger.debug(
+            "task cache: %s; result cache: %s",
+            len(self.taskResultCache),
+            len(self.resultsForRendererCache),
+        )
         self.taskResultCache = {}
         self.resultsForRendererCache = {}
         self.finalizeHandler = None
@@ -80,7 +80,7 @@ class RenderJob(VisualJob, Ux):
             finalizeHandler = self.finalizeHandler
         # make sure that a real sub task is not processed from FinalizeHandler
         # so generate a special key for subtasks
-        key = "{0}{1}".format(task.GetKey(), isSubTask)
+        key = f"{task.GetKey()}{isSubTask}"
         if key in self.taskResultCache:
             trce = self.taskResultCache[key]
             isNew = False
@@ -96,20 +96,26 @@ class RenderJob(VisualJob, Ux):
         task = VisualJob.GetWorkLoad(self)
         self.SetInfo(task.GetInfo())
 
-        self.__logger.debug("%s: %s: %s - start",
-                            threading.current_thread().name,
-                            self.GetName(), task.GetKey())
+        self.__logger.debug(
+            "%s: %s: %s - start",
+            threading.current_thread().name,
+            self.GetName(),
+            task.GetKey(),
+        )
 
         return task
 
     def PushResult(self, resultObject):
-        '''
+        """
         overrides IJobContext.PushResult
-        '''
+        """
         task = resultObject.GetSource()
-        self.__logger.debug("%s: %s: %s - done",
-                            threading.current_thread().name,
-                            self.GetName(), task.GetKey())
+        self.__logger.debug(
+            "%s: %s: %s - done",
+            threading.current_thread().name,
+            self.GetName(),
+            task.GetKey(),
+        )
 
         try:
             result = resultObject.GetResult()
@@ -120,9 +126,12 @@ class RenderJob(VisualJob, Ux):
             while self.resultForRendererIdx in self.resultsForRendererCache:
                 idx = self.resultForRendererIdx
 
-                self.__logger.debug("%s: %s: resultToFetch: %s",
-                                    threading.current_thread().name,
-                                    self.GetName(), idx)
+                self.__logger.debug(
+                    "%s: %s: resultToFetch: %s",
+                    threading.current_thread().name,
+                    self.GetName(),
+                    idx,
+                )
 
                 imgData = self.resultsForRendererCache[idx]
                 if imgData:
@@ -133,27 +142,34 @@ class RenderJob(VisualJob, Ux):
                 self.StepProgress()
 
     def ProcessSubTask(self, task, isSubTask=True):
-        key = "{0}{1}".format(task.GetKey(), isSubTask)
+        key = f"{task.GetKey()}{isSubTask}"
         trce = self.taskResultCache[key]
         result = trce.GetResult()
         if trce.refCount == 0:
-            self.__logger.debug("%s: %s: clear cached result %s",
-                                threading.current_thread().name,
-                                self.GetName(), key)
+            self.__logger.debug(
+                "%s: %s: clear cached result %s",
+                threading.current_thread().name,
+                self.GetName(),
+                key,
+            )
             del self.taskResultCache[key]
         else:
-            self.__logger.debug("%s: %s: result ref count %s %s",
-                                threading.current_thread().name,
-                                self.GetName(), trce.refCount, key)
+            self.__logger.debug(
+                "%s: %s: result ref count %s %s",
+                threading.current_thread().name,
+                self.GetName(),
+                trce.refCount,
+                key,
+            )
 
         return result
 
 
 class RendererResultTask(WorkLoad):
-    '''
+    """
     its more like a dummy task just to assure the correct reference counting
     of task results especially concerning sub tasks.
-    '''
+    """
 
     def __init__(self, idx, task):
         WorkLoad.__init__(self)
@@ -173,7 +189,6 @@ class RendererResultTask(WorkLoad):
 
 
 class TaskResultCacheEntry:
-
     NO_RESULT = object()
 
     def __init__(self, task, renderJob, finalizeHandler):

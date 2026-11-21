@@ -13,7 +13,6 @@ from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
 
 
 class DlgSlideshowProperties(wx.Dialog):
-
     def _InitSizers(self):
 
         szManual = wx.BoxSizer(wx.HORIZONTAL)
@@ -47,49 +46,65 @@ class DlgSlideshowProperties(wx.Dialog):
     def _InitCtrls(self):
         self.pnlHdr = PnlDlgHeader(self)
 
-        self.cbTotalLength = wx.CheckBox(self,
-              label=_("Total length:"), name="cbTotalLength")
+        self.cbTotalLength = wx.CheckBox(
+            self, label=_("Total length:"), name="cbTotalLength"
+        )
         self.cbTotalLength.SetValue(False)
-        self.cbTotalLength.SetToolTip(_("Overrides the duration of single pictures and gives the project this total length."))
+        self.cbTotalLength.SetToolTip(
+            _(
+                "Overrides the duration of single pictures and gives the project this total length."
+            )
+        )
         self.cbTotalLength.Bind(wx.EVT_CHECKBOX, self.OnControlStatusTotalLength)
 
-        self.rbManual = wx.RadioButton(self,
-              label=_("User defined:"), name="rbManual")
+        self.rbManual = wx.RadioButton(self, label=_("User defined:"), name="rbManual")
         self.rbManual.Bind(wx.EVT_RADIOBUTTON, self.OnControlStatusTotalLength)
 
-        self.timeCtrlTotalLength = wx.lib.masked.timectrl.TimeCtrl(self,
-              display_seconds=True, fmt24hr=True,
-              name="timeCtrlTotalLength", oob_color=wx.YELLOW,
-              style=0, useFixedWidthFont=True, value='12:00:00 AM',
-              size=self.FromDIP(wx.Size(300, -1)))
+        self.timeCtrlTotalLength = wx.lib.masked.timectrl.TimeCtrl(
+            self,
+            display_seconds=True,
+            fmt24hr=True,
+            name="timeCtrlTotalLength",
+            oob_color=wx.YELLOW,
+            style=0,
+            useFixedWidthFont=True,
+            value="12:00:00 AM",
+            size=self.FromDIP(wx.Size(300, -1)),
+        )
         self.timeCtrlTotalLength.Enable(False)
 
-        self.rbAudio = wx.RadioButton(self,
-              label=_("Fit to audio files"), name="rbAudio")
+        self.rbAudio = wx.RadioButton(
+            self, label=_("Fit to audio files"), name="rbAudio"
+        )
         self.rbAudio.Bind(wx.EVT_RADIOBUTTON, self.OnControlStatusTotalLength)
 
-        self.cbLoop = wx.CheckBox(self,
-              label=_("Create seamless loop"), name="cbLoop")
+        self.cbLoop = wx.CheckBox(self, label=_("Create seamless loop"), name="cbLoop")
         self.cbLoop.SetToolTip(_("Last image transitions back to first image"))
 
         self.staticLine = wx.StaticLine(self)
 
-        self.cmdCancel = wx.Button(self, id=wx.ID_CANCEL, label=_("&Cancel"),
-              name="cmdCancel")
-        self.cmdOk = wx.Button(self, id=wx.ID_OK, label=_("&Ok"),
-              name="cmdOk")
+        self.cmdCancel = wx.Button(
+            self, id=wx.ID_CANCEL, label=_("&Cancel"), name="cmdCancel"
+        )
+        self.cmdOk = wx.Button(self, id=wx.ID_OK, label=_("&Ok"), name="cmdOk")
         self.cmdOk.Bind(wx.EVT_BUTTON, self.OnCmdOkButton, id=wx.ID_OK)
         self.cmdOk.SetDefault()
 
     def __init__(self, parent, project=None):
-        wx.Dialog.__init__(self, parent, name="DlgSlideshowProperties",
-                           style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
-                           title=_("Slideshow properties"))
+        wx.Dialog.__init__(
+            self,
+            parent,
+            name="DlgSlideshowProperties",
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+            title=_("Slideshow properties"),
+        )
 
         self._InitCtrls()
 
         self.pnlHdr.SetTitle(_("Configure slideshow properties"))
-        self.pnlHdr.SetBitmap(Art.GetBitmapBundle('PFS_MUSIC_DURATION', wx.ART_MESSAGE_BOX))
+        self.pnlHdr.SetBitmap(
+            Art.GetBitmapBundle("PFS_MUSIC_DURATION", wx.ART_MESSAGE_BOX)
+        )
 
         defTime = wx.DateTime.Now()
         defTime.SetHMS(0, 0, 30)

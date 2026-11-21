@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -13,7 +12,6 @@ from photofilmstrip.lib.Settings import Settings
 
 
 class PnlEditorPage(wx.Panel):
-
     def __init__(self, parent, id=wx.ID_ANY, name=wx.PanelNameStr):
         wx.Panel.__init__(self, parent, id, name=name)
         self.__hasChanged = False
@@ -22,12 +20,13 @@ class PnlEditorPage(wx.Panel):
         try:
             return self._Save(filepath)
         except Exception as err:
-            dlg = wx.MessageDialog(self.GetParent(),
-                                   _("Could not save the file '%(file)s': %(errMsg)s") % \
-                                           {'file': filepath,
-                                            'errMsg': str(err)},
-                                   _("Question"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self.GetParent(),
+                _("Could not save the file '%(file)s': %(errMsg)s")
+                % {"file": filepath, "errMsg": str(err)},
+                _("Question"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -44,16 +43,16 @@ class PnlEditorPage(wx.Panel):
             if filepath is None:
                 filepath = _("New file")
 
-            dlg = wx.MessageDialog(self.GetParent(),
-                                   _("'%s' has been modified. Save changes?") % filepath,
-                                   _("Question"),
-                                   wx.YES_NO | wx.CANCEL | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(
+                self.GetParent(),
+                _("'%s' has been modified. Save changes?") % filepath,
+                _("Question"),
+                wx.YES_NO | wx.CANCEL | wx.ICON_EXCLAMATION,
+            )
             response = dlg.ShowModal()
             dlg.Destroy()
 
-            if response == wx.ID_CANCEL:
-                return False
-            elif response == wx.ID_YES and not self.OnSave():
+            if response == wx.ID_CANCEL or response == wx.ID_YES and not self.OnSave():
                 return False
         return True
 
@@ -70,12 +69,18 @@ class PnlEditorPage(wx.Panel):
     def OnSaveAs(self):
         curFilePath = self.GetSaveFilePath()
         if curFilePath is None:
-            curFilePath = "{0}{1}".format(self._GetEditorName(), self.GetFileExtension())
-        dlg = wx.FileDialog(self.GetParent(), _("Save %s") % self._GetEditorName(),
-                            self._GetDefaultSaveFolder(),
-                            curFilePath,
-                            self._GetEditorName() + "-" + _("File") + " (*{0})|*{0}".format(self.GetFileExtension()),
-                            wx.FD_SAVE)
+            curFilePath = f"{self._GetEditorName()}{self.GetFileExtension()}"
+        dlg = wx.FileDialog(
+            self.GetParent(),
+            _("Save %s") % self._GetEditorName(),
+            self._GetDefaultSaveFolder(),
+            curFilePath,
+            self._GetEditorName()
+            + "-"
+            + _("File")
+            + " (*{0})|*{0}".format(self.GetFileExtension()),
+            wx.FD_SAVE,
+        )
         try:
             if dlg.ShowModal() == wx.ID_OK:
                 filepath = dlg.GetPath()
@@ -83,10 +88,12 @@ class PnlEditorPage(wx.Panel):
                     filepath += self.GetFileExtension()
 
                 if os.path.isfile(filepath):
-                    dlg2 = wx.MessageDialog(self.GetParent(),
-                                            _("Overwrite existing file '%s'?") % filepath,
-                                            _("Question"),
-                                            wx.YES_NO | wx.ICON_QUESTION)
+                    dlg2 = wx.MessageDialog(
+                        self.GetParent(),
+                        _("Overwrite existing file '%s'?") % filepath,
+                        _("Question"),
+                        wx.YES_NO | wx.ICON_QUESTION,
+                    )
                     try:
                         if dlg2.ShowModal() == wx.ID_NO:
                             return False

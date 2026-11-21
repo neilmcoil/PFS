@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,15 +9,13 @@ import sys
 
 import wx
 
-from photofilmstrip.lib.Settings import Settings
-
 from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.FrmMain import FrmMain
 from photofilmstrip.gui.DlgBugReport import DlgBugReport
+from photofilmstrip.gui.FrmMain import FrmMain
+from photofilmstrip.lib.Settings import Settings
 
 
 class PhotoFilmStripApp(wx.App):
-
     def OnInit(self):
         lang = Settings().GetLanguage()
         wxLangInfo = wx.Locale.FindLanguageInfo(lang)

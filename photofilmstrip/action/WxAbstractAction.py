@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,7 +10,6 @@ from photofilmstrip.action.IAction import IAction
 
 
 class WxAbstractAction(IAction):
-
     def __init__(self):
         pass
 

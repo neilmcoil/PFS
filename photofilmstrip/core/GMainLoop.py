@@ -1,12 +1,11 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2008 Jens Goepfert
 #
 
-import os
 import logging
+import os
 import threading
 
 from gi.repository import GObject
@@ -15,7 +14,6 @@ from photofilmstrip.lib.DestructionManager import Destroyable
 
 
 class GMainLoop(threading.Thread, Destroyable):
-
     __instance = None
 
     def __init__(self):
@@ -38,7 +36,7 @@ class GMainLoop(threading.Thread, Destroyable):
         self._Log(logging.DEBUG, "GObject MainLoop finished")
 
     def _Log(self, level, msg):
-        return logging.getLogger('GMainLoop').log(level, msg)
+        return logging.getLogger("GMainLoop").log(level, msg)
 
     def Destroy(self):
         if self.__gMainloop is not None:

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -6,13 +5,11 @@
 #
 
 from photofilmstrip.action.IAction import IAction
-
-from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core import PILBackend
+from photofilmstrip.core.Aspect import Aspect
 
 
 class ActionCenterPath(IAction):
-
     def __init__(self, picture, aspect):
         self.__picture = picture
         self.__aspect = aspect
@@ -22,8 +19,7 @@ class ActionCenterPath(IAction):
 
     def Execute(self):
         try:
-            width, height = PILBackend.GetImageSize(
-                self.__picture.GetFilename())
+            width, height = PILBackend.GetImageSize(self.__picture.GetFilename())
         except:
             return
 
@@ -36,8 +32,11 @@ class ActionCenterPath(IAction):
             scaledWidth = width
             scaledHeight = width / ratio
 
-        centerRect = (int(round((width - scaledWidth) / 2.0)),
-                      int(round((height - scaledHeight) / 2.0)),
-                      int(round(scaledWidth)), int(round(scaledHeight)))
+        centerRect = (
+            int(round((width - scaledWidth) / 2.0)),
+            int(round((height - scaledHeight) / 2.0)),
+            int(round(scaledWidth)),
+            int(round(scaledHeight)),
+        )
         self.__picture.SetStartRect(centerRect)
         self.__picture.SetTargetRect(centerRect)

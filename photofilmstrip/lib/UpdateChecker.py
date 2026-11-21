@@ -1,17 +1,15 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2008 Jens Goepfert
 #
 
+import re
 import threading
 import urllib.request
-import re
 
 
 class UpdateChecker(threading.Thread):
-
     URL = "http://www.photofilmstrip.org/update.txt"
 
     def __init__(self):
@@ -27,14 +25,14 @@ class UpdateChecker(threading.Thread):
     def run(self):
         try:
             fd = urllib.request.urlopen(self.URL)
-#            fd = open('/home/jens/Projects/Python/PhotoFilmStrip/res/update.txt', 'r')
+            # fd = open('/home/jens/Projects/Python/PhotoFilmStrip/res/update.txt', 'r')
 
             data = fd.read()
-        except IOError:
+        except OSError:
             self._checkDone = True
             return
 
-        lines = data.decode("utf-8").split('\n')
+        lines = data.decode("utf-8").split("\n")
 
         ovMatch = re.match(r"(\d+).(\d+).(\d+)?(.+)?", lines.pop(0))
         if ovMatch:

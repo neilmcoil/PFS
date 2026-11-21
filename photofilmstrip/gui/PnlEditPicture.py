@@ -1,5 +1,4 @@
 # Boa:FramePanel:PnlEditPicture
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,27 +8,37 @@
 import wx
 
 from photofilmstrip.core.Picture import Picture
-
 from photofilmstrip.gui.Art import Art
 from photofilmstrip.gui.ctrls.PnlFloatSpinCtrl import (
-        PnlFloatSpinCtrl,
-        EVT_VALUE_CHANGED)
+    EVT_VALUE_CHANGED,
+    PnlFloatSpinCtrl,
+)
 
-[wxID_PNLEDITPICTURE, wxID_PNLEDITPICTURECHOICEEFFECT,
- wxID_PNLEDITPICTURECHOICEMOVEMENT, wxID_PNLEDITPICTURECHOICETRANS,
- wxID_PNLEDITPICTURECMDROTATELEFT, wxID_PNLEDITPICTURECMDROTATERIGHT,
- wxID_PNLEDITPICTUREPNLIMGDURATION, wxID_PNLEDITPICTUREPNLTRANSDURATION,
- wxID_PNLEDITPICTURESTATICLINE1, wxID_PNLEDITPICTURESTATICLINE2,
- wxID_PNLEDITPICTURESTDURATIONUNIT, wxID_PNLEDITPICTURESTEFFECT,
- wxID_PNLEDITPICTURESTMOVEMENT, wxID_PNLEDITPICTURESTPROCESS,
- wxID_PNLEDITPICTURESTROTATION, wxID_PNLEDITPICTURESTSETTINGS,
- wxID_PNLEDITPICTURESTSUBTITLE, wxID_PNLEDITPICTURESTTRANS,
- wxID_PNLEDITPICTURESTTRANSUNIT, wxID_PNLEDITPICTURETCCOMMENT,
+[
+    wxID_PNLEDITPICTURE,
+    wxID_PNLEDITPICTURECHOICEEFFECT,
+    wxID_PNLEDITPICTURECHOICEMOVEMENT,
+    wxID_PNLEDITPICTURECHOICETRANS,
+    wxID_PNLEDITPICTURECMDROTATELEFT,
+    wxID_PNLEDITPICTURECMDROTATERIGHT,
+    wxID_PNLEDITPICTUREPNLIMGDURATION,
+    wxID_PNLEDITPICTUREPNLTRANSDURATION,
+    wxID_PNLEDITPICTURESTATICLINE1,
+    wxID_PNLEDITPICTURESTATICLINE2,
+    wxID_PNLEDITPICTURESTDURATIONUNIT,
+    wxID_PNLEDITPICTURESTEFFECT,
+    wxID_PNLEDITPICTURESTMOVEMENT,
+    wxID_PNLEDITPICTURESTPROCESS,
+    wxID_PNLEDITPICTURESTROTATION,
+    wxID_PNLEDITPICTURESTSETTINGS,
+    wxID_PNLEDITPICTURESTSUBTITLE,
+    wxID_PNLEDITPICTURESTTRANS,
+    wxID_PNLEDITPICTURESTTRANSUNIT,
+    wxID_PNLEDITPICTURETCCOMMENT,
 ] = [wx.NewIdRef() for _init_ctrls in range(20)]
 
 
 class PnlEditPicture(wx.Panel):
-
     _custom_classes = {"wx.Panel": ["PnlFloatSpinCtrl"]}
 
     def _init_coll_sizerMain_Items(self, parent):
@@ -60,22 +69,18 @@ class PnlEditPicture(wx.Panel):
     def _init_coll_sizerTimesCtrls_Items(self, parent):
         # generated method, don't edit
 
-        parent.Add(self.stMovement, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
-        parent.Add(self.choiceMovement, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL | wx.EXPAND)
-        parent.Add(self.pnlImgDuration, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
-        parent.Add(self.stDurationUnit, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
-        parent.Add(self.stTrans, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
-        parent.Add(self.choiceTrans, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL | wx.EXPAND)
-        parent.Add(self.pnlTransDuration, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
-        parent.Add(self.stTransUnit, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stMovement, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(
+            self.choiceMovement, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL | wx.EXPAND
+        )
+        parent.Add(self.pnlImgDuration, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stDurationUnit, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stTrans, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(
+            self.choiceTrans, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL | wx.EXPAND
+        )
+        parent.Add(self.pnlTransDuration, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stTransUnit, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
 
     def _init_coll_szSettings_Items(self, parent):
         # generated method, don't edit
@@ -91,11 +96,9 @@ class PnlEditPicture(wx.Panel):
     def _init_coll_szSettingsCtrls_Items(self, parent):
         # generated method, don't edit
 
-        parent.Add(self.stRotation, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stRotation, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.Add(self.sizerRotationTools, 0, border=0, flag=wx.EXPAND)
-        parent.Add(self.stEffect, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.stEffect, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.Add(self.choiceEffect, 0, border=0, flag=wx.EXPAND)
 
     def _init_coll_sizerRotationTools_Items(self, parent):
@@ -109,13 +112,17 @@ class PnlEditPicture(wx.Panel):
         # generated method, don't edit
         self.sizerMain = wx.BoxSizer(orient=wx.HORIZONTAL)
 
-        self.szSettingsCtrls = wx.FlexGridSizer(cols=2, hgap=self.FromDIP(8), rows=2, vgap=self.FromDIP(8))
+        self.szSettingsCtrls = wx.FlexGridSizer(
+            cols=2, hgap=self.FromDIP(8), rows=2, vgap=self.FromDIP(8)
+        )
 
         self.szSubtitle = wx.BoxSizer(orient=wx.VERTICAL)
 
         self.sizerRotationTools = wx.BoxSizer(orient=wx.HORIZONTAL)
 
-        self.sizerTimesCtrls = wx.FlexGridSizer(cols=4, hgap=self.FromDIP(8), rows=2, vgap=self.FromDIP(8))
+        self.sizerTimesCtrls = wx.FlexGridSizer(
+            cols=4, hgap=self.FromDIP(8), rows=2, vgap=self.FromDIP(8)
+        )
 
         self.szTimes = wx.BoxSizer(orient=wx.VERTICAL)
 
@@ -134,97 +141,223 @@ class PnlEditPicture(wx.Panel):
 
     def _init_ctrls(self, prnt):
         # generated method, don't edit
-        wx.Panel.__init__(self, id=wxID_PNLEDITPICTURE, name="PnlEditPicture",
-              parent=prnt, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.TAB_TRAVERSAL)
+        wx.Panel.__init__(
+            self,
+            id=wxID_PNLEDITPICTURE,
+            name="PnlEditPicture",
+            parent=prnt,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.stSettings = wx.StaticText(id=wxID_PNLEDITPICTURESTSETTINGS,
-              label=_("Settings"), name="stSettings", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stSettings = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTSETTINGS,
+            label=_("Settings"),
+            name="stSettings",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stRotation = wx.StaticText(id=wxID_PNLEDITPICTURESTROTATION,
-              label=_("Rotation:"), name="stRotation", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stRotation = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTROTATION,
+            label=_("Rotation:"),
+            name="stRotation",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.cmdRotateLeft = wx.BitmapButton(bitmap=Art.GetBitmapBundle('PFS_IMAGE_ROTATION_LEFT', wx.ART_TOOLBAR),
-              id=wxID_PNLEDITPICTURECMDROTATELEFT, name="cmdRotateLeft",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.BU_AUTODRAW)
-        self.cmdRotateLeft.SetBitmapDisabled(Art.GetBitmapBundle('PFS_IMAGE_ROTATION_LEFT_D', wx.ART_TOOLBAR))
-        self.cmdRotateLeft.Bind(wx.EVT_BUTTON, self.OnCmdRotateLeftButton,
-              id=wxID_PNLEDITPICTURECMDROTATELEFT)
+        self.cmdRotateLeft = wx.BitmapButton(
+            bitmap=Art.GetBitmapBundle("PFS_IMAGE_ROTATION_LEFT", wx.ART_TOOLBAR),
+            id=wxID_PNLEDITPICTURECMDROTATELEFT,
+            name="cmdRotateLeft",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdRotateLeft.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_LEFT_D", wx.ART_TOOLBAR)
+        )
+        self.cmdRotateLeft.Bind(
+            wx.EVT_BUTTON,
+            self.OnCmdRotateLeftButton,
+            id=wxID_PNLEDITPICTURECMDROTATELEFT,
+        )
 
-        self.cmdRotateRight = wx.BitmapButton(bitmap=Art.GetBitmapBundle('PFS_IMAGE_ROTATION_RIGHT', wx.ART_TOOLBAR),
-              id=wxID_PNLEDITPICTURECMDROTATERIGHT, name="cmdRotateRight",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.BU_AUTODRAW)
-        self.cmdRotateRight.SetBitmapDisabled(Art.GetBitmapBundle('PFS_IMAGE_ROTATION_RIGHT_D', wx.ART_TOOLBAR))
-        self.cmdRotateRight.Bind(wx.EVT_BUTTON, self.OnCmdRotateRightButton,
-              id=wxID_PNLEDITPICTURECMDROTATERIGHT)
+        self.cmdRotateRight = wx.BitmapButton(
+            bitmap=Art.GetBitmapBundle("PFS_IMAGE_ROTATION_RIGHT", wx.ART_TOOLBAR),
+            id=wxID_PNLEDITPICTURECMDROTATERIGHT,
+            name="cmdRotateRight",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdRotateRight.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_RIGHT_D", wx.ART_TOOLBAR)
+        )
+        self.cmdRotateRight.Bind(
+            wx.EVT_BUTTON,
+            self.OnCmdRotateRightButton,
+            id=wxID_PNLEDITPICTURECMDROTATERIGHT,
+        )
 
-        self.stEffect = wx.StaticText(id=wxID_PNLEDITPICTURESTEFFECT,
-              label=_("Effect:"), name="stEffect", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stEffect = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTEFFECT,
+            label=_("Effect:"),
+            name="stEffect",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.choiceEffect = wx.Choice(choices=[],
-              id=wxID_PNLEDITPICTURECHOICEEFFECT, name="choiceEffect",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
-        self.choiceEffect.Bind(wx.EVT_CHOICE, self.OnChoiceEffectChoice,
-              id=wxID_PNLEDITPICTURECHOICEEFFECT)
+        self.choiceEffect = wx.Choice(
+            choices=[],
+            id=wxID_PNLEDITPICTURECHOICEEFFECT,
+            name="choiceEffect",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
+        self.choiceEffect.Bind(
+            wx.EVT_CHOICE, self.OnChoiceEffectChoice, id=wxID_PNLEDITPICTURECHOICEEFFECT
+        )
 
-        self.staticLine1 = wx.StaticLine(id=wxID_PNLEDITPICTURESTATICLINE1,
-              name='staticLine1', parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.LI_VERTICAL)
+        self.staticLine1 = wx.StaticLine(
+            id=wxID_PNLEDITPICTURESTATICLINE1,
+            name="staticLine1",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.LI_VERTICAL,
+        )
 
-        self.stProcess = wx.StaticText(id=wxID_PNLEDITPICTURESTPROCESS,
-              label=_("Process"), name="stProcess", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stProcess = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTPROCESS,
+            label=_("Process"),
+            name="stProcess",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stMovement = wx.StaticText(id=wxID_PNLEDITPICTURESTMOVEMENT,
-              label=_("Movement:"), name='stMovement', parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stMovement = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTMOVEMENT,
+            label=_("Movement:"),
+            name="stMovement",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.choiceMovement = wx.Choice(choices=[],
-              id=wxID_PNLEDITPICTURECHOICEMOVEMENT, name="choiceMovement",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.choiceMovement = wx.Choice(
+            choices=[],
+            id=wxID_PNLEDITPICTURECHOICEMOVEMENT,
+            name="choiceMovement",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.pnlImgDuration = PnlFloatSpinCtrl(id=wxID_PNLEDITPICTUREPNLIMGDURATION,
-              name="pnlImgDuration", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlImgDuration = PnlFloatSpinCtrl(
+            id=wxID_PNLEDITPICTUREPNLIMGDURATION,
+            name="pnlImgDuration",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.stDurationUnit = wx.StaticText(id=wxID_PNLEDITPICTURESTDURATIONUNIT,
-              label=_("sec"), name="stDurationUnit", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stDurationUnit = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTDURATIONUNIT,
+            label=_("sec"),
+            name="stDurationUnit",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stTrans = wx.StaticText(id=wxID_PNLEDITPICTURESTTRANS,
-              label=_("Transition:"), name="stTrans", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stTrans = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTTRANS,
+            label=_("Transition:"),
+            name="stTrans",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.choiceTrans = wx.Choice(choices=[],
-              id=wxID_PNLEDITPICTURECHOICETRANS, name="choiceTrans",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.choiceTrans = wx.Choice(
+            choices=[],
+            id=wxID_PNLEDITPICTURECHOICETRANS,
+            name="choiceTrans",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.pnlTransDuration = PnlFloatSpinCtrl(id=wxID_PNLEDITPICTUREPNLTRANSDURATION,
-              name="pnlTransDuration", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlTransDuration = PnlFloatSpinCtrl(
+            id=wxID_PNLEDITPICTUREPNLTRANSDURATION,
+            name="pnlTransDuration",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.stTransUnit = wx.StaticText(id=wxID_PNLEDITPICTURESTTRANSUNIT,
-              label=_("sec"), name="stTransUnit", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stTransUnit = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTTRANSUNIT,
+            label=_("sec"),
+            name="stTransUnit",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.staticLine2 = wx.StaticLine(id=wxID_PNLEDITPICTURESTATICLINE2,
-              name='staticLine2', parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.LI_VERTICAL)
+        self.staticLine2 = wx.StaticLine(
+            id=wxID_PNLEDITPICTURESTATICLINE2,
+            name="staticLine2",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.LI_VERTICAL,
+        )
 
-        self.stSubtitle = wx.StaticText(id=wxID_PNLEDITPICTURESTSUBTITLE,
-              label=_("Subtitle"), name="stSubtitle", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stSubtitle = wx.StaticText(
+            id=wxID_PNLEDITPICTURESTSUBTITLE,
+            label=_("Subtitle"),
+            name="stSubtitle",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.tcComment = wx.TextCtrl(id=wxID_PNLEDITPICTURETCCOMMENT,
-              name="tcComment", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TE_MULTILINE, value='')
-        self.tcComment.Bind(wx.EVT_TEXT, self.OnTextCtrlCommentText,
-              id=wxID_PNLEDITPICTURETCCOMMENT)
+        self.tcComment = wx.TextCtrl(
+            id=wxID_PNLEDITPICTURETCCOMMENT,
+            name="tcComment",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TE_MULTILINE,
+            value="",
+        )
+        self.tcComment.Bind(
+            wx.EVT_TEXT, self.OnTextCtrlCommentText, id=wxID_PNLEDITPICTURETCCOMMENT
+        )
 
         self._init_sizers()
 
@@ -344,19 +477,20 @@ class PnlEditPicture(wx.Panel):
     def SetupModeByProject(self, project):
         if project.GetTimelapse():
             selTrans = self.choiceTrans.GetSelection()
-            rollIdx = self.__FindChoiceIdxByData(
-                self.choiceTrans, Picture.TRANS_ROLL)
+            rollIdx = self.__FindChoiceIdxByData(self.choiceTrans, Picture.TRANS_ROLL)
             if rollIdx != wx.NOT_FOUND:
                 self.choiceTrans.Delete(rollIdx)
             if rollIdx == selTrans:
                 self.choiceTrans.Select(0)
 
             unit = _("fpp")
-            tooltip = _("frames per picture - the number of frames each picture will be shown")
+            tooltip = _(
+                "frames per picture - the number of frames each picture will be shown"
+            )
         else:
             projDuration = project.GetDuration(calc=False)
             if projDuration is None:
-                unit = _('sec')
+                unit = _("sec")
             else:
                 # project duration is set to a fixed value (or by music), so
                 # the units are not seconds but kind of ratio time

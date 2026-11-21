@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,22 +6,24 @@
 
 import wx
 
-DATA = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
-        [2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0, 0, 0],
-        [2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 2, 0, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 0, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
-        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 1, 0],
-        [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0],
-        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
-        [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-        [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+DATA = [
+    [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+    [2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0, 0, 0],
+    [2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 2, 0, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 0, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 1, 0],
+    [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+]
 
 DATA_MOVE = [
     [2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2],
@@ -40,7 +41,7 @@ DATA_MOVE = [
     [2, 2, 2, 2, 0, 1, 1, 1, 1, 1, 1, 0, 2, 2, 2, 2],
     [2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 0, 2, 2, 2, 2, 2],
     [2, 2, 2, 2, 2, 2, 0, 1, 1, 0, 2, 2, 2, 2, 2, 2],
-    [2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2]
+    [2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2],
 ]
 
 __CURSORS = {}
@@ -64,8 +65,8 @@ def __MakeCursor(data):
 
 
 def GetNW():
-    if 'NW' in __CURSORS:
-        return __CURSORS['NW']
+    if "NW" in __CURSORS:
+        return __CURSORS["NW"]
 
     result = []
     for line in DATA:
@@ -74,22 +75,22 @@ def GetNW():
             tmp.insert(0, value)
         result.insert(0, tmp)
     cursor = __MakeCursor(result)
-    __CURSORS['NW'] = cursor
+    __CURSORS["NW"] = cursor
     return cursor
 
 
 def GetSE():
-    if 'SE' in __CURSORS:
-        return __CURSORS['SE']
+    if "SE" in __CURSORS:
+        return __CURSORS["SE"]
 
     cursor = __MakeCursor(DATA)
-    __CURSORS['SE'] = cursor
+    __CURSORS["SE"] = cursor
     return cursor
 
 
 def GetSW():
-    if 'SW' in __CURSORS:
-        return __CURSORS['SW']
+    if "SW" in __CURSORS:
+        return __CURSORS["SW"]
 
     result = []
     for line in DATA:
@@ -98,13 +99,13 @@ def GetSW():
             tmp.append(value)
         result.insert(0, tmp)
     cursor = __MakeCursor(result)
-    __CURSORS['SW'] = cursor
+    __CURSORS["SW"] = cursor
     return cursor
 
 
 def GetNE():
-    if 'NE' in __CURSORS:
-        return __CURSORS['NE']
+    if "NE" in __CURSORS:
+        return __CURSORS["NE"]
 
     result = []
     for line in DATA:
@@ -113,14 +114,14 @@ def GetNE():
             tmp.insert(0, value)
         result.append(tmp)
     cursor = __MakeCursor(result)
-    __CURSORS['NE'] = cursor
+    __CURSORS["NE"] = cursor
     return cursor
 
 
 def GetMOVE():
-    if 'MOVE' in __CURSORS:
-        return __CURSORS['MOVE']
+    if "MOVE" in __CURSORS:
+        return __CURSORS["MOVE"]
 
     cursor = __MakeCursor(DATA_MOVE)
-    __CURSORS['MOVE'] = cursor
+    __CURSORS["MOVE"] = cursor
     return cursor

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,7 +10,6 @@ from photofilmstrip.core.BaseRenderer import BaseRenderer
 
 
 class SingleFileRenderer(BaseRenderer):
-
     def __init__(self):
         BaseRenderer.__init__(self)
         self._counter = 0
@@ -38,9 +36,7 @@ class SingleFileRenderer(BaseRenderer):
         self._counter += 1
 
         outputPath = os.path.dirname(self._outFile)
-        newFilename = os.path.join(outputPath,
-                                   '%09d.%s' % (self._counter,
-                                                "jpg"))
+        newFilename = os.path.join(outputPath, "%09d.%s" % (self._counter, "jpg"))
         with open(newFilename, "wb") as fd:
             fd.write(data)
 

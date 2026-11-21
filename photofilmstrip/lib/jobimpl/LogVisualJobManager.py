@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -11,7 +10,6 @@ LOGGER = logging.getLogger("VisualJobManager")
 
 
 class LogVisualJobManager(IVisualJobManager):
-
     def RegisterJob(self, job):
         LOGGER.debug("RegisterJob %s", job.GetName())
 

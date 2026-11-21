@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,12 +6,11 @@
 
 import os
 
-from photofilmstrip.core.Subtitle import SubtitleSrt
 from photofilmstrip.core import PILBackend
+from photofilmstrip.core.Subtitle import SubtitleSrt
 
 
 class Task:
-
     def __init__(self):
         self.info = ""
         self.subTasks = []
@@ -40,7 +38,6 @@ class Task:
 
 
 class TaskSubtitle(Task):
-
     def __init__(self, picCountFactor, pics):
         Task.__init__(self)
         self.__picCountFactor = picCountFactor
@@ -60,27 +57,23 @@ class TaskSubtitle(Task):
         if self.__HasComments():
             outFile = jobContext.GetOutputFile()
             baseFile = os.path.splitext(outFile)[0]
-            st = SubtitleSrt(baseFile,
-                             self.__picCountFactor)
+            st = SubtitleSrt(baseFile, self.__picCountFactor)
             st.Start(self.__pics)
 
 
 class TaskLoadPic(Task):
-
     def __init__(self, picture):
         Task.__init__(self)
         self.picture = picture
 
     def GetKey(self):
-        return 'LoadPic_{}'.format(
-            self.picture.GetKey())
+        return f"LoadPic_{self.picture.GetKey()}"
 
     def Run(self, jobContext):
         return PILBackend.GetImage(self.picture)
 
 
 class TaskImaging(Task):
-
     def __init__(self, resolution):
         Task.__init__(self)
         self.resolution = resolution
@@ -91,7 +84,6 @@ class TaskImaging(Task):
 
 
 class TaskCropResize(TaskImaging):
-
     def __init__(self, picture, rect, resolution):
         TaskImaging.__init__(self, resolution)
         self.picture = picture
@@ -100,22 +92,18 @@ class TaskCropResize(TaskImaging):
         self.subTasks.append(self.taskLoadPic)
 
     def GetKey(self):
-        return 'CropAndResize_{}_{}_{}'.format(
-            self.taskLoadPic.GetKey(), self.rect, self.resolution)
+        return (
+            f"CropAndResize_{self.taskLoadPic.GetKey()}_{self.rect}_{self.resolution}"
+        )
 
     def Run(self, jobContext):
         image = jobContext.ProcessSubTask(self.taskLoadPic)
-        img = PILBackend.CropAndResize(image,
-                                       self.rect,
-                                       self.resolution,
-                                       self.draft)
+        img = PILBackend.CropAndResize(image, self.rect, self.resolution, self.draft)
         return img
 
 
 class TaskTrans(TaskImaging):
-
-    def __init__(self, kind, percentage,
-                 pic1, rect1, pic2, rect2, resolution):
+    def __init__(self, kind, percentage, pic1, rect1, pic2, rect2, resolution):
         TaskImaging.__init__(self, resolution)
         self.kind = kind
         self.percentage = percentage
@@ -130,15 +118,11 @@ class TaskTrans(TaskImaging):
         self.taskPic2.SetDraft(self.draft)
 
     def GetKey(self):
-        return 'TaskTrans_{}_{}_{}_{}'.format(
-            self.kind, self.percentage,
-            self.taskPic1.GetKey(), self.taskPic2.GetKey())
+        return f"TaskTrans_{self.kind}_{self.percentage}_{self.taskPic1.GetKey()}_{self.taskPic2.GetKey()}"
 
     def Run(self, jobContext):
         image1 = jobContext.ProcessSubTask(self.taskPic1)
         image2 = jobContext.ProcessSubTask(self.taskPic2)
-        img = PILBackend.Transition(self.kind,
-                                    image1, image2,
-                                    self.percentage)
+        img = PILBackend.Transition(self.kind, image1, image2, self.percentage)
 
         return img

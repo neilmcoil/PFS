@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,7 +8,6 @@ from photofilmstrip.core.Aspect import Aspect
 
 
 class FrameRate:
-
     def __init__(self, numValue, strValue):
         self.num = numValue
         self.str = strValue
@@ -25,7 +23,6 @@ class FrameRate:
 
 
 class OutputProfile:
-
     PAL = 1
     NTSC = 2
 
@@ -41,9 +38,13 @@ class OutputProfile:
         if self.__videoNorm:
             simple = self.__name
         else:
-            simple = "{0}@{1}".format(self.__name, self.__frameRate)
+            simple = f"{self.__name}@{self.__frameRate}"
         if withRes:
-            return "%s (%dx%d)" % (simple, self.GetResolution()[0], self.GetResolution()[1])
+            return "%s (%dx%d)" % (
+                simple,
+                self.GetResolution()[0],
+                self.GetResolution()[1],
+            )
         else:
             return simple
 
@@ -72,10 +73,12 @@ class OutputProfile:
         return self.__friendlyName
 
     def ToPortraitMode(self):
-        portraitProf = OutputProfile("Portrait {}".format(self.__name),
-                                     (self.__resolution[1], self.__resolution[0]),
-                                     self.__frameRate,
-                                     self.__bitrate)
+        portraitProf = OutputProfile(
+            f"Portrait {self.__name}",
+            (self.__resolution[1], self.__resolution[0]),
+            self.__frameRate,
+            self.__bitrate,
+        )
         return portraitProf
 
 
@@ -91,20 +94,16 @@ FPS60 = FrameRate(60.0, "60/1")
 
 
 def __CreateMPEGProfiles():
-    vcd_pal = OutputProfile("VCD-PAL", (352, 288), FPS25, 1150,
-                            OutputProfile.PAL)
-    vcd_ntsc = OutputProfile("VCD-NTSC", (352, 240), FPS29997, 1150,
-                             OutputProfile.NTSC)
+    vcd_pal = OutputProfile("VCD-PAL", (352, 288), FPS25, 1150, OutputProfile.PAL)
+    vcd_ntsc = OutputProfile("VCD-NTSC", (352, 240), FPS29997, 1150, OutputProfile.NTSC)
 
-    svcd_pal = OutputProfile("SVCD-PAL", (480, 576), FPS25, 2500,
-                             OutputProfile.PAL)
-    svcd_ntsc = OutputProfile("SVCD-NTSC", (480, 480), FPS29997, 2500,
-                              OutputProfile.NTSC)
+    svcd_pal = OutputProfile("SVCD-PAL", (480, 576), FPS25, 2500, OutputProfile.PAL)
+    svcd_ntsc = OutputProfile(
+        "SVCD-NTSC", (480, 480), FPS29997, 2500, OutputProfile.NTSC
+    )
 
-    dvd_pal = OutputProfile("DVD-PAL", (720, 576), FPS25, 8000,
-                            OutputProfile.PAL)
-    dvd_ntsc = OutputProfile("DVD-NTSC", (720, 480), FPS29997, 8000,
-                             OutputProfile.NTSC)
+    dvd_pal = OutputProfile("DVD-PAL", (720, 576), FPS25, 8000, OutputProfile.PAL)
+    dvd_ntsc = OutputProfile("DVD-NTSC", (720, 480), FPS29997, 8000, OutputProfile.NTSC)
     result = [vcd_pal, vcd_ntsc, svcd_pal, svcd_ntsc, dvd_pal, dvd_ntsc]
     for prof in result:
         prof.SetFriendlyName(prof.GetName())
@@ -132,7 +131,7 @@ def __Create21_9Profiles() -> list[OutputProfile]:
 
     # 2160p
     for fps in [FPS24, FPS25, FPS30]:
-        prof = OutputProfile("UHD 2160p", (5120 , 2160), fps, 25000)
+        prof = OutputProfile("UHD 2160p", (5120, 2160), fps, 25000)
         profs.append(prof)
     for fps in [FPS50, FPS60]:
         prof = OutputProfile("UHD 2160p", (5120, 2160), fps, 50000)
@@ -291,7 +290,7 @@ def __Create5_4Profiles():
 
     # 2048p
     for fps in [FPS25, FPS30]:
-        prof = OutputProfile("QSXGA 2048p", (2560 , 2048), fps, 25000)
+        prof = OutputProfile("QSXGA 2048p", (2560, 2048), fps, 25000)
         profs.append(prof)
     for fps in [FPS50, FPS60]:
         prof = OutputProfile("QSXGA 2048p", (2560, 2048), fps, 50000)
@@ -438,7 +437,7 @@ def __Create1_1Profiles():
 
     # 2160p
     for fps in [FPS25, FPS30]:
-        prof = OutputProfile("UHD 2160p", (2160 , 2160), fps, 25000)
+        prof = OutputProfile("UHD 2160p", (2160, 2160), fps, 25000)
         profs.append(prof)
     for fps in [FPS50, FPS60]:
         prof = OutputProfile("UHD 2160p", (2160, 2160), fps, 50000)

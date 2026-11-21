@@ -1,82 +1,87 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2017 Jens Goepfert
 #
 
-import os
 import logging
+import os
 
 import wx
 
 from photofilmstrip.action.ActionAutoPath import ActionAutoPath
 from photofilmstrip.action.ActionCenterPath import ActionCenterPath
 from photofilmstrip.action.ActionRender import ActionRender
-
-from photofilmstrip.core.Renderers import RENDERERS
+from photofilmstrip.core.exceptions import RenderException
 from photofilmstrip.core.Picture import Picture
 from photofilmstrip.core.Project import Project
-
-from photofilmstrip.lib.Settings import Settings
-from photofilmstrip.lib.common.ObserverPattern import Observer
-from photofilmstrip.lib.jobimpl.JobManager import JobManager
-from photofilmstrip.lib.util import CheckFile
-
+from photofilmstrip.core.Renderers import RENDERERS
 from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.helper import CreateMenuItem
-from photofilmstrip.gui.ImageSectionEditor import (
-        ImageSectionEditor, EVT_RECT_CHANGED)
-from photofilmstrip.gui.PhotoFilmStripList import (
-        PhotoFilmStripList, EVT_CHANGED)
-
-from photofilmstrip.gui.util.ImageCache import ImageCache
-
-from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
-from photofilmstrip.gui.PnlEditPicture import PnlEditPicture
-from photofilmstrip.gui.PnlAddPics import PnlAddPics
 from photofilmstrip.gui.DlgConfigureAudio import DlgConfigureAudio
 from photofilmstrip.gui.DlgPositionInput import DlgPositionInput
 from photofilmstrip.gui.DlgRender import DlgRender, FormatData
+from photofilmstrip.gui.helper import CreateMenuItem
+from photofilmstrip.gui.ImageSectionEditor import EVT_RECT_CHANGED, ImageSectionEditor
+from photofilmstrip.gui.PhotoFilmStripList import EVT_CHANGED, PhotoFilmStripList
+from photofilmstrip.gui.PnlAddPics import PnlAddPics
+from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
+from photofilmstrip.gui.PnlEditPicture import PnlEditPicture
+from photofilmstrip.gui.util.ImageCache import ImageCache
 from photofilmstrip.gui.WxProjectFile import WxProjectFile
-from photofilmstrip.core.exceptions import RenderException
+from photofilmstrip.lib.common.ObserverPattern import Observer
+from photofilmstrip.lib.jobimpl.JobManager import JobManager
+from photofilmstrip.lib.Settings import Settings
+from photofilmstrip.lib.util import CheckFile
 
-[wxID_PNLPFSPROJECT, wxID_PNLPFSPROJECTBITMAPLEFT,
- wxID_PNLPFSPROJECTBITMAPRIGHT, wxID_PNLPFSPROJECTCMDMOVELEFT,
- wxID_PNLPFSPROJECTCMDMOVERIGHT, wxID_PNLPFSPROJECTCMDREMOVE,
- wxID_PNLPFSPROJECTLVPICS, wxID_PNLPFSPROJECTPANELTOP,
- wxID_PNLPFSPROJECTPNLADDPICS, wxID_PNLPFSPROJECTPNLEDITPICTURE,
- wxID_PNLPFSPROJECTTOOLBARIMGSECT,
+[
+    wxID_PNLPFSPROJECT,
+    wxID_PNLPFSPROJECTBITMAPLEFT,
+    wxID_PNLPFSPROJECTBITMAPRIGHT,
+    wxID_PNLPFSPROJECTCMDMOVELEFT,
+    wxID_PNLPFSPROJECTCMDMOVERIGHT,
+    wxID_PNLPFSPROJECTCMDREMOVE,
+    wxID_PNLPFSPROJECTLVPICS,
+    wxID_PNLPFSPROJECTPANELTOP,
+    wxID_PNLPFSPROJECTPNLADDPICS,
+    wxID_PNLPFSPROJECTPNLEDITPICTURE,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECT,
 ] = [wx.NewIdRef() for _init_ctrls in range(11)]
 
-[wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST,
- wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT,
- wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT,
- wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK, wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP,
- wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH,
+[
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP,
+    wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH,
 ] = [wx.NewIdRef() for _init_coll_toolBarImgSect_Tools in range(6)]
 
-[ID_PIC_MOVE_LEFT,
- ID_PIC_MOVE_RIGHT,
- ID_PIC_REMOVE,
- ID_PIC_ROTATE_CW,
- ID_PIC_ROTATE_CCW,
- ID_PIC_MOTION_RANDOM,
- ID_PIC_MOTION_CENTER,
- ID_PIC_IMPORT,
- ID_MUSIC,
- ID_RENDER_FILMSTRIP,
- ID_EXPORT, ID_IMPORT,
+[
+    ID_PIC_MOVE_LEFT,
+    ID_PIC_MOVE_RIGHT,
+    ID_PIC_REMOVE,
+    ID_PIC_ROTATE_CW,
+    ID_PIC_ROTATE_CCW,
+    ID_PIC_MOTION_RANDOM,
+    ID_PIC_MOTION_CENTER,
+    ID_PIC_IMPORT,
+    ID_MUSIC,
+    ID_RENDER_FILMSTRIP,
+    ID_EXPORT,
+    ID_IMPORT,
 ] = [wx.NewIdRef() for __ in range(12)]
 
 
 class PnlPfsProject(PnlEditorPage, Observer):
-
-    _custom_classes = {"wx.Panel": ["PnlEditorPage",
-                                    "ImageSectionEditor",
-                                    "PnlEditPicture",
-                                    "PnlAddPics"],
-                       "wx.ListView": ["PhotoFilmStripList"]}
+    _custom_classes = {
+        "wx.Panel": [
+            "PnlEditorPage",
+            "ImageSectionEditor",
+            "PnlEditPicture",
+            "PnlAddPics",
+        ],
+        "wx.ListView": ["PhotoFilmStripList"],
+    }
 
     def _init_coll_sizerPictures_Items(self, parent):
         # generated method, don't edit
@@ -97,8 +102,7 @@ class PnlPfsProject(PnlEditorPage, Observer):
         # generated method, don't edit
 
         parent.Add(self.panelTop, 1, border=0, flag=wx.EXPAND)
-        parent.Add(self.pnlAddPics, 1, border=0,
-              flag=wx.ALIGN_CENTER_HORIZONTAL)
+        parent.Add(self.pnlAddPics, 1, border=0, flag=wx.ALIGN_CENTER_HORIZONTAL)
         parent.Add(self.pnlEditPicture, 0, border=0, flag=wx.EXPAND)
         parent.Add(self.sizerPictures, 0, border=0, flag=wx.EXPAND)
 
@@ -112,44 +116,75 @@ class PnlPfsProject(PnlEditorPage, Observer):
     def _init_coll_toolBarImgSect_Tools(self, parent):
         # generated method, don't edit
 
-        parent.AddTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH, "",
-                       Art.GetBitmapBundle('PFS_MOTION_RANDOM', wx.ART_TOOLBAR),
-                       _("Random motion"))
+        parent.AddTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH,
+            "",
+            Art.GetBitmapBundle("PFS_MOTION_RANDOM", wx.ART_TOOLBAR),
+            _("Random motion"),
+        )
         parent.AddSeparator()
-        parent.AddTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT,
-                       _("Set motion start to end"),
-                       Art.GetBitmapBundle('PFS_MOTION_START_TO_END', wx.ART_TOOLBAR),
-                       _("Set motion start to end"))
-        parent.AddTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT,
-                       _("Set motion end to start"),
-                       Art.GetBitmapBundle('PFS_MOTION_END_TO_START', wx.ART_TOOLBAR),
-                       _("Set motion end to start"))
-        parent.AddTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP,
-                       _("Swap motion"),
-                       Art.GetBitmapBundle('PFS_MOTION_SWAP', wx.ART_TOOLBAR),
-                       _("Swap motion"))
+        parent.AddTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT,
+            _("Set motion start to end"),
+            Art.GetBitmapBundle("PFS_MOTION_START_TO_END", wx.ART_TOOLBAR),
+            _("Set motion start to end"),
+        )
+        parent.AddTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT,
+            _("Set motion end to start"),
+            Art.GetBitmapBundle("PFS_MOTION_END_TO_START", wx.ART_TOOLBAR),
+            _("Set motion end to start"),
+        )
+        parent.AddTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP,
+            _("Swap motion"),
+            Art.GetBitmapBundle("PFS_MOTION_SWAP", wx.ART_TOOLBAR),
+            _("Swap motion"),
+        )
         parent.AddSeparator()
-        parent.AddTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST,
-                       _("Adjust motion manual"),
-                       Art.GetBitmapBundle('PFS_MOTION_MANUAL', wx.ART_TOOLBAR),
-                       _("Adjust motion manual"))
+        parent.AddTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST,
+            _("Adjust motion manual"),
+            Art.GetBitmapBundle("PFS_MOTION_MANUAL", wx.ART_TOOLBAR),
+            _("Adjust motion manual"),
+        )
         parent.AddSeparator()
-        parent.AddCheckTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
-                            _("Preserve image dimension"),
-                            Art.GetBitmapBundle('PFS_LOCK', wx.ART_TOOLBAR),
-                            shortHelp=_("Preserve image dimension"))
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectToolAutoPath,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH)
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectToolLeftToRight,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT)
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectToolRightToLeft,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT)
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectToolAdjust,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST)
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectSwap,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP)
-        self.Bind(wx.EVT_TOOL, self.OnToolBarImgSectUnlockTool,
-              id=wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK)
+        parent.AddCheckTool(
+            wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
+            _("Preserve image dimension"),
+            Art.GetBitmapBundle("PFS_LOCK", wx.ART_TOOLBAR),
+            shortHelp=_("Preserve image dimension"),
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectToolAutoPath,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTTOPATH,
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectToolLeftToRight,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTFTTORIGHT,
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectToolRightToLeft,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTGHTTOLEFT,
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectToolAdjust,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTADJUST,
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectSwap,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTSWAP,
+        )
+        self.Bind(
+            wx.EVT_TOOL,
+            self.OnToolBarImgSectUnlockTool,
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
+        )
 
         parent.Realize()
 
@@ -172,69 +207,130 @@ class PnlPfsProject(PnlEditorPage, Observer):
         self.panelTop.SetSizer(sizerPnlTop)
 
     def _InitCtrls(self):
-        self.panelTop = wx.Panel(id=wxID_PNLPFSPROJECTPANELTOP,
-              name="panelTop", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.panelTop = wx.Panel(
+            id=wxID_PNLPFSPROJECTPANELTOP,
+            name="panelTop",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.bitmapLeft = ImageSectionEditor(id=wxID_PNLPFSPROJECTBITMAPLEFT,
-              name="bitmapLeft", parent=self.panelTop, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.bitmapLeft = ImageSectionEditor(
+            id=wxID_PNLPFSPROJECTBITMAPLEFT,
+            name="bitmapLeft",
+            parent=self.panelTop,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.toolBarImgSect = wx.ToolBar(id=wxID_PNLPFSPROJECTTOOLBARIMGSECT,
-              name="toolBarImgSect", parent=self.panelTop,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.TB_VERTICAL | wx.NO_BORDER | wx.TB_NODIVIDER)
+        self.toolBarImgSect = wx.ToolBar(
+            id=wxID_PNLPFSPROJECTTOOLBARIMGSECT,
+            name="toolBarImgSect",
+            parent=self.panelTop,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TB_VERTICAL | wx.NO_BORDER | wx.TB_NODIVIDER,
+        )
 
-        self.bitmapRight = ImageSectionEditor(id=wxID_PNLPFSPROJECTBITMAPRIGHT,
-              name="bitmapRight", parent=self.panelTop, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.bitmapRight = ImageSectionEditor(
+            id=wxID_PNLPFSPROJECTBITMAPRIGHT,
+            name="bitmapRight",
+            parent=self.panelTop,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.pnlAddPics = PnlAddPics(id=wxID_PNLPFSPROJECTPNLADDPICS,
-              name="pnlAddPics", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlAddPics = PnlAddPics(
+            id=wxID_PNLPFSPROJECTPNLADDPICS,
+            name="pnlAddPics",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.pnlEditPicture = PnlEditPicture(id=wxID_PNLPFSPROJECTPNLEDITPICTURE,
-              name="pnlEditPicture", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlEditPicture = PnlEditPicture(
+            id=wxID_PNLPFSPROJECTPNLEDITPICTURE,
+            name="pnlEditPicture",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.lvPics = PhotoFilmStripList(id=wxID_PNLPFSPROJECTLVPICS,
-              name="lvPics", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1),
-              style=wx.HSCROLL)  # | wx.ALWAYS_SHOW_SB)
-        self.lvPics.Bind(wx.EVT_LIST_ITEM_SELECTED,
-              self.OnLvPicsSelectionChanged, id=wxID_PNLPFSPROJECTLVPICS)
+        self.lvPics = PhotoFilmStripList(
+            id=wxID_PNLPFSPROJECTLVPICS,
+            name="lvPics",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.HSCROLL,
+        )  # | wx.ALWAYS_SHOW_SB)
+        self.lvPics.Bind(
+            wx.EVT_LIST_ITEM_SELECTED,
+            self.OnLvPicsSelectionChanged,
+            id=wxID_PNLPFSPROJECTLVPICS,
+        )
 
-        self.cmdMoveLeft = wx.BitmapButton(bitmap=Art.GetBitmapBundle('PFS_IMAGE_MOVING_LEFT', wx.ART_TOOLBAR),
-              id=wxID_PNLPFSPROJECTCMDMOVELEFT,
-              name="cmdMoveLeft", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.BU_AUTODRAW)
-        self.cmdMoveLeft.SetBitmapDisabled(Art.GetBitmapBundle('PFS_IMAGE_MOVING_LEFT_D', wx.ART_TOOLBAR))
-        self.cmdMoveLeft.Bind(wx.EVT_BUTTON, self.OnCmdMoveLeftButton,
-              id=wxID_PNLPFSPROJECTCMDMOVELEFT)
+        self.cmdMoveLeft = wx.BitmapButton(
+            bitmap=Art.GetBitmapBundle("PFS_IMAGE_MOVING_LEFT", wx.ART_TOOLBAR),
+            id=wxID_PNLPFSPROJECTCMDMOVELEFT,
+            name="cmdMoveLeft",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdMoveLeft.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_LEFT_D", wx.ART_TOOLBAR)
+        )
+        self.cmdMoveLeft.Bind(
+            wx.EVT_BUTTON, self.OnCmdMoveLeftButton, id=wxID_PNLPFSPROJECTCMDMOVELEFT
+        )
 
-        self.cmdMoveRight = wx.BitmapButton(bitmap=Art.GetBitmapBundle('PFS_IMAGE_MOVING_RIGHT', wx.ART_TOOLBAR),
-              id=wxID_PNLPFSPROJECTCMDMOVERIGHT, name="cmdMoveRight",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.BU_AUTODRAW)
-        self.cmdMoveRight.SetBitmapDisabled(Art.GetBitmapBundle('PFS_IMAGE_MOVING_RIGHT_D', wx.ART_TOOLBAR))
-        self.cmdMoveRight.Bind(wx.EVT_BUTTON, self.OnCmdMoveRightButton,
-              id=wxID_PNLPFSPROJECTCMDMOVERIGHT)
+        self.cmdMoveRight = wx.BitmapButton(
+            bitmap=Art.GetBitmapBundle("PFS_IMAGE_MOVING_RIGHT", wx.ART_TOOLBAR),
+            id=wxID_PNLPFSPROJECTCMDMOVERIGHT,
+            name="cmdMoveRight",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdMoveRight.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_RIGHT_D", wx.ART_TOOLBAR)
+        )
+        self.cmdMoveRight.Bind(
+            wx.EVT_BUTTON, self.OnCmdMoveRightButton, id=wxID_PNLPFSPROJECTCMDMOVERIGHT
+        )
 
-        self.cmdRemove = wx.BitmapButton(bitmap=Art.GetBitmapBundle('PFS_IMAGE_REMOVE', wx.ART_TOOLBAR),
-              id=wxID_PNLPFSPROJECTCMDREMOVE,
-              name="cmdRemove", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.BU_AUTODRAW)
-        self.cmdRemove.SetBitmapDisabled(Art.GetBitmapBundle('PFS_IMAGE_REMOVE_D', wx.ART_TOOLBAR))
-        self.cmdRemove.Bind(wx.EVT_BUTTON, self.OnCmdRemoveButton,
-              id=wxID_PNLPFSPROJECTCMDREMOVE)
+        self.cmdRemove = wx.BitmapButton(
+            bitmap=Art.GetBitmapBundle("PFS_IMAGE_REMOVE", wx.ART_TOOLBAR),
+            id=wxID_PNLPFSPROJECTCMDREMOVE,
+            name="cmdRemove",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdRemove.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_IMAGE_REMOVE_D", wx.ART_TOOLBAR)
+        )
+        self.cmdRemove.Bind(
+            wx.EVT_BUTTON, self.OnCmdRemoveButton, id=wxID_PNLPFSPROJECTCMDREMOVE
+        )
 
         self._init_coll_toolBarImgSect_Tools(self.toolBarImgSect)
 
         self._init_sizers()
 
     def __init__(self, parent, project):
-        PnlEditorPage.__init__(self, parent, id=wxID_PNLPFSPROJECT,
-                               name="PnlPfsProject")
+        PnlEditorPage.__init__(
+            self, parent, id=wxID_PNLPFSPROJECT, name="PnlPfsProject"
+        )
         self.SetClientSize(self.FromDIP(wx.Size(400, 250)))
 
         self._InitCtrls()
@@ -244,7 +340,8 @@ class PnlPfsProject(PnlEditorPage, Observer):
         self._imageCache = ImageCache(
             self.lvPics,
             PhotoFilmStripList.THUMB_HEIGHT,
-            Art.GetBitmap(wx.ART_NORMAL_FILE, size=wx.Size(120, 120)))  # TODO: PFS_ART)
+            Art.GetBitmap(wx.ART_NORMAL_FILE, size=wx.Size(120, 120)),
+        )  # TODO: PFS_ART)
         self.lvPics.SetImageCache(self._imageCache)
 
         self.imgProxyLeft = None
@@ -291,48 +388,72 @@ class PnlPfsProject(PnlEditorPage, Observer):
         return True
 
     def AddMenuFileActions(self, menu):
-#        CreateMenuItem(menu, self.ID_IMPORT, _("&Import Project"))
-#        CreateMenuItem(menu, self.ID_EXPORT, _("&Export Project"))
-#        menu.AppendSeparator()
+        # CreateMenuItem(menu, self.ID_IMPORT, _("&Import Project"))
+        # CreateMenuItem(menu, self.ID_EXPORT, _("&Export Project"))
+        # menu.AppendSeparator()
         pass
 
     def AddMenuEditActions(self, menu):
-        CreateMenuItem(menu, ID_PIC_IMPORT,
-                       _("&Import Pictures") + "\tCtrl+I",
-                       Art.GetBitmapBundle('PFS_IMPORT_PICTURES', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMPORT_PICTURES_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_PIC_IMPORT,
+            _("&Import Pictures") + "\tCtrl+I",
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, ID_PIC_MOVE_LEFT,
-                       _("Move picture &left"),
-                       Art.GetBitmapBundle('PFS_IMAGE_MOVING_LEFT', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMAGE_MOVING_LEFT_D', wx.ART_MENU))
-        CreateMenuItem(menu, ID_PIC_MOVE_RIGHT,
-                       _("Move picture &right"),
-                       Art.GetBitmapBundle('PFS_IMAGE_MOVING_RIGHT', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMAGE_MOVING_RIGHT_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_PIC_MOVE_LEFT,
+            _("Move picture &left"),
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_LEFT", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_LEFT_D", wx.ART_MENU),
+        )
+        CreateMenuItem(
+            menu,
+            ID_PIC_MOVE_RIGHT,
+            _("Move picture &right"),
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_RIGHT", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMAGE_MOVING_RIGHT_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, ID_PIC_REMOVE,
-                       _("R&emove Picture") + "\tCtrl+Del",
-                       Art.GetBitmapBundle('PFS_IMAGE_REMOVE', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMAGE_REMOVE_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_PIC_REMOVE,
+            _("R&emove Picture") + "\tCtrl+Del",
+            Art.GetBitmapBundle("PFS_IMAGE_REMOVE", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMAGE_REMOVE_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, ID_PIC_ROTATE_CW,
-                       _("Rotate &clockwise") + "\tCtrl+r",
-                       Art.GetBitmapBundle('PFS_IMAGE_ROTATION_RIGHT', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMAGE_ROTATION_RIGHT_D', wx.ART_MENU))
-        CreateMenuItem(menu, ID_PIC_ROTATE_CCW,
-                       _("Rotate counter clock&wise") + "\tCtrl+l",
-                       Art.GetBitmapBundle('PFS_IMAGE_ROTATION_LEFT', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMAGE_ROTATION_LEFT_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_PIC_ROTATE_CW,
+            _("Rotate &clockwise") + "\tCtrl+r",
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_RIGHT", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_RIGHT_D", wx.ART_MENU),
+        )
+        CreateMenuItem(
+            menu,
+            ID_PIC_ROTATE_CCW,
+            _("Rotate counter clock&wise") + "\tCtrl+l",
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_LEFT", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMAGE_ROTATION_LEFT_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, ID_PIC_MOTION_RANDOM,
-                       _("Random &motion") + "\tCtrl+d",
-                       Art.GetBitmapBundle('PFS_MOTION_RANDOM', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_MOTION_RANDOM_D', wx.ART_MENU))
-        CreateMenuItem(menu, ID_PIC_MOTION_CENTER,
-                       _("Centralize m&otion") + "\tCtrl+f",
-                       Art.GetBitmapBundle('PFS_MOTION_CENTER', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_MOTION_CENTER_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_PIC_MOTION_RANDOM,
+            _("Random &motion") + "\tCtrl+d",
+            Art.GetBitmapBundle("PFS_MOTION_RANDOM", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_MOTION_RANDOM_D", wx.ART_MENU),
+        )
+        CreateMenuItem(
+            menu,
+            ID_PIC_MOTION_CENTER,
+            _("Centralize m&otion") + "\tCtrl+f",
+            Art.GetBitmapBundle("PFS_MOTION_CENTER", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_MOTION_CENTER_D", wx.ART_MENU),
+        )
 
     def ConnectEvents(self, evtHandler):
         evtHandler.Bind(wx.EVT_MENU, self.OnProjectExport, id=ID_EXPORT)
@@ -352,49 +473,76 @@ class PnlPfsProject(PnlEditorPage, Observer):
         evtHandler.Bind(wx.EVT_MENU, self.OnRenderFilmstrip, id=ID_RENDER_FILMSTRIP)
 
         evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_REMOVE)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_ROTATE_CCW)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_ROTATE_CW)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOVE_LEFT)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOVE_RIGHT)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOTION_RANDOM)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOTION_CENTER)
-        evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckProjectReady, id=ID_RENDER_FILMSTRIP)
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_ROTATE_CCW
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_ROTATE_CW
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOVE_LEFT
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOVE_RIGHT
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOTION_RANDOM
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckImageSelected, id=ID_PIC_MOTION_CENTER
+        )
+        evtHandler.Bind(
+            wx.EVT_UPDATE_UI, self.OnCheckProjectReady, id=ID_RENDER_FILMSTRIP
+        )
 
     def DisconnEvents(self, evtHandler):
-        for wId in [ID_EXPORT, ID_IMPORT,
-                    ID_PIC_MOVE_LEFT, ID_PIC_MOVE_RIGHT, ID_PIC_REMOVE,
-                    ID_PIC_ROTATE_CCW, ID_PIC_ROTATE_CW, ID_PIC_MOTION_RANDOM,
-                    ID_PIC_MOTION_CENTER, ID_PIC_IMPORT, ID_MUSIC, ID_RENDER_FILMSTRIP]:
+        for wId in [
+            ID_EXPORT,
+            ID_IMPORT,
+            ID_PIC_MOVE_LEFT,
+            ID_PIC_MOVE_RIGHT,
+            ID_PIC_REMOVE,
+            ID_PIC_ROTATE_CCW,
+            ID_PIC_ROTATE_CW,
+            ID_PIC_MOTION_RANDOM,
+            ID_PIC_MOTION_CENTER,
+            ID_PIC_IMPORT,
+            ID_MUSIC,
+            ID_RENDER_FILMSTRIP,
+        ]:
             while evtHandler.Disconnect(wId):
                 pass
 
     def GetSelectedImageState(self):
         items = self.lvPics.GetSelected()
         if len(items) == 0:
-            kind = 'none'
+            kind = "none"
         elif items[0] == 0:
             if self.lvPics.GetItemCount() == 1:
-                kind = 'none'  # to disable move buttons
+                kind = "none"  # to disable move buttons
             else:
-                kind = 'first'
+                kind = "first"
         elif items[0] == self.lvPics.GetItemCount() - 1:
-            kind = 'last'
+            kind = "last"
         else:
-            kind = 'any'
+            kind = "any"
 
-#        if len(items) > 1:
-#            kind = 'multi'
+        # if len(items) > 1:
+        #     kind = 'multi'
 
         return kind
 
     def OnProjectExport(self, event):
         prj = self.__project
         curFilePath = prj.GetFilename()
-        dlg = wx.FileDialog(self, _("Export slideshow"),
-                            Settings().GetProjectPath(),
-                            curFilePath,
-                            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
-                            wx.FD_SAVE)
+        dlg = wx.FileDialog(
+            self,
+            _("Export slideshow"),
+            Settings().GetProjectPath(),
+            curFilePath,
+            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
+            wx.FD_SAVE,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             filepath = dlg.GetPath()
             if os.path.splitext(filepath)[1].lower() != ".ppfs":
@@ -404,10 +552,14 @@ class PnlPfsProject(PnlEditorPage, Observer):
             prjFile.Save(True)
 
     def OnProjectImport(self, event):
-        dlg = wx.FileDialog(self, _("Import Slideshow"),
-                            Settings().GetProjectPath(), "",
-                            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
-                            wx.FD_OPEN)
+        dlg = wx.FileDialog(
+            self,
+            _("Import Slideshow"),
+            Settings().GetProjectPath(),
+            "",
+            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
+            wx.FD_OPEN,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             filepath = dlg.GetPath()
 
@@ -415,10 +567,14 @@ class PnlPfsProject(PnlEditorPage, Observer):
             prjFile.Load()
 
     def OnImportPics(self, event):
-        dlg = wx.FileDialog(self, _("Import images"),
-                            Settings().GetImagePath(), "",
-                            _("Image files") + " (*.*)|*.*",
-                            wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_PREVIEW)
+        dlg = wx.FileDialog(
+            self,
+            _("Import images"),
+            Settings().GetImagePath(),
+            "",
+            _("Image files") + " (*.*)|*.*",
+            wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_PREVIEW,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             pics = []
             for path in dlg.GetPaths():
@@ -430,9 +586,9 @@ class PnlPfsProject(PnlEditorPage, Observer):
                 self._imageCache.RegisterPicture(pic)
 
             selItms = self.lvPics.GetSelected()
-            self.InsertPictures(pics,
-                                selItms[0] + 1 if selItms else None,
-                                autopath=True)
+            self.InsertPictures(
+                pics, selItms[0] + 1 if selItms else None, autopath=True
+            )
 
             Settings().SetImagePath(os.path.dirname(path))
 
@@ -464,19 +620,15 @@ class PnlPfsProject(PnlEditorPage, Observer):
         finally:
             dlg.Destroy()
 
-        ar = ActionRender(project,
-                          profile,
-                          rendererClass,
-                          draftMode)
+        ar = ActionRender(project, profile, rendererClass, draftMode)
         try:
             ar.Execute()
             renderJob = ar.GetRenderJob()
             JobManager().EnqueueContext(renderJob)
         except RenderException as exc:
-            dlg = wx.MessageDialog(self,
-                                   exc.GetMessage(),
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self, exc.GetMessage(), _("Error"), wx.OK | wx.ICON_ERROR
+            )
             dlg.ShowModal()
             dlg.Destroy()
 
@@ -485,10 +637,10 @@ class PnlPfsProject(PnlEditorPage, Observer):
         kind = self.GetSelectedImageState()
         if event.GetId() == ID_PIC_MOVE_LEFT:
             # FIXME: does not work with multiselect
-            value = kind not in ['first', 'none'] and value
+            value = kind not in ["first", "none"] and value
         elif event.GetId() == ID_PIC_MOVE_RIGHT:
             # FIXME: does not work with multiselect
-            value = kind not in ['last', 'none'] and value
+            value = kind not in ["last", "none"] and value
         event.Enable(value)
 
     def OnCheckProjectReady(self, event):
@@ -662,10 +814,12 @@ class PnlPfsProject(PnlEditorPage, Observer):
     def PrepareRendering(self):
         for audioFile in self.__project.GetAudioFiles():
             if not CheckFile(audioFile):
-                dlg = wx.MessageDialog(self,
-                                       _("Audio file '%s' does not exist! Continue anyway?") % audioFile,
-                                       _("Warning"),
-                                       wx.YES_NO | wx.ICON_WARNING)
+                dlg = wx.MessageDialog(
+                    self,
+                    _("Audio file '%s' does not exist! Continue anyway?") % audioFile,
+                    _("Warning"),
+                    wx.YES_NO | wx.ICON_WARNING,
+                )
                 dlgResult = dlg.ShowModal()
                 dlg.Destroy()
                 if dlgResult == wx.ID_NO:
@@ -703,29 +857,29 @@ class PnlPfsProject(PnlEditorPage, Observer):
 
     def ObservableUpdate(self, obj, arg):
         if isinstance(obj, Picture):
-            if arg == 'bitmap':
+            if arg == "bitmap":
                 if self.bitmapLeft._imgProxy._picture is obj:
                     self.imgProxyLeft.SetPicture(obj)
                 elif self.bitmapRight._imgProxy._picture is obj:
                     self.imgProxyRight.SetPicture(obj)
                 self.lvPics.Refresh()
 
-            if arg == 'duration':
+            if arg == "duration":
                 self.__project.Notify("duration")
 
-            if arg == 'start' and self.bitmapLeft._imgProxy._picture is obj:
+            if arg == "start" and self.bitmapLeft._imgProxy._picture is obj:
                 self.bitmapLeft.SetSection(wx.Rect(*obj.GetStartRect()))
 
-            if arg == 'target' and self.bitmapLeft._imgProxy._picture is obj:
+            if arg == "target" and self.bitmapLeft._imgProxy._picture is obj:
                 self.bitmapRight.SetSection(wx.Rect(*obj.GetTargetRect()))
 
             self.SetChanged(True)
 
         elif isinstance(obj, Project):
-            if arg == 'duration':
+            if arg == "duration":
                 self.pnlEditPicture.SetupModeByProject(self.__project)
                 self.SetChanged(True)
-            elif arg in ('audiofile', 'loop'):
+            elif arg in ("audiofile", "loop"):
                 self.SetChanged(True)
 
     def IsReady(self):
@@ -737,39 +891,43 @@ class PnlPfsProject(PnlEditorPage, Observer):
     def _CheckAndSetLock(self, pic):
         unlocked = False
         for rect in (pic.GetStartRect(), pic.GetTargetRect()):
-            if rect[0] < 0 or rect[1] < 0 \
-            or rect[2] > pic.GetWidth() or rect[3] > pic.GetHeight() \
-            or rect[0] + rect[2] > pic.GetWidth() \
-            or rect[1] + rect[3] > pic.GetHeight():
+            if (
+                rect[0] < 0
+                or rect[1] < 0
+                or rect[2] > pic.GetWidth()
+                or rect[3] > pic.GetHeight()
+                or rect[0] + rect[2] > pic.GetWidth()
+                or rect[1] + rect[3] > pic.GetHeight()
+            ):
                 unlocked = True
                 break
-        self.toolBarImgSect.ToggleTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
-                                       unlocked)
+        self.toolBarImgSect.ToggleTool(wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK, unlocked)
         if unlocked:
-            resName = 'PFS_UNLOCK'
+            resName = "PFS_UNLOCK"
         else:
-            resName = 'PFS_LOCK'
+            resName = "PFS_LOCK"
         self.toolBarImgSect.SetToolNormalBitmap(
             wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
-            Art.GetBitmapBundle(resName, wx.ART_TOOLBAR))
+            Art.GetBitmapBundle(resName, wx.ART_TOOLBAR),
+        )
         self.bitmapLeft.SetLock(not unlocked)
         self.bitmapRight.SetLock(not unlocked)
 
     def OnToolBarImgSectUnlockTool(self, event):
         if event.IsChecked():
-            resName = 'PFS_UNLOCK'
+            resName = "PFS_UNLOCK"
         else:
-            resName = 'PFS_LOCK'
+            resName = "PFS_LOCK"
         self.toolBarImgSect.SetToolNormalBitmap(
             wxID_PNLPFSPROJECTTOOLBARIMGSECTUNLOCK,
-            Art.GetBitmapBundle(resName, wx.ART_TOOLBAR))
+            Art.GetBitmapBundle(resName, wx.ART_TOOLBAR),
+        )
 
         self.bitmapLeft.SetLock(not event.IsChecked())
         self.bitmapRight.SetLock(not event.IsChecked())
 
 
 class ImageDropTarget(wx.FileDropTarget):
-
     def __init__(self, pnlPfs):
         wx.FileDropTarget.__init__(self)
         self.pnlPfs = pnlPfs
@@ -781,18 +939,19 @@ class ImageDropTarget(wx.FileDropTarget):
         pics = []
         for path in filenames:
             ext = os.path.splitext(path)[1].lower()
-            if ext in ['.jpg', '.jpeg', '.png', '.bmp']:
+            if ext in [".jpg", ".jpeg", ".png", ".bmp"]:
                 pic = Picture(path)
                 pics.append(pic)
 
         if pics:
-            self.pnlPfs.InsertPictures(pics, itm + 1 if itm != wx.NOT_FOUND else None, True)
+            self.pnlPfs.InsertPictures(
+                pics, itm + 1 if itm != wx.NOT_FOUND else None, True
+            )
             return True
         return False
 
 
 class RendererProvider:
-
     DEFAULT_FORMAT = "x264/AC3 (MKV)"
 
     def __init__(self):

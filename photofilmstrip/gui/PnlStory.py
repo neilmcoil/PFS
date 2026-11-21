@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,38 +9,36 @@ import os
 import wx
 import wx.lib.scrolledpanel
 
-from photofilmstrip.lib.common.ObserverPattern import Observer
-from photofilmstrip.lib.Settings import Settings
-from photofilmstrip.lib.jobimpl.JobManager import JobManager
-from photofilmstrip.lib.jobimpl.VisualJob import VisualJob
-from photofilmstrip.lib.util import StartFile
-
 from photofilmstrip.core.Aspect import Aspect
-from photofilmstrip.core.Media import Media, MediaOrientation, MediaAudioLevel
-from photofilmstrip.core.OutputProfile import OutputProfile, FPS25
-from photofilmstrip.core.StoryFile import StoryFile
+from photofilmstrip.core.Media import Media, MediaAudioLevel, MediaOrientation
+from photofilmstrip.core.OutputProfile import FPS25, OutputProfile
 from photofilmstrip.core.StoryEngine import StoryEngine
-
+from photofilmstrip.core.StoryFile import StoryFile
 from photofilmstrip.gui.Art import Art
 from photofilmstrip.gui.ctrls.PnlNotification import PnlNotification
 from photofilmstrip.gui.DlgRender import DlgRender, FormatData
-from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
 from photofilmstrip.gui.helper import CreateMenuItem
+from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
 from photofilmstrip.gui.PnlStoryGuide import PnlStoryGuide
+from photofilmstrip.lib.common.ObserverPattern import Observer
+from photofilmstrip.lib.jobimpl.JobManager import JobManager
+from photofilmstrip.lib.jobimpl.VisualJob import VisualJob
+from photofilmstrip.lib.Settings import Settings
+from photofilmstrip.lib.util import StartFile
 
-[ID_MEDIA_ADD,
- ID_MEDIA_MOVE_UP,
- ID_MEDIA_MOVE_DOWN,
- ID_MEDIA_MOVE_OUT,
- ID_MEDIA_MOVE_IN,
- ID_MEDIA_REMOVE,
- ID_RENDER,
- ID_PREVIEW,
+[
+    ID_MEDIA_ADD,
+    ID_MEDIA_MOVE_UP,
+    ID_MEDIA_MOVE_DOWN,
+    ID_MEDIA_MOVE_OUT,
+    ID_MEDIA_MOVE_IN,
+    ID_MEDIA_REMOVE,
+    ID_RENDER,
+    ID_PREVIEW,
 ] = [wx.NewIdRef() for __ in range(8)]
 
 
 class PnlStory(PnlEditorPage, Observer):
-
     def __init__(self, parent, story):
         PnlEditorPage.__init__(self, parent)
         self.__story = story
@@ -96,10 +93,14 @@ class PnlStory(PnlEditorPage, Observer):
         event.Skip()
 
     def _OnAddMedia(self, event):  # pylint: disable=unused-argument
-        dlg = wx.FileDialog(self, _("Add media"),
-                            Settings().GetProjectPath(), "",
-                            _("Media files") + " (*.*)|*.*",
-                            wx.FD_OPEN | wx.FD_PREVIEW | wx.FD_MULTIPLE)
+        dlg = wx.FileDialog(
+            self,
+            _("Add media"),
+            Settings().GetProjectPath(),
+            "",
+            _("Media files") + " (*.*)|*.*",
+            wx.FD_OPEN | wx.FD_PREVIEW | wx.FD_MULTIPLE,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             itmParent, offset = self.treeCtrlr.GetInsertInfo()
             for idx, path in enumerate(dlg.GetPaths()):
@@ -174,10 +175,14 @@ class PnlStory(PnlEditorPage, Observer):
         finally:
             dlg.Destroy()
 
-        dlg = wx.FileDialog(self, _("Video file"),
-                            Settings().GetProjectPath(), "",
-                            _("Video files") + " (*.*)|*.*",
-                            wx.FD_SAVE)
+        dlg = wx.FileDialog(
+            self,
+            _("Video file"),
+            Settings().GetProjectPath(),
+            "",
+            _("Video files") + " (*.*)|*.*",
+            wx.FD_SAVE,
+        )
         try:
             if dlg.ShowModal() == wx.ID_OK:
                 self._OnStart(dlg.GetPath(), profile, gstElements)
@@ -198,8 +203,7 @@ class PnlStory(PnlEditorPage, Observer):
             label = _("Generate video %s") % outpath
             groupId = "render"
 
-        wxvJob = VisualJob(label, vj.Execute, maxProgress=100,
-                           groupId=groupId)
+        wxvJob = VisualJob(label, vj.Execute, maxProgress=100, groupId=groupId)
         if outpath:
             wxvJob.GetOutputFile = lambda: outpath
         JobManager().EnqueueContext(wxvJob)
@@ -223,7 +227,8 @@ class PnlStory(PnlEditorPage, Observer):
 
             if media.IsAudio() and not media.GetChildren():
                 self.pnlNotification.AddNotification(
-                    _("An audio stream needs to contain at least one video stream!"))
+                    _("An audio stream needs to contain at least one video stream!")
+                )
                 isOk = False
                 break
 
@@ -270,54 +275,91 @@ class PnlStory(PnlEditorPage, Observer):
         return ".pfstory"
 
     def AddMenuEditActions(self, menu):
-        CreateMenuItem(menu, ID_MEDIA_ADD,
-                       _("Add media") + "\tCtrl+I",
-                       Art.GetBitmapBundle('PFS_IMPORT_PICTURES', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_IMPORT_PICTURES_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ID_MEDIA_ADD,
+            _("Add media") + "\tCtrl+I",
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, ID_MEDIA_MOVE_UP,
-                       _("Move up"),
-                       Art.GetBitmapBundle(wx.ART_GO_UP, wx.ART_MENU))  # TODO: PFS_ART
-        CreateMenuItem(menu, ID_MEDIA_MOVE_DOWN,
-                       _("Move down"),
-                       Art.GetBitmapBundle(wx.ART_GO_DOWN, wx.ART_MENU))  # TODO: PFS_ART
-        CreateMenuItem(menu, ID_MEDIA_REMOVE,
-                       _("Remove") + "\tCtrl+Del",
-                       Art.GetBitmapBundle(wx.ART_DELETE, wx.ART_MENU))  # TODO: PFS_ART
+        CreateMenuItem(
+            menu,
+            ID_MEDIA_MOVE_UP,
+            _("Move up"),
+            Art.GetBitmapBundle(wx.ART_GO_UP, wx.ART_MENU),
+        )  # TODO: PFS_ART
+        CreateMenuItem(
+            menu,
+            ID_MEDIA_MOVE_DOWN,
+            _("Move down"),
+            Art.GetBitmapBundle(wx.ART_GO_DOWN, wx.ART_MENU),
+        )  # TODO: PFS_ART
+        CreateMenuItem(
+            menu,
+            ID_MEDIA_REMOVE,
+            _("Remove") + "\tCtrl+Del",
+            Art.GetBitmapBundle(wx.ART_DELETE, wx.ART_MENU),
+        )  # TODO: PFS_ART
 
     def AddToolBarActions(self, toolBar):
-        toolBar.AddTool(ID_MEDIA_ADD, "",
-                        Art.GetBitmapBundle('PFS_IMPORT_PICTURES', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_IMPORT_PICTURES_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        _("Add media"), _("Add clip"))
+        toolBar.AddTool(
+            ID_MEDIA_ADD,
+            "",
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            _("Add media"),
+            _("Add clip"),
+        )
         toolBar.AddSeparator()
-        toolBar.AddTool(ID_MEDIA_MOVE_UP, "",
-                        Art.GetBitmapBundle(wx.ART_GO_UP, wx.ART_TOOLBAR),  # TODO: PFS_ART
-                        shortHelp=_("Move up"))
-        toolBar.AddTool(ID_MEDIA_MOVE_DOWN, "",
-                        Art.GetBitmapBundle(wx.ART_GO_DOWN, wx.ART_TOOLBAR),  # TODO: PFS_ART
-                        shortHelp=_("Move down"))
-        toolBar.AddTool(ID_MEDIA_MOVE_OUT, "",
-                        Art.GetBitmapBundle(wx.ART_GO_BACK, wx.ART_TOOLBAR),  # TODO: PFS_ART
-                        shortHelp=_("Move out"))
-        toolBar.AddTool(ID_MEDIA_MOVE_IN, "",
-                        Art.GetBitmapBundle(wx.ART_GO_FORWARD, wx.ART_TOOLBAR),  # TODO: PFS_ART
-                        shortHelp=_("Move in"))
+        toolBar.AddTool(
+            ID_MEDIA_MOVE_UP,
+            "",
+            Art.GetBitmapBundle(wx.ART_GO_UP, wx.ART_TOOLBAR),  # TODO: PFS_ART
+            shortHelp=_("Move up"),
+        )
+        toolBar.AddTool(
+            ID_MEDIA_MOVE_DOWN,
+            "",
+            Art.GetBitmapBundle(wx.ART_GO_DOWN, wx.ART_TOOLBAR),  # TODO: PFS_ART
+            shortHelp=_("Move down"),
+        )
+        toolBar.AddTool(
+            ID_MEDIA_MOVE_OUT,
+            "",
+            Art.GetBitmapBundle(wx.ART_GO_BACK, wx.ART_TOOLBAR),  # TODO: PFS_ART
+            shortHelp=_("Move out"),
+        )
+        toolBar.AddTool(
+            ID_MEDIA_MOVE_IN,
+            "",
+            Art.GetBitmapBundle(wx.ART_GO_FORWARD, wx.ART_TOOLBAR),  # TODO: PFS_ART
+            shortHelp=_("Move in"),
+        )
         toolBar.AddSeparator()
-        toolBar.AddTool(ID_MEDIA_REMOVE, "",
-                        Art.GetBitmapBundle(wx.ART_DELETE, wx.ART_TOOLBAR), # TODO: PFS_ART
-                        shortHelp=_("Remove"))
+        toolBar.AddTool(
+            ID_MEDIA_REMOVE,
+            "",
+            Art.GetBitmapBundle(wx.ART_DELETE, wx.ART_TOOLBAR),  # TODO: PFS_ART
+            shortHelp=_("Remove"),
+        )
         toolBar.AddSeparator()
-        toolBar.AddTool(ID_PREVIEW, "",
-                        Art.GetBitmapBundle('PFS_PLAY', wx.ART_TOOLBAR),
-                        shortHelp=_("Preview"))
-        toolBar.AddTool(ID_RENDER, "",
-                        Art.GetBitmapBundle('PFS_RENDER', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_RENDER_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        _("Render filmstrip"),
-                        _("Render filmstrip"))
+        toolBar.AddTool(
+            ID_PREVIEW,
+            "",
+            Art.GetBitmapBundle("PFS_PLAY", wx.ART_TOOLBAR),
+            shortHelp=_("Preview"),
+        )
+        toolBar.AddTool(
+            ID_RENDER,
+            "",
+            Art.GetBitmapBundle("PFS_RENDER", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_RENDER_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            _("Render filmstrip"),
+            _("Render filmstrip"),
+        )
 
     def ConnectEvents(self, evtHandler):
         evtHandler.Bind(wx.EVT_MENU, self._OnAddMedia, id=ID_MEDIA_ADD)
@@ -338,9 +380,16 @@ class PnlStory(PnlEditorPage, Observer):
         evtHandler.Bind(wx.EVT_UPDATE_UI, self.OnCheckSelection, id=ID_MEDIA_REMOVE)
 
     def DisconnEvents(self, evtHandler):
-        for wId in [ID_MEDIA_ADD, ID_MEDIA_MOVE_UP, ID_MEDIA_MOVE_DOWN,
-                    ID_MEDIA_MOVE_OUT, ID_MEDIA_MOVE_IN, ID_MEDIA_REMOVE,
-                    ID_PREVIEW, ID_RENDER]:
+        for wId in [
+            ID_MEDIA_ADD,
+            ID_MEDIA_MOVE_UP,
+            ID_MEDIA_MOVE_DOWN,
+            ID_MEDIA_MOVE_OUT,
+            ID_MEDIA_MOVE_IN,
+            ID_MEDIA_REMOVE,
+            ID_PREVIEW,
+            ID_RENDER,
+        ]:
             evtHandler.Disconnect(wId)
 
     def Init(self):
@@ -355,12 +404,11 @@ class PnlStory(PnlEditorPage, Observer):
 
 
 class TreeController:
-
     def __init__(self, project, treeIf, observer):
-        '''
+        """
         :type project: photofilmstrip.core.Media.Media
         :type treeIf: TreeIF
-        '''
+        """
         self.treeIf = treeIf
         self.hiddenRoot = Media("")
         self.hiddenRoot.AddObserver(observer)
@@ -468,21 +516,28 @@ class TreeController:
         selMedia = self.treeIf.GetItemData(wxItm)
         parent = selMedia.GetParent()
         idx = selMedia.GetIndex()
-        if idx == 0 or selMedia.GetChildren() or parent is not self.treeIf.GetItemData(self.treeIf.GetRoot()):
+        if (
+            idx == 0
+            or selMedia.GetChildren()
+            or parent is not self.treeIf.GetItemData(self.treeIf.GetRoot())
+        ):
             raise ValueError(_("It's not allowed to create more than two levels!"))
 
         newParentItm = self.treeIf.GetPrevSibling(wxItm)
         newParent = self.treeIf.GetItemData(newParentItm)
 
         if newParent.IsVideo() and selMedia.IsVideo():
-            raise ValueError(_("It's not allowed to put a video stream inside a video stream!"))
+            raise ValueError(
+                _("It's not allowed to put a video stream inside a video stream!")
+            )
         elif newParent.IsAudio() and selMedia.IsAudio():
-            raise ValueError(_("It's not allowed to put an audio stream inside an audio stream!"))
+            raise ValueError(
+                _("It's not allowed to put an audio stream inside an audio stream!")
+            )
         else:
             self.RemoveMedia(wxItm)
 
-            newItm = self.AddMedia(newParentItm, selMedia,
-                                   len(newParent.GetChildren()))
+            newItm = self.AddMedia(newParentItm, selMedia, len(newParent.GetChildren()))
             return newItm
 
     def GetRootItems(self):
@@ -493,7 +548,6 @@ class TreeController:
 
 
 class TreeIF:
-
     def GetRoot(self):
         raise NotImplementedError()
 
@@ -526,7 +580,6 @@ class TreeIF:
 
 
 class TreeItm:
-
     def __init__(self, data=None):
         self.data = data
         self.parent = None
@@ -574,10 +627,10 @@ class TreeItm:
 
 
 class PnlMediaContainer(wx.lib.scrolledpanel.ScrolledPanel, TreeIF):
-
     def __init__(self, parent):
-        wx.lib.scrolledpanel.ScrolledPanel.__init__(self, parent, wx.ID_ANY,
-            name="pnlMediaContainer", style=wx.SUNKEN_BORDER)
+        wx.lib.scrolledpanel.ScrolledPanel.__init__(
+            self, parent, wx.ID_ANY, name="pnlMediaContainer", style=wx.SUNKEN_BORDER
+        )
         self.SetBackgroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_LISTBOX))
 
         self.root = TreeItm()
@@ -709,9 +762,8 @@ class PnlMediaContainer(wx.lib.scrolledpanel.ScrolledPanel, TreeIF):
 
 
 class PnlMediaItem(wx.Panel):
-
     def __init__(self, parent, media):
-        wx.Panel.__init__(self, parent, id=wx.ID_ANY, name='PnlMediaItem')
+        wx.Panel.__init__(self, parent, id=wx.ID_ANY, name="PnlMediaItem")
         self.SetBackgroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_LISTBOX))
 
         bmp = Art.GetBitmapBundle("PFS_ALERT", wx.ART_BUTTON)
@@ -721,21 +773,19 @@ class PnlMediaItem(wx.Panel):
             elif media.IsVideo():
                 bmp = Art.GetBitmapBundle("PFS_RENDER", wx.ART_BUTTON)
 
-        self.bmp = wx.StaticBitmap(self, wx.ID_ANY,
-              bitmap=bmp)
+        self.bmp = wx.StaticBitmap(self, wx.ID_ANY, bitmap=bmp)
 
-        self.stName = wx.StaticText(self, id=wx.ID_ANY,
-              label=media.GetFilename(), name="stName")
+        self.stName = wx.StaticText(
+            self, id=wx.ID_ANY, label=media.GetFilename(), name="stName"
+        )
 
-        self.stInfo = wx.StaticText(self, id=wx.ID_ANY,
-              label="00:00:00", name="stInfo")
+        self.stInfo = wx.StaticText(self, id=wx.ID_ANY, label="00:00:00", name="stInfo")
 
         self.pnlOptOrientation = None
         self.pnlOptAudio = None
         if media.IsVideo():
             self.pnlOptOrientation = PnlOptSelect(self, _("Orientation"))
-            self.pnlOptOrientation.SetItemCaptionGenerator(
-                lambda x: x.GetLabel())
+            self.pnlOptOrientation.SetItemCaptionGenerator(lambda x: x.GetLabel())
             self.pnlOptOrientation.SetItems(list(MediaOrientation))
 
             for ctrl in self.pnlOptOrientation.GetChildren():
@@ -747,21 +797,23 @@ class PnlMediaItem(wx.Panel):
                 self.pnlOptOrientation.SetValue(value)
 
             self.pnlOptAudio = PnlOptSelect(self, _("Audio"))
-            self.pnlOptAudio.SetItemCaptionGenerator(
-                lambda x: x.GetLabel())
+            self.pnlOptAudio.SetItemCaptionGenerator(lambda x: x.GetLabel())
             self.pnlOptAudio.SetItems(list(MediaAudioLevel))
             self.pnlOptAudio.Bind(EVT_VALUE_CHANGE, self.__OnAudioLevelChange)
             value = media.GetProperty(MediaAudioLevel.KEY())
             if value:
                 self.pnlOptAudio.SetValue(value)
 
-        self.staticLine = wx.StaticLine(self, id=wx.ID_ANY,
-              name="staticLine")
+        self.staticLine = wx.StaticLine(self, id=wx.ID_ANY, name="staticLine")
 
         szCol0Content = wx.BoxSizer(wx.VERTICAL)
-        szCol0Content.Add(self.stName, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM)
+        szCol0Content.Add(
+            self.stName, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM
+        )
         szCol0Content.AddSpacer(self.FromDIP(4))
-        szCol0Content.Add(self.stInfo, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM)
+        szCol0Content.Add(
+            self.stInfo, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM
+        )
 
         szCol0 = wx.BoxSizer(wx.HORIZONTAL)
         if media.GetParent().GetFilename() != "":
@@ -782,7 +834,9 @@ class PnlMediaItem(wx.Panel):
         szRow.Add(szCol1, 1, border=0, flag=0)
 
         szMain = wx.BoxSizer(wx.VERTICAL)
-        szMain.Add(szRow, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.RIGHT | wx.LEFT)
+        szMain.Add(
+            szRow, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.RIGHT | wx.LEFT
+        )
         szMain.Add(self.staticLine, 0, border=0, flag=wx.EXPAND)
         self.SetSizerAndFit(szMain)
 
@@ -842,7 +896,6 @@ class PnlMediaItem(wx.Panel):
 
 
 class PnlOptSelect(wx.Panel):
-
     def __init__(self, parent, caption, items=None, captionGenerator=None):
         wx.Panel.__init__(self, parent, wx.ID_ANY)
         if items is None:
@@ -854,11 +907,11 @@ class PnlOptSelect(wx.Panel):
         self._captionGenerator = captionGenerator
         self._items = items
 
-        self.stName = wx.StaticText(self, id=wx.ID_ANY,
-              label=caption + ":", name='stName')
+        self.stName = wx.StaticText(
+            self, id=wx.ID_ANY, label=caption + ":", name="stName"
+        )
 
-        self.stValue = wx.StaticText(self, id=wx.ID_ANY,
-              label="", name='stName')
+        self.stValue = wx.StaticText(self, id=wx.ID_ANY, label="", name="stName")
 
         self.cbOptions = wx.Choice(self, wx.ID_ANY)
         self.cbOptions.Bind(wx.EVT_CHOICE, self._OnChoice)
@@ -918,7 +971,6 @@ EVT_VALUE_CHANGE = wx.PyEventBinder(EVT_VALUE_CHANGE_TYPE, 1)
 
 
 class ValueChangeEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId, value):
         wx.PyCommandEvent.__init__(self, EVT_VALUE_CHANGE_TYPE, wxId)
         self._value = value
@@ -928,16 +980,15 @@ class ValueChangeEvent(wx.PyCommandEvent):
 
 
 class RendererProvider:
-
     def GetDefault(self):
         return "x264/AC3 (MKV)"
 
     def GetItems(self):
         result = []
         result.append(
-            FormatData("x264/AC3 (MKV)", [],
-                       ("matroskamux", "x264enc", "avenc_ac3")))
+            FormatData("x264/AC3 (MKV)", [], ("matroskamux", "x264enc", "avenc_ac3"))
+        )
         result.append(
-            FormatData("x264/AAC (MP4)", [],
-                       ("mp4mux", "x264enc", "voaacenc")))
+            FormatData("x264/AAC (MP4)", [], ("mp4mux", "x264enc", "voaacenc"))
+        )
         return result

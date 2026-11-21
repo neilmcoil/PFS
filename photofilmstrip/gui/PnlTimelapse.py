@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,42 +6,53 @@
 import wx
 
 from photofilmstrip.core.PicturePattern import PicturePattern
-
 from photofilmstrip.gui.Art import Art
 from photofilmstrip.gui.ImageSectionEditor import ImageProxy
 from photofilmstrip.gui.PnlPfsProject import (
-    PnlPfsProject, ID_PIC_IMPORT, ID_MUSIC, ID_RENDER_FILMSTRIP)
+    ID_MUSIC,
+    ID_PIC_IMPORT,
+    ID_RENDER_FILMSTRIP,
+    PnlPfsProject,
+)
 
 
 class PnlTimelapse(PnlPfsProject):
-
     def _GetEditorName(self):
         return _("Timelapse")
 
     def AddToolBarActions(self, toolBar):
-        toolBar.AddTool(ID_PIC_IMPORT, "",
-                        Art.GetBitmapBundle('PFS_IMPORT_PICTURES', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_IMPORT_PICTURES_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        _("Import Pictures"),
-                        _("Import Pictures"),
-                        None)
+        toolBar.AddTool(
+            ID_PIC_IMPORT,
+            "",
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_IMPORT_PICTURES_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            _("Import Pictures"),
+            _("Import Pictures"),
+            None,
+        )
         toolBar.AddSeparator()
-        toolBar.AddTool(ID_MUSIC, "",
-                        Art.GetBitmapBundle('PFS_MUSIC', wx.ART_TOOLBAR),
-                        wx.NullBitmap,
-                        wx.ITEM_NORMAL,
-                        _("Configure music"),
-                        _("Configure music"),
-                        None)
+        toolBar.AddTool(
+            ID_MUSIC,
+            "",
+            Art.GetBitmapBundle("PFS_MUSIC", wx.ART_TOOLBAR),
+            wx.NullBitmap,
+            wx.ITEM_NORMAL,
+            _("Configure music"),
+            _("Configure music"),
+            None,
+        )
         toolBar.AddSeparator()
-        toolBar.AddTool(ID_RENDER_FILMSTRIP, "",
-                        Art.GetBitmapBundle('PFS_RENDER', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_RENDER_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        _("Render filmstrip"),
-                        _("Render filmstrip"),
-                        None)
+        toolBar.AddTool(
+            ID_RENDER_FILMSTRIP,
+            "",
+            Art.GetBitmapBundle("PFS_RENDER", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_RENDER_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            _("Render filmstrip"),
+            _("Render filmstrip"),
+            None,
+        )
 
     def GetStatusText(self, index):
         project = self.GetProject()
@@ -91,14 +101,16 @@ class PnlTimelapse(PnlPfsProject):
 
             picCount = nextPicPattern.num - picNum
             if picCount < 0:
-                raise ValueError(_("The picture counter is not "
-                                   "increasing: %s") % nextPic.GetFilename())
+                raise ValueError(
+                    _("The picture counter is not increasing: %s")
+                    % nextPic.GetFilename()
+                )
 
             picDur = int(pic.GetDuration())
             transDur = int(pic.GetTransitionDuration())
 
             imgCount += picCount
-            frameCount += (picCount * (picDur + transDur))
+            frameCount += picCount * (picDur + transDur)
 
             idxPic += 1
 
@@ -109,11 +121,15 @@ class PnlTimelapse(PnlPfsProject):
         if not picPattern.IsOk():
             dlgErr = wx.MessageDialog(
                 self,
-                _("Filename '%s' does not match a number pattern "
-                  "which is necessary for a time lapse slide "
-                  "show!") % path,
+                _(
+                    "Filename '%s' does not match a number pattern "
+                    "which is necessary for a time lapse slide "
+                    "show!"
+                )
+                % path,
                 _("Error"),
-                wx.OK | wx.ICON_ERROR)
+                wx.OK | wx.ICON_ERROR,
+            )
             dlgErr.ShowModal()
             dlgErr.Destroy()
             return False

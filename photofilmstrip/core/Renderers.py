@@ -1,25 +1,25 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2011 Jens Goepfert
 #
 
-import photofilmstrip.core.renderer.SingleFileRenderer as SFR
-
-import photofilmstrip.core.renderer.GStreamerRenderer as GSR
 import photofilmstrip.core.renderer.CairoRenderer as CR
+import photofilmstrip.core.renderer.GStreamerRenderer as GSR
+import photofilmstrip.core.renderer.SingleFileRenderer as SFR
 
 RENDERERS = [SFR.SingleFileRenderer]
 
-RENDERERS.extend([
+RENDERERS.extend(
+    [
         GSR.VCDFormat,
         GSR.SVCDFormat,
         GSR.DVDFormat,
         GSR.OggTheoraVorbis,
         GSR.MkvX264AC3,
         GSR.Mp4X264AAC,
-        GSR.Mp4X265AAC])
+        GSR.Mp4X265AAC,
+    ]
+)
 
-RENDERERS.extend([
-             CR.CairoRenderer])
+RENDERERS.extend([CR.CairoRenderer])

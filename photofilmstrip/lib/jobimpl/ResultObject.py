@@ -1,14 +1,13 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
 
 import sys
+
 from .IWorkLoad import IWorkLoad
 
 
-class ResultObject(object):
-
+class ResultObject:
     def __init__(self, source):
         assert isinstance(source, IWorkLoad)
         self.__source = source
@@ -22,7 +21,7 @@ class ResultObject(object):
     def GetResult(self, printTraceback=True):
         if self.exception:
             if printTraceback and self.traceback is not None:
-                print(self.traceback, end=' ', file=sys.stderr)
+                print(self.traceback, end=" ", file=sys.stderr)
             raise self.exception  # pylint: disable=raising-bad-type
         else:
             return self.result

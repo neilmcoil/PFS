@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,8 +6,9 @@
 import base64
 
 import gi
-gi.require_version('Notify', '0.7')
-gi.require_version('GdkPixbuf', '2.0')
+
+gi.require_version("Notify", "0.7")
+gi.require_version("GdkPixbuf", "2.0")
 
 from gi.repository import GdkPixbuf, Gio, GLib, Notify
 
@@ -20,7 +20,6 @@ from photofilmstrip.ux.Ux import UxAdapter
 
 
 class UxGnome(UxAdapter, IVisualJobManager):
-
     def __init__(self):
         JobManager().AddVisual(self)
         self.notifications = {}
@@ -43,11 +42,15 @@ class UxGnome(UxAdapter, IVisualJobManager):
         notification = Notify.Notification.new(title, info)
         notification.set_image_from_pixbuf(icon)
         notification.add_action(
-            "default", _("Play video"),
-            self._PlayVideoAction, self.notificationKey, path)
+            "default",
+            _("Play video"),
+            self._PlayVideoAction,
+            self.notificationKey,
+            path,
+        )
         notification.add_action(
-            "play", _("Play video"),
-            self._PlayVideoAction, self.notificationKey, path)
+            "play", _("Play video"), self._PlayVideoAction, self.notificationKey, path
+        )
         notification.show()
 
         # keep reference to make callback work
@@ -59,10 +62,14 @@ class UxGnome(UxAdapter, IVisualJobManager):
             return
         if not job.IsAborted():
             self.ShowNotification(
-                _("Slideshow created!"), job.GetName(), job.GetOutputFile())
+                _("Slideshow created!"), job.GetName(), job.GetOutputFile()
+            )
 
-    def _PlayVideoAction(self, notifictn, name, notificationKey, path):  # @UnusedVariable pylint: disable=unused-argument
+    def _PlayVideoAction(
+        self, notifictn, name, notificationKey, path
+    ):  # @UnusedVariable pylint: disable=unused-argument
         from photofilmstrip.action.ActionPlayVideo import ActionPlayVideo
+
         ActionPlayVideo(path).Execute()
         del self.notifications[notificationKey]
 

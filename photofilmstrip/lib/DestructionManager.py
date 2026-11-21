@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -11,7 +10,6 @@ from photofilmstrip.lib.common.Singleton import Singleton
 
 
 class DestructionManager(Singleton):
-
     def __init__(self):
         self.__destroyables = []
 
@@ -22,25 +20,23 @@ class DestructionManager(Singleton):
     def Destroy(self):
         while self.__destroyables:
             dest = self.__destroyables.pop(0)
-            logging.getLogger('DestructionManager').debug("destroying '%s'", dest)
+            logging.getLogger("DestructionManager").debug("destroying '%s'", dest)
 
             try:
                 dest.Destroy()
 
-                logging.getLogger('DestructionManager').debug("destroyed '%s'", dest)
+                logging.getLogger("DestructionManager").debug("destroyed '%s'", dest)
             except BaseException as exc:
                 logging.debug("could not destroy '%s': %s", dest, exc, exc_info=True)
 
-        logging.getLogger('DestructionManager').debug("everything destroyed")
+        logging.getLogger("DestructionManager").debug("everything destroyed")
 
 
 class IDestroyable:
-
     def Destroy(self):
         raise NotImplementedError()
 
 
 class Destroyable(IDestroyable):
-
     def __init__(self):
         DestructionManager().AddDestroyable(self)

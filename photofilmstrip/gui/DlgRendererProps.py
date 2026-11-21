@@ -1,5 +1,4 @@
 # Boa:Dialog:DlgRendererProps
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,23 +7,24 @@
 
 import wx
 
+from photofilmstrip.gui.Art import Art
+from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
+from photofilmstrip.gui.HelpViewer import HelpViewer
 from photofilmstrip.lib.Settings import Settings
 
-from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.HelpViewer import HelpViewer
-from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
-
-[wxID_DLGRENDERERPROPS, wxID_DLGRENDERERPROPSCMDCANCEL,
- wxID_DLGRENDERERPROPSCMDHELP, wxID_DLGRENDERERPROPSCMDOK,
- wxID_DLGRENDERERPROPSLCPROPS, wxID_DLGRENDERERPROPSPNLHDR,
- wxID_DLGRENDERERPROPSSTATICLINE,
+[
+    wxID_DLGRENDERERPROPS,
+    wxID_DLGRENDERERPROPSCMDCANCEL,
+    wxID_DLGRENDERERPROPSCMDHELP,
+    wxID_DLGRENDERERPROPSCMDOK,
+    wxID_DLGRENDERERPROPSLCPROPS,
+    wxID_DLGRENDERERPROPSPNLHDR,
+    wxID_DLGRENDERERPROPSSTATICLINE,
 ] = [wx.NewIdRef() for _init_ctrls in range(7)]
 
 
 class DlgRendererProps(wx.Dialog):
-
-    _custom_classes = {"wx.Choice": ["FormatComboBox"],
-                       "wx.Panel": ["PnlDlgHeader"]}
+    _custom_classes = {"wx.Choice": ["FormatComboBox"], "wx.Panel": ["PnlDlgHeader"]}
 
     def _init_coll_sizerCmd_Items(self, parent):
         # generated method, don't edit
@@ -40,18 +40,29 @@ class DlgRendererProps(wx.Dialog):
 
         parent.Add(self.pnlHdr, 0, border=0, flag=wx.EXPAND)
         parent.Add(self.lcProps, 1, border=0, flag=wx.EXPAND)
-        parent.Add(self.staticLine, 0, border=self.FromDIP(8),
-              flag=wx.TOP | wx.BOTTOM | wx.EXPAND)
-        parent.Add(self.sizerCmd, 0, border=self.FromDIP(8),
-                   flag=wx.EXPAND | wx.ALL)
+        parent.Add(
+            self.staticLine,
+            0,
+            border=self.FromDIP(8),
+            flag=wx.TOP | wx.BOTTOM | wx.EXPAND,
+        )
+        parent.Add(self.sizerCmd, 0, border=self.FromDIP(8), flag=wx.EXPAND | wx.ALL)
 
     def _init_coll_lcProps_Columns(self, parent):
         # generated method, don't edit
 
-        parent.InsertColumn(col=0, format=wx.LIST_FORMAT_LEFT,
-              heading=_("Property"), width=self.FromDIP(200))
-        parent.InsertColumn(col=1, format=wx.LIST_FORMAT_LEFT,
-              heading=_("Value"), width=self.FromDIP(200))
+        parent.InsertColumn(
+            col=0,
+            format=wx.LIST_FORMAT_LEFT,
+            heading=_("Property"),
+            width=self.FromDIP(200),
+        )
+        parent.InsertColumn(
+            col=1,
+            format=wx.LIST_FORMAT_LEFT,
+            heading=_("Value"),
+            width=self.FromDIP(200),
+        )
 
     def _init_sizers(self):
         # generated method, don't edit
@@ -66,45 +77,88 @@ class DlgRendererProps(wx.Dialog):
 
     def _init_ctrls(self, prnt):
         # generated method, don't edit
-        wx.Dialog.__init__(self, id=wxID_DLGRENDERERPROPS,
-              name="DlgRendererProps", parent=prnt, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1),
-              style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
-              title=_("Output properties"))
+        wx.Dialog.__init__(
+            self,
+            id=wxID_DLGRENDERERPROPS,
+            name="DlgRendererProps",
+            parent=prnt,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+            title=_("Output properties"),
+        )
         self.SetClientSize(self.FromDIP(wx.Size(400, 250)))
 
-        self.pnlHdr = PnlDlgHeader(id=wxID_DLGRENDERERPROPSPNLHDR,
-              name="pnlHdr", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlHdr = PnlDlgHeader(
+            id=wxID_DLGRENDERERPROPSPNLHDR,
+            name="pnlHdr",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.lcProps = wx.ListCtrl(id=wxID_DLGRENDERERPROPSLCPROPS,
-              name="lcProps", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.LC_REPORT | wx.SIMPLE_BORDER)
+        self.lcProps = wx.ListCtrl(
+            id=wxID_DLGRENDERERPROPSLCPROPS,
+            name="lcProps",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.LC_REPORT | wx.SIMPLE_BORDER,
+        )
         self.lcProps.SetMinSize(self.FromDIP(wx.Size(500, 120)))
         self._init_coll_lcProps_Columns(self.lcProps)
-        self.lcProps.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnActivateProperty,
-              id=wxID_DLGRENDERERPROPSLCPROPS)
+        self.lcProps.Bind(
+            wx.EVT_LIST_ITEM_ACTIVATED,
+            self.OnActivateProperty,
+            id=wxID_DLGRENDERERPROPSLCPROPS,
+        )
 
-        self.cmdHelp = wx.Button(id=wx.ID_HELP, label=_("&Help"),
-              name="cmdHelp", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.cmdHelp = wx.Button(
+            id=wx.ID_HELP,
+            label=_("&Help"),
+            name="cmdHelp",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
         self.cmdHelp.Bind(wx.EVT_BUTTON, self.OnCmdHelpButton, id=wx.ID_HELP)
 
-        self.cmdCancel = wx.Button(id=wxID_DLGRENDERERPROPSCMDCANCEL,
-              label=_("&Cancel"), name="cmdCancel", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
-        self.cmdCancel.Bind(wx.EVT_BUTTON, self.OnCmdCancelButton,
-              id=wxID_DLGRENDERERPROPSCMDCANCEL)
+        self.cmdCancel = wx.Button(
+            id=wxID_DLGRENDERERPROPSCMDCANCEL,
+            label=_("&Cancel"),
+            name="cmdCancel",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
+        self.cmdCancel.Bind(
+            wx.EVT_BUTTON, self.OnCmdCancelButton, id=wxID_DLGRENDERERPROPSCMDCANCEL
+        )
 
-        self.cmdOk = wx.Button(id=wxID_DLGRENDERERPROPSCMDOK, label=_("&Ok"),
-              name="cmdOk", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
-        self.cmdOk.Bind(wx.EVT_BUTTON, self.OnCmdOkButton,
-              id=wxID_DLGRENDERERPROPSCMDOK)
+        self.cmdOk = wx.Button(
+            id=wxID_DLGRENDERERPROPSCMDOK,
+            label=_("&Ok"),
+            name="cmdOk",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
+        self.cmdOk.Bind(
+            wx.EVT_BUTTON, self.OnCmdOkButton, id=wxID_DLGRENDERERPROPSCMDOK
+        )
 
-        self.staticLine = wx.StaticLine(id=wxID_DLGRENDERERPROPSSTATICLINE,
-              name="staticLine", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.staticLine = wx.StaticLine(
+            id=wxID_DLGRENDERERPROPSSTATICLINE,
+            name="staticLine",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
         self._init_sizers()
 
@@ -113,7 +167,9 @@ class DlgRendererProps(wx.Dialog):
         self.Bind(wx.EVT_CLOSE, self.OnCmdCancelButton)
 
         self.pnlHdr.SetTitle(_("Edit extended output properties"))
-        self.pnlHdr.SetBitmap(Art.GetBitmapBundle('PFS_VIDEO_FORMAT', wx.ART_MESSAGE_BOX))
+        self.pnlHdr.SetBitmap(
+            Art.GetBitmapBundle("PFS_VIDEO_FORMAT", wx.ART_MESSAGE_BOX)
+        )
         self.rendererClass = rendererClass
 
         self.lcProps.DeleteAllItems()
@@ -136,7 +192,9 @@ class DlgRendererProps(wx.Dialog):
     def OnCmdOkButton(self, event):
         propDict = {}
         for prop in self.rendererClass.GetProperties():
-            if self.rendererClass.GetProperty(prop) != self.rendererClass.GetDefaultProperty(prop):
+            if self.rendererClass.GetProperty(
+                prop
+            ) != self.rendererClass.GetDefaultProperty(prop):
                 propDict[prop] = self.rendererClass.GetProperty(prop)
 
         Settings().SetRenderProperties(self.rendererClass.__name__, propDict)
@@ -145,10 +203,9 @@ class DlgRendererProps(wx.Dialog):
     def OnActivateProperty(self, event):
         idx = event.GetIndex()
         prop = self.lcProps.GetItemText(idx)
-        dlg = wx.TextEntryDialog(self,
-                                 _("Edit property"),
-                                 prop,
-                                 str(self.rendererClass.GetProperty(prop)))
+        dlg = wx.TextEntryDialog(
+            self, _("Edit property"), prop, str(self.rendererClass.GetProperty(prop))
+        )
         if dlg.ShowModal() == wx.ID_OK:
             value = dlg.GetValue()
             if len(value) == 0:

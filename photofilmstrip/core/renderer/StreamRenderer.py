@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,12 +6,11 @@
 
 import sys
 
-from photofilmstrip.core.renderer.SingleFileRenderer import SingleFileRenderer
 from photofilmstrip.core.BaseRenderer import ImageDataFinalizeHandler
+from photofilmstrip.core.renderer.SingleFileRenderer import SingleFileRenderer
 
 
 class StreamRenderer(SingleFileRenderer):
-
     def __init__(self):
         SingleFileRenderer.__init__(self)
 

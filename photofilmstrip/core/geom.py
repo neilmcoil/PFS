@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,13 +6,12 @@
 
 
 class Point:
-
     def __init__(self, x, y):
         self.x = x
         self.y = y
 
     def __str__(self):
-        return "Point({}, {})".format(self.x, self.y)
+        return f"Point({self.x}, {self.y})"
 
     def __repr__(self):
         return str(self)
@@ -24,14 +22,13 @@ class Point:
 
 
 class Rect:
-
     def __init__(self, width, height):
         self.width = width
         self.height = height
         self.ratio = width / height
 
     def __str__(self):
-        return "Rect({}, {})".format(self.width, self.height)
+        return f"Rect({self.width}, {self.height})"
 
     def __repr__(self):
         return str(self)

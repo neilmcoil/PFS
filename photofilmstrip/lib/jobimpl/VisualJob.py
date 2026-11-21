@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
@@ -10,11 +9,16 @@ from .LogVisualJobHandler import LogVisualJobHandler
 
 
 class VisualJob(Job, IVisualJob):
-
-    def __init__(self, name, target=None, args=None, kwargs=None,
-                 maxProgress=-1,
-                 visualJobHandler=None,
-                 groupId="general"):
+    def __init__(
+        self,
+        name,
+        target=None,
+        args=None,
+        kwargs=None,
+        maxProgress=-1,
+        visualJobHandler=None,
+        groupId="general",
+    ):
         Job.__init__(self, target, args, kwargs, groupId)
         IVisualJob.__init__(self)
 
@@ -49,8 +53,9 @@ class VisualJob(Job, IVisualJob):
         self.__visualJobHandler.append(visualJobHandler)
         # if a new visual is added, notify it about all fields possible
         # for an inital update
-        visualJobHandler.OnHandleJobUpdate(self, ("name", "maxProgress",
-                                                  "info", "progress"))
+        visualJobHandler.OnHandleJobUpdate(
+            self, ("name", "maxProgress", "info", "progress")
+        )
 
     def RemoveVisualJobHandler(self, visualJobHandler):
         if visualJobHandler in self.__visualJobHandler:
