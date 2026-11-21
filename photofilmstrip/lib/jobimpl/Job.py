@@ -22,7 +22,7 @@ class Job(IJobContext):
         IJobContext.__init__(self)
         self.__groupId = groupId
 
-        self.__logger = logging.getLogger(f"Job<{groupId}> {self}")
+        self.__logger = logging.getLogger(f"{__name__}.job.{groupId}:{self}")
 
         self.__workQueue = queue.Queue()
         self.__resultObject = NoResultObject(WorkLoad())

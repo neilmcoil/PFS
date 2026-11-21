@@ -13,6 +13,8 @@ from .IWorkLoad import IWorkLoad
 from .JobAbortedException import JobAbortedException
 from .ResultObject import ResultObject
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Worker(threading.Thread, IWorker):
     """
@@ -26,22 +28,20 @@ class Worker(threading.Thread, IWorker):
         self.__jobManager = jobManager
         self.__ctxGroupId = ctxGroupId
 
-        self.__logger = logging.getLogger("Worker")
-
     def GetContextGroupId(self):
         return self.__ctxGroupId
 
     def run(self):
-        self.__logger.debug("<%s> Started...", self.name)
+        LOGGER.debug("<%s> Started...", self.name)
         while 1:
-            self.__logger.log(logging.NOTSET, "<%s> Worker alive", self.name)
+            LOGGER.log(logging.NOTSET, "<%s> Worker alive", self.name)
 
             jobContext = None
             workLoad = None
 
             # jobContext = self.__jobManager._GetJobContext(self.GetContextGroupId())
             try:
-                self.__logger.debug("<%s> waiting for job", self.name)
+                LOGGER.debug("<%s> waiting for job", self.name)
                 jobContext, workLoad = self.__jobManager._GetWorkLoad(
                     self.GetContextGroupId()
                 )
@@ -51,7 +51,7 @@ class Worker(threading.Thread, IWorker):
                 break
 
             if not isinstance(workLoad, IWorkLoad):
-                self.__logger.debug(
+                LOGGER.debug(
                     "<%s> Retrieved invalid job object '%s' from Queue: %s",
                     self.name,
                     jobContext,
@@ -61,18 +61,16 @@ class Worker(threading.Thread, IWorker):
 
             self.__ProcessWorkLoad(jobContext, workLoad)
 
-        self.__logger.debug("<%s> Worker gone...", self.name)
+        LOGGER.debug("<%s> Worker gone...", self.name)
 
     def __ProcessWorkLoad(self, jobContext, workLoad):
         ro = ResultObject(workLoad)
         try:
-            self.__logger.debug("<%s> processing work load %s", self.name, workLoad)
+            LOGGER.debug("<%s> processing work load %s", self.name, workLoad)
             ro.result = workLoad._Execute(jobContext)  # IGNORE:W0212
-            self.__logger.debug(
-                "<%s> execution done, result = %.100s", self.name, ro.result
-            )
+            LOGGER.debug("<%s> execution done, result = %.100s", self.name, ro.result)
         except Exception as inst:  # IGNORE:R0703
-            self.__logger.error("<%s> job exception: %s", self.name, inst, exc_info=1)
+            LOGGER.error("<%s> job exception: %s", self.name, inst, exc_info=1)
             ro.exception = inst
             ro.traceback = "Traceback (within worker):\n" + "".join(
                 traceback.format_tb(sys.exc_info()[2])
@@ -82,13 +80,11 @@ class Worker(threading.Thread, IWorker):
             ro.exception = JobAbortedException()
 
         try:
-            self.__logger.debug("<%s> pushing result %s", self.name, workLoad)
+            LOGGER.debug("<%s> pushing result %s", self.name, workLoad)
             jobContext.PushResult(ro)
-            self.__logger.debug("<%s> result pushed %s", self.name, workLoad)
-        except Exception as inst:  # IGNORE:R0703
-            self.__logger.error(
-                "<%s> push result exception: %s", self.name, inst, exc_info=1
-            )
+            LOGGER.debug("<%s> result pushed %s", self.name, workLoad)
+        except BaseException as err:
+            LOGGER.error("<%s> push result exception: %s", self.name, err, exc_info=1)
 
 
 class WorkerAbortSignal(Exception):

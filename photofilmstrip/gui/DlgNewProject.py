@@ -4,6 +4,7 @@
 # Copyright (C) 2010 Jens Goepfert
 #
 
+import logging
 import os
 
 import wx
@@ -184,7 +185,12 @@ class DlgNewProject(wx.Dialog):
             if resp == wx.ID_YES:
                 try:
                     os.makedirs(path)
-                except Exception as err:
+                except BaseException as err:
+                    logging.getLogger(__name__).debug(
+                        "Cannot create folder: %s",
+                        path,
+                        exc_info=True,
+                    )
                     dlg = wx.MessageDialog(
                         self,
                         _("Cannot create folder: %s") % str(err),
@@ -220,7 +226,12 @@ class DlgNewProject(wx.Dialog):
         elif not os.path.exists(projPath):
             try:
                 os.makedirs(projPath)
-            except Exception:
+            except BaseException:
+                logging.getLogger(__name__).debug(
+                    "Cannot create project folder '%s'",
+                    projPath,
+                    exc_info=True,
+                )
                 self.pnlHdr.SetErrorMessage(
                     _("The project name contains invalid characters.")
                 )

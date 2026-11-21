@@ -46,7 +46,7 @@ master_doc = "index"
 
 # General information about the project.
 project = "PhotoFilmStrip"
-copyright = "%s, Jens Göpfert" % time.strftime("%Y")
+copyright = "{}, Jens Göpfert".format(time.strftime("%Y"))
 author = "Jens Göpfert"
 
 # The version info for the project you're documenting, acts as replacement for

@@ -31,8 +31,8 @@ class GuiApp(AppMixin):
 
     def _GetLogFilename(self):
         if getattr(sys, "frozen", None):
-            stdOutLogger = StreamToLogger("OUT", logging.INFO)
-            stdErrLogger = StreamToLogger("ERR", logging.ERROR)
+            stdOutLogger = StreamToLogger("stdout", logging.INFO)
+            stdErrLogger = StreamToLogger("stderr", logging.ERROR)
             sys.stdout = stdOutLogger
             sys.stderr = stdErrLogger
 

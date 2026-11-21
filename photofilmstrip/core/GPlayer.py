@@ -11,6 +11,8 @@ from gi.repository import Gst
 
 from photofilmstrip.core.GMainLoop import GMainLoop
 
+LOGGER = logging.getLogger(__name__)
+
 
 class GPlayer:
     def __init__(self, filename):
@@ -18,7 +20,6 @@ class GPlayer:
         self.__pipeline = None
         self.__length = None
         self.__position = None
-        self.__log = logging.getLogger("GPlayer").log
 
         self.__Identify()
 
@@ -55,13 +56,12 @@ class GPlayer:
             if msg.type == Gst.MessageType.ERROR:
                 duration = None
                 err, debug = msg.parse_error()
-                self.__log(
-                    logging.ERROR,
+                LOGGER.error(
                     "Error received from element %s: %s",
                     msg.src.get_name(),
                     err,
                 )
-                self.__log(logging.DEBUG, "Debugging information: %s", debug)
+                LOGGER.debug("Debugging information: %s", debug)
                 break
 
             hasResult, duration = pipeline.query_duration(Gst.Format.TIME)
@@ -143,17 +143,16 @@ class GPlayer:
             )
 
     def _GstOnMessage(self, bus, msg):  # pylint: disable=unused-argument
-        self.__log(logging.DEBUG, "_GstOnMessage: %s", msg.type)
+        LOGGER.debug("_GstOnMessage: %s", msg.type)
 
         if msg.type == Gst.MessageType.ERROR:
             err, debug = msg.parse_error()
-            self.__log(
-                logging.ERROR,
+            LOGGER.error(
                 "Error received from element %s: %s",
                 msg.src.get_name(),
                 err,
             )
-            self.__log(logging.DEBUG, "Debugging information: %s", debug)
+            LOGGER.debug("Debugging information: %s", debug)
 
         elif msg.type == Gst.MessageType.EOS:
             self.__pipeline.set_state(Gst.State.NULL)

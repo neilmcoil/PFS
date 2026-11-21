@@ -9,6 +9,8 @@ import logging
 
 from photofilmstrip.lib.DestructionManager import Destroyable
 
+LOGGER = logging.getLogger(__name__)
+
 
 class UxService(Destroyable):
     __instance = None
@@ -28,9 +30,7 @@ class UxService(Destroyable):
             try:
                 ux_module = importlib.import_module("photofilmstrip.ux." + modname)
             except:
-                logging.getLogger("UxService").debug(
-                    "importing UxAdapter '%s' failed", modname, exc_info=1
-                )
+                LOGGER.debug("importing UxAdapter '%s' failed", modname, exc_info=1)
                 continue
 
             if hasattr(ux_module, "ux_init"):
@@ -39,7 +39,7 @@ class UxService(Destroyable):
                     if isinstance(uxAdapter, UxAdapter):
                         self.uxAdapters.append(uxAdapter)
                 except:
-                    logging.getLogger("UxService").error(
+                    LOGGER.error(
                         "initializing UxAdapter '%s' failed", ux_module, exc_info=1
                     )
 

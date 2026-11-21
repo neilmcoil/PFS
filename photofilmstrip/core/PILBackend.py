@@ -11,6 +11,8 @@ from PIL import Image, ImageDraw
 
 from photofilmstrip.core.Picture import Picture
 
+LOGGER = logging.getLogger(__name__)
+
 
 def ImageToStream(pilImg, imgFormat="JPEG"):
     fd = io.BytesIO()
@@ -34,7 +36,7 @@ def RotateExif(pilImg):
     except AttributeError:
         pass
     except Exception as err:
-        logging.debug("PILBackend.RotateExif(): %s", err, exc_info=1)
+        LOGGER.debug("RotateExif(): %s", err, exc_info=1)
 
     if rotation == 2:
         # flip horizontal
@@ -156,9 +158,7 @@ def __GetImage(picture):
         img = Image.open(picture.GetFilename())
         picture.SetDummy(False)
     except Exception as err:
-        logging.debug(
-            "PILBackend.GetImage(%s): %s", picture.GetFilename(), err, exc_info=1
-        )
+        LOGGER.debug("GetImage(%s): %s", picture.GetFilename(), err, exc_info=1)
         img = __CreateDummyImage(str(err))
         picture.SetDummy(True)
     return img
@@ -210,7 +210,7 @@ def GetExifRotation(pilImg):
     except AttributeError:
         pass
     except Exception as err:
-        logging.debug("PILBackend.RotateExif(): %s", err, exc_info=1)
+        LOGGER.debug("RotateExif(): %s", err, exc_info=1)
 
     if rotation == 3:
         # rotate 180

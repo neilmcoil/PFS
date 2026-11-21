@@ -9,6 +9,8 @@ import os
 import subprocess
 import sys
 
+LOGGER = logging.getLogger(__name__)
+
 FILE_EXTENSIONS_AUDIO = (".mp3", ".wav", ".flac", ".ogg", ".oga")
 FILE_EXTENSIONS_VIDEO = (
     ".avi",
@@ -27,13 +29,12 @@ FILE_EXTENSIONS_VIDEO = (
 def IsPathWritable(path):
     _path = path
     try:
-        fd = open(os.path.join(_path, "test"), "w")
-        fd.write(" ")
-        fd.close()
+        with open(os.path.join(_path, "test"), "w") as fd:
+            fd.write(" ")
         os.remove(os.path.join(_path, "test"))
         return True
-    except Exception as err:
-        logging.debug("IsPathWritable(%s): %s", path, err)
+    except BaseException:
+        LOGGER.debug("IsPathWritable(%s)", path, exc_info=True)
         return False
 
 
@@ -45,7 +46,7 @@ def StartFile(filename):
     if os.name == "nt":
         try:
             os.startfile(filename)  # pylint: disable=no-member
-        except:
+        except:  # noqa: S110
             pass
     else:
         subprocess.Popen(["xdg-open", filename])

@@ -8,6 +8,8 @@ import logging
 
 from photofilmstrip.lib.common.Singleton import Singleton
 
+LOGGER = logging.getLogger(__name__)
+
 
 class DestructionManager(Singleton):
     def __init__(self):
@@ -20,16 +22,16 @@ class DestructionManager(Singleton):
     def Destroy(self):
         while self.__destroyables:
             dest = self.__destroyables.pop(0)
-            logging.getLogger("DestructionManager").debug("destroying '%s'", dest)
+            LOGGER.debug("destroying '%s'", dest)
 
             try:
                 dest.Destroy()
 
-                logging.getLogger("DestructionManager").debug("destroyed '%s'", dest)
-            except BaseException as exc:
-                logging.debug("could not destroy '%s': %s", dest, exc, exc_info=True)
+                LOGGER.debug("destroyed '%s'", dest)
+            except BaseException:
+                LOGGER.exception("could not destroy '%s'", dest)
 
-        logging.getLogger("DestructionManager").debug("everything destroyed")
+        LOGGER.debug("everything destroyed")
 
 
 class IDestroyable:

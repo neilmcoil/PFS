@@ -39,8 +39,6 @@ from photofilmstrip.gui.ctrls.PnlFloatSpinCtrl import (
 
 
 class PnlEditPicture(wx.Panel):
-    _custom_classes = {"wx.Panel": ["PnlFloatSpinCtrl"]}
-
     def _init_coll_sizerMain_Items(self, parent):
         # generated method, don't edit
 
@@ -91,7 +89,7 @@ class PnlEditPicture(wx.Panel):
     def _init_coll_szSettingsCtrls_Growables(self, parent):
         # generated method, don't edit
 
-        parent.AddGrowableCol(1)  #!!!
+        parent.AddGrowableCol(1)
 
     def _init_coll_szSettingsCtrls_Items(self, parent):
         # generated method, don't edit

@@ -10,6 +10,7 @@ import logging
 import os
 import sys
 import zipfile
+from typing import ClassVar
 
 from setuptools import Command, setup
 from setuptools.command.build import build
@@ -38,11 +39,11 @@ log = logging.getLogger()
 class pfs_version_info(Command):
     description = "generates _scmInfo.py and _pkgInfo.py in source folder"
 
-    user_options = [
+    user_options: ClassVar = [
         ("scm-rev=", None, "The SCM revision"),
     ]
 
-    sub_commands = []
+    sub_commands: ClassVar = []
 
     def initialize_options(self):
         self.scm_rev = os.getenv("SCM_REV")
@@ -82,11 +83,11 @@ class pfs_sdist(sdist):
 class pfs_docs(Command):
     description = "generates sphinx docs"
 
-    user_options = [
+    user_options: ClassVar = [
         ("config-dir=", "c", "Location of the configuration directory"),
         ("builder=", "b", "The builder (or builders) to use."),
     ]
-    sub_commands = []
+    sub_commands: ClassVar = []
 
     def initialize_options(self):
         self.config_dir = None
@@ -141,12 +142,12 @@ class pfs_docs(Command):
 
 
 class pfs_build(build):
-    sub_commands = [
+    sub_commands: ClassVar = [
         ("version_info", lambda x: True),
-        ("build_sphinx", lambda x: True if Sphinx else False),
+        ("build_sphinx", lambda x: bool(Sphinx)),
     ] + build.sub_commands
 
-    user_options = [
+    user_options: ClassVar = [
         ("build-exe=", None, "Location of the configuration directory"),
     ]
 
@@ -166,7 +167,7 @@ class pfs_build(build):
 
     def _make_resources(self):
         try:
-            from wx.tools.img2py import img2py
+            from wx.tools.img2py import img2py  # noqa: F401
         except ImportError:
             log.warning("Cannot update image resources! Using images.py from source")
             return
@@ -253,7 +254,7 @@ class pfs_build(build):
             lang, ext = os.path.splitext(filename)
             if ext.lower() == ".po":
                 moDir = os.path.join("build", "mo", lang, "LC_MESSAGES")
-                moFile = os.path.join(moDir, "%s.mo" % app_name)
+                moFile = os.path.join(moDir, f"{app_name}.mo")
                 if not os.path.exists(moDir):
                     os.makedirs(moDir)
 
@@ -271,12 +272,12 @@ class pfs_build(build):
 class pfs_exe(Command):
     description = "create an executable dist for MS Windows (py2exe)"
 
-    user_options = [
+    user_options: ClassVar = [
         ("target-dir=", "t", "target directory"),
     ]
-    sub_commands = [
+    sub_commands: ClassVar = [
         ("build", lambda x: True),
-        ("build_exe", lambda x: True if build_exe else False),
+        ("build_exe", lambda x: bool(build_exe)),
     ]
 
     def initialize_options(self):
@@ -344,8 +345,8 @@ class pfs_exe(Command):
 class pfs_win_portable(Command):
     description = "create a portable executable for MS Windows"
 
-    user_options = []
-    sub_commands = [
+    user_options: ClassVar = []
+    sub_commands: ClassVar = [
         ("bdist_win", lambda x: True),
     ]
 
@@ -382,7 +383,7 @@ class pfs_win_portable(Command):
 
 
 def Zip(zipFile, srcDir, stripFolders=0, virtualFolder=None):
-    log.info("zip %s to %s" % (srcDir, zipFile))
+    log.info(f"zip {srcDir} to {zipFile}")
     if not os.path.isdir(os.path.dirname(zipFile)):
         os.makedirs(os.path.dirname(zipFile))
 
@@ -400,13 +401,13 @@ def Zip(zipFile, srcDir, stripFolders=0, virtualFolder=None):
                 zipTarget = os.path.join(fldr, fname)
             else:
                 zipTarget = os.path.join(virtualFolder, fldr, fname)
-            log.info("  deflate %s" % zipTarget)
+            log.info(f"  deflate {zipTarget}")
             zf.write(os.path.join(dirpath, fname), zipTarget)
     zf.close()
 
 
 def Unzip(zipFile, targetDir, stripFolders=0):
-    log.info("unzip %s to %s" % (zipFile, targetDir))
+    log.info(f"unzip {zipFile} to {targetDir}")
     if not os.path.isdir(targetDir):
         os.makedirs(targetDir)
 
@@ -416,7 +417,7 @@ def Unzip(zipFile, targetDir, stripFolders=0):
         if eleInfo.file_size == 0:
             continue
 
-        log.info("  inflate %s (%s)" % (ele, eleInfo.file_size))
+        log.info(f"  inflate {ele} ({eleInfo.file_size})")
         fldr, fname = os.path.split(ele)
 
         if stripFolders > 0:
@@ -431,9 +432,8 @@ def Unzip(zipFile, targetDir, stripFolders=0):
             os.makedirs(eleFldr)
 
         data = zf.read(ele)
-        fd = open(os.path.join(eleFldr, fname), "wb")
-        fd.write(data)
-        fd.close()
+        with open(os.path.join(eleFldr, fname), "wb") as fd:
+            fd.write(data)
 
 
 def file2py(source, python_file, append, resName):
@@ -444,7 +444,7 @@ def file2py(source, python_file, append, resName):
     while data:
         part = data[:72]
         data = data[72:]
-        output = "    %s" % part
+        output = f"    {part}"
         if not data:
             output += ")"
         lines.append(output)
@@ -454,18 +454,18 @@ def file2py(source, python_file, append, resName):
     with open(python_file, mode) as out:
         if not append:
             out.write(
-                "# This file was generated by %s\n#\n" % os.path.basename(sys.argv[0])
+                f"# This file was generated by {os.path.basename(sys.argv[0])}\n#\n"
             )
             out.write("catalog = {}\n")
             out.write("index = []\n\n")
 
         varName = resName
-        out.write("%s = (\n%s\n" % (varName, data))
-        out.write("index.append('%s')\n" % resName)
-        out.write("catalog['%s'] = %s\n" % (resName, varName))
+        out.write(f"{varName} = (\n{data}\n")
+        out.write(f"index.append('{resName}')\n")
+        out.write(f"catalog['{resName}'] = {varName}\n")
         out.write("\n")
 
-    print("Embedded %s using %s into %s" % (source, resName, python_file))
+    print(f"Embedded {source} using {resName} into {python_file}")
 
 
 MANIFEST_TEMPLATE = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -502,8 +502,7 @@ else:
                 icons.append(icon)
                 platform_data.append(
                     (
-                        "share/icons/hicolor/%s/%s"
-                        % (os.path.basename(size), os.path.basename(category)),
+                        f"share/icons/hicolor/{os.path.basename(size)}/{os.path.basename(category)}",
                         icons,
                     )
                 )

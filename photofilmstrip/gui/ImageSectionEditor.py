@@ -211,7 +211,7 @@ class ImageSectionEditor(wx.Panel, Observer):
         dc.SetBrush(wx.TRANSPARENT_BRUSH)
         dc.DrawRectangle(sectRect)
         dc.DrawLabel(
-            "%d, %d - %d x %d" % tuple(self._sectRect),
+            "{}, {} - {} x {}".format(*self._sectRect),
             sectRect,
             wx.ALIGN_CENTER_HORIZONTAL | wx.ALIGN_CENTER_VERTICAL,
         )
@@ -222,7 +222,7 @@ class ImageSectionEditor(wx.Panel, Observer):
         pdc = wx.BufferedPaintDC(self)
         try:
             dc = wx.GCDC(pdc)
-        except Exception:
+        except:
             dc = pdc
 
         isModalDialogShown = False
@@ -595,7 +595,7 @@ class ImageSectionEditor(wx.Panel, Observer):
         self._sectRect = wx.Rect(left, top, width, height)
 
     def OnCopy(self, event):
-        data = "%d, %d - %d x %d" % tuple(self._sectRect)
+        data = "{}, {} - {} x {}".format(*self._sectRect)
         if wx.TheClipboard.Open():
             try:
                 do = wx.TextDataObject()

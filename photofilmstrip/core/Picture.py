@@ -8,6 +8,8 @@ import logging
 
 from photofilmstrip.lib.common.ObserverPattern import Observable
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Picture(Observable):
     EFFECT_NONE = 0
@@ -132,7 +134,7 @@ class Picture(Observable):
 
     def GetWidth(self):
         if self._width == -1:
-            logging.debug("width not set yet!")
+            LOGGER.debug("width not set yet!")
         return self._width
 
     def SetHeight(self, height):
@@ -140,7 +142,7 @@ class Picture(Observable):
 
     def GetHeight(self):
         if self._height == -1:
-            logging.debug("height not set yet!")
+            LOGGER.debug("height not set yet!")
         return self._height
 
     def SetTransition(self, transition):

@@ -39,6 +39,8 @@ from photofilmstrip.lib.jobimpl.WxVisualJobManager import (
 from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.res.license import licenseText
 
+LOGGER = logging.getLogger(__name__)
+
 ID_PAGE_UP = wx.NewIdRef()
 ID_PAGE_DOWN = wx.NewIdRef()
 
@@ -147,14 +149,14 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         self.Bind(wx.EVT_SYS_COLOUR_CHANGED, self.OnSysColourChanged)
 
     def OnSysColourChanged(self, event):
-        logging.info("OnSysColourChanged")
+        LOGGER.info("OnSysColourChanged")
 
         Art.UpdateFromSystem("color")
 
         event.Skip()
 
     def OnDpiChanged(self, event):
-        logging.info("OnDpiChanged %s %s", event.GetNewDPI(), event.GetOldDPI())
+        LOGGER.info("OnDpiChanged %s %s", event.GetNewDPI(), event.GetOldDPI())
 
         Art.UpdateFromSystem("dpi")
 

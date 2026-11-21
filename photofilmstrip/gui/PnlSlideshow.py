@@ -110,12 +110,11 @@ class PnlSlideshow(PnlPfsProject):
             totalTime = project.GetDuration(True)
 
         if index == 0:
-            return "%s: %d" % (_("Images"), imgCount)
+            return "{}: {}".format(_("Images"), imgCount)
 
         elif index == 1:
-            minutes = totalTime // 60
-            seconds = totalTime % 60
-            return "%s: %02d:%02d" % (_("Duration"), minutes, seconds)
+            minutes, seconds = divmod(int(totalTime), 60)
+            return "{}: {:02d}:{:02d}".format(_("Duration"), minutes, seconds)
         else:
             return ""
 

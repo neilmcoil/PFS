@@ -14,6 +14,9 @@ from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core.Picture import Picture
 from photofilmstrip.core.Project import Project
 
+LOGGER = logging.getLogger(__name__)
+
+
 SCHEMA_REV = 4
 """
 4:
@@ -78,7 +81,7 @@ class ProjectFile:
 
     def __del__(self):
         if self.__conn is not None:
-            logging.debug("database not closed properly: %s", self._filename)
+            LOGGER.debug("database not closed properly: %s", self._filename)
             self.__conn.close()
 
     def GetProject(self):
@@ -153,8 +156,8 @@ class ProjectFile:
                 cur = self.__GetCursor()
                 cur.execute("SELECT * FROM `picture`")
                 return True
-            except BaseException as err:
-                logging.debug("IsOk(%s): %s", self._filename, err)
+            except sqlite3.DatabaseError as err:
+                LOGGER.debug("IsOk(%s): %s", self._filename, err)
                 return False
         finally:
             self.__Close()
@@ -162,9 +165,8 @@ class ProjectFile:
     # save methods
     def __PicToQuery(self, pic, includePics):
         if includePics:
-            fd = open(pic.GetFilename(), "rb")
-            picData = fd.read()
-            fd.close()
+            with open(pic.GetFilename(), "rb") as fd:
+                picData = fd.read()
         else:
             picData = None
 
@@ -241,10 +243,8 @@ class ProjectFile:
             try:
                 query, values = self.__ThumbToQuery(cur.lastrowid, pic)
                 cur.execute(query, values)
-            except Exception as err:
-                logging.warning(
-                    "error while embedding thumbnail: %s", err, exc_info=err
-                )
+            except BaseException as err:
+                LOGGER.warning("error while embedding thumbnail: %s", err, exc_info=err)
 
         query = "INSERT INTO `property` (name, value) VALUES (?, ?);"
         for name, value in [
@@ -316,14 +316,13 @@ class ProjectFile:
 
                 tmpImg = os.path.join(importPath, os.path.basename(imgFile))
                 if os.path.isfile(tmpImg):
-                    logging.debug("overwrite existing file: %s", tmpImg)
+                    LOGGER.debug("overwrite existing file: %s", tmpImg)
 
                 if not os.path.isdir(importPath):
                     os.makedirs(importPath)
 
-                fd = open(tmpImg, "wb")
-                fd.write(picData)
-                fd.close()
+                with open(tmpImg, "wb") as fd:
+                    fd.write(picData)
                 pic = Picture(tmpImg)
 
             pic.SetWidth(self.__LoadSafe(row, "width", -1))

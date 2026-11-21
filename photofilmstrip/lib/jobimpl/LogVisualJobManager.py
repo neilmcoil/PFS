@@ -6,7 +6,7 @@ import logging
 
 from .IVisualJobManager import IVisualJobManager
 
-LOGGER = logging.getLogger("VisualJobManager")
+LOGGER = logging.getLogger(__name__)
 
 
 class LogVisualJobManager(IVisualJobManager):

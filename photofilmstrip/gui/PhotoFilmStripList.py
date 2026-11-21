@@ -108,7 +108,7 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         pdc = wx.BufferedPaintDC(self)
         try:
             dc = wx.GCDC(pdc)
-        except Exception:
+        except:
             dc = pdc
 
         dc.SetBackground(wx.BLACK_BRUSH)
@@ -173,11 +173,11 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         diaNo = str(picIdx + 1)
         label = os.path.splitext(os.path.basename(pic.GetFilename()))[0]
 
-        dc = wx.MemoryDC(bmp)
+        mdc = wx.MemoryDC(bmp)
         try:
-            dc = wx.GCDC(dc)
-        except Exception:
-            pass
+            dc = wx.GCDC(mdc)
+        except:
+            dc = mdc
 
         if dropIdx is not None:
             diaNo = str(dropIdx + 1)

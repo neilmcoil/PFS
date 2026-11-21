@@ -33,6 +33,8 @@ from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.lib.util import CheckFile
 
+LOGGER = logging.getLogger(__name__)
+
 [
     wxID_PNLPFSPROJECT,
     wxID_PNLPFSPROJECTBITMAPLEFT,
@@ -73,16 +75,6 @@ from photofilmstrip.lib.util import CheckFile
 
 
 class PnlPfsProject(PnlEditorPage, Observer):
-    _custom_classes = {
-        "wx.Panel": [
-            "PnlEditorPage",
-            "ImageSectionEditor",
-            "PnlEditPicture",
-            "PnlAddPics",
-        ],
-        "wx.ListView": ["PhotoFilmStripList"],
-    }
-
     def _init_coll_sizerPictures_Items(self, parent):
         # generated method, don't edit
 
@@ -829,7 +821,7 @@ class PnlPfsProject(PnlEditorPage, Observer):
         return True
 
     def InsertPictures(self, pics, position=None, autopath=False):
-        logging.debug("InsertPictures(pos=%s)", position)
+        LOGGER.debug("InsertPictures(pos=%s)", position)
         if position is None:
             position = self.lvPics.GetItemCount()
 
@@ -934,7 +926,7 @@ class ImageDropTarget(wx.FileDropTarget):
 
     def OnDropFiles(self, x, y, filenames):
         itm = self.pnlPfs.lvPics.HitTest((x, y))
-        logging.debug("OnDropFiles(%d, %d, %s): %s", x, y, filenames, itm)
+        LOGGER.debug("OnDropFiles(%d, %d, %s): %s", x, y, filenames, itm)
 
         pics = []
         for path in filenames:

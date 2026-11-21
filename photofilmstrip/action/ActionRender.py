@@ -19,6 +19,8 @@ from photofilmstrip.core.RenderJob import RenderJob
 from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.lib.util import CheckFile
 
+LOGGER = logging.getLogger(__name__)
+
 
 class ActionRender(IAction):
     def __init__(self, photoFilmStrip, profile, rendererClass, draftMode, outpath=None):
@@ -65,16 +67,16 @@ class ActionRender(IAction):
             if CheckFile(audioFile):
                 length = GPlayer(audioFile).GetLength()
                 if length is None:
-                    logging.warning("Invalid audiofile '%s'", audioFile)
+                    LOGGER.warning("Invalid audiofile '%s'", audioFile)
                     invalidAudioFiles.append(audioFile)
                 else:
                     audioFiles.append(audioFile)
-                    logging.debug(
+                    LOGGER.debug(
                         "Using audiofile '%s' with length: %s", audioFile, length
                     )
                     audioLength += length
             else:
-                logging.warning("Missing audiofile '%s'!", audioFile)
+                LOGGER.warning("Missing audiofile '%s'!", audioFile)
 
         if len(audioFiles) != len(self.__photoFilmStrip.GetAudioFiles()):
             raise RenderException(

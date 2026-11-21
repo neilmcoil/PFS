@@ -12,6 +12,8 @@ from photofilmstrip.lib.jobimpl.Worker import JobAbortedException
 from photofilmstrip.lib.jobimpl.WorkLoad import WorkLoad
 from photofilmstrip.ux.Ux import Ux
 
+LOGGER = logging.getLogger(__name__)
+
 
 class RenderJob(VisualJob, Ux):
     def __init__(self, name, renderer, tasks):
@@ -30,8 +32,6 @@ class RenderJob(VisualJob, Ux):
         self.taskResultCache = {}
         self.finalizeHandler = self.renderer.GetFinalizeHandler()
 
-        self.__logger = logging.getLogger("RenderJob")
-
     def GetOutputFile(self):
         return self.outputFile
 
@@ -40,7 +40,7 @@ class RenderJob(VisualJob, Ux):
             self.renderer.ProcessAbort()
         self.renderer.Finalize()
 
-        self.__logger.debug(
+        LOGGER.debug(
             "task cache: %s; result cache: %s",
             len(self.taskResultCache),
             len(self.resultsForRendererCache),
@@ -53,7 +53,7 @@ class RenderJob(VisualJob, Ux):
 
     def Begin(self):
         # prepare task queue
-        self.__logger.debug("%s: prepare task queue", self.GetName())
+        LOGGER.debug("%s: prepare task queue", self.GetName())
 
         # dirty hack to get subtitle file created before renderer got prepared
         if self.tasks and self.tasks[0].GetKey() == "subtitle":
@@ -96,7 +96,7 @@ class RenderJob(VisualJob, Ux):
         task = VisualJob.GetWorkLoad(self)
         self.SetInfo(task.GetInfo())
 
-        self.__logger.debug(
+        LOGGER.debug(
             "%s: %s: %s - start",
             threading.current_thread().name,
             self.GetName(),
@@ -110,7 +110,7 @@ class RenderJob(VisualJob, Ux):
         overrides IJobContext.PushResult
         """
         task = resultObject.GetSource()
-        self.__logger.debug(
+        LOGGER.debug(
             "%s: %s: %s - done",
             threading.current_thread().name,
             self.GetName(),
@@ -126,7 +126,7 @@ class RenderJob(VisualJob, Ux):
             while self.resultForRendererIdx in self.resultsForRendererCache:
                 idx = self.resultForRendererIdx
 
-                self.__logger.debug(
+                LOGGER.debug(
                     "%s: %s: resultToFetch: %s",
                     threading.current_thread().name,
                     self.GetName(),
@@ -146,7 +146,7 @@ class RenderJob(VisualJob, Ux):
         trce = self.taskResultCache[key]
         result = trce.GetResult()
         if trce.refCount == 0:
-            self.__logger.debug(
+            LOGGER.debug(
                 "%s: %s: clear cached result %s",
                 threading.current_thread().name,
                 self.GetName(),
@@ -154,7 +154,7 @@ class RenderJob(VisualJob, Ux):
             )
             del self.taskResultCache[key]
         else:
-            self.__logger.debug(
+            LOGGER.debug(
                 "%s: %s: result ref count %s %s",
                 threading.current_thread().name,
                 self.GetName(),

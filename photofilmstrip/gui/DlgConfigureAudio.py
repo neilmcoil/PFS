@@ -272,7 +272,7 @@ class DlgConfigureAudio(wx.Dialog):
                 self.__UpdateAudioItem(selIdx, prevAudio)
                 self.__UpdateAudioItem(selIdx - 1, selAudio)
                 self.lvAudio.SetSelection(selIdx - 1)
-        elif evtObj is self.cmdAudioMoveDown:
+        elif evtObj is self.cmdAudioMoveDown:  # noqa: SIM102
             if selIdx < self.lvAudio.GetCount() - 1:
                 nextAudio = self.lvAudio.GetClientData(selIdx + 1)
                 self.__UpdateAudioItem(selIdx, nextAudio)
@@ -376,7 +376,7 @@ class DlgConfigureAudio(wx.Dialog):
         if self.__mediaCtrl is not None:
             try:
                 self.__mediaCtrl.Close()
-            except:
+            except:  # noqa: S110
                 pass
         self.__mediaCtrl = None
 

@@ -40,11 +40,7 @@ class OutputProfile:
         else:
             simple = f"{self.__name}@{self.__frameRate}"
         if withRes:
-            return "%s (%dx%d)" % (
-                simple,
-                self.GetResolution()[0],
-                self.GetResolution()[1],
-            )
+            return f"{simple} ({self.GetResolution()[0]}x{self.GetResolution()[1]})"
         else:
             return simple
 

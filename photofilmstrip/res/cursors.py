@@ -70,9 +70,7 @@ def GetNW():
 
     result = []
     for line in DATA:
-        tmp = []
-        for value in line:
-            tmp.insert(0, value)
+        tmp = list(reversed(line))
         result.insert(0, tmp)
     cursor = __MakeCursor(result)
     __CURSORS["NW"] = cursor
@@ -94,9 +92,7 @@ def GetSW():
 
     result = []
     for line in DATA:
-        tmp = []
-        for value in line:
-            tmp.append(value)
+        tmp = list(line)
         result.insert(0, tmp)
     cursor = __MakeCursor(result)
     __CURSORS["SW"] = cursor
@@ -109,9 +105,7 @@ def GetNE():
 
     result = []
     for line in DATA:
-        tmp = []
-        for value in line:
-            tmp.insert(0, value)
+        tmp = list(reversed(line))
         result.append(tmp)
     cursor = __MakeCursor(result)
     __CURSORS["NE"] = cursor

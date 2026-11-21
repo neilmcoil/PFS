@@ -209,11 +209,7 @@ class RenderEngineTimelapse(RenderEngine):
                 picCopy = pic.Copy()
                 picCopy._filename = os.path.join(
                     picDir,
-                    "{0}{1}{2}".format(
-                        picPattern.prefix,
-                        ("%%0%dd" % picPattern.digits) % picNum,
-                        picPattern.postfix,
-                    ),
+                    f"{picPattern.prefix}{picNum:0{picPattern.digits}d}{picPattern.postfix}",
                 )
 
                 if transDur > 0 and picBefore:
@@ -235,13 +231,13 @@ class RenderEngineTimelapse(RenderEngine):
                         idxRect += 1
 
                 if idxRect < len(pathRects):
-                    for __ in range(picDur):
+                    for n in range(picDur):
                         task = TaskCropResize(
                             picCopy.Copy(),
                             pathRects[idxRect],
                             self._profile.GetResolution(),
                         )
-                        task.SetInfo(_("processing image %d/%d") % (picNum, __ + 1))
+                        task.SetInfo(_("processing image %d/%d") % (picNum, n + 1))
                         task.SetDraft(self._draftMode)
                         self._tasks.append(task)
                         idxRect += 1

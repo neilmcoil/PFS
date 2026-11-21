@@ -264,10 +264,9 @@ class DlgJobVisual(wx.Dialog, WxVisualJobHandler):
 
     def __SetTimeLabel(self, val, staticText):
         if val != -1:
-            hours = val // 3600
-            minutes = (val % 3600) // 60
-            seconds = val % 60
-            s = "%d:%02d:%02d" % (hours, minutes, seconds)
+            hours, seconds = divmod(int(val), 3600)
+            minutes, seconds = divmod(seconds, 60)
+            s = f"{hours:d}:{minutes:02d}:{seconds:02d}"
         else:
             s = _("Unknown")
 

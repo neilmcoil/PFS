@@ -14,6 +14,8 @@ from photofilmstrip import Constants
 from photofilmstrip.lib.common.Singleton import Singleton
 from photofilmstrip.lib.util import IsPathWritable
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Settings(Singleton):
     def __init__(self):
@@ -29,7 +31,7 @@ class Settings(Singleton):
 
         self.filename = os.path.join(setPath, f".{Constants.APP_NAME}")
 
-        logging.debug("settings file: %s", self.filename)
+        LOGGER.debug("settings file: %s", self.filename)
 
         self.Load()
 
@@ -51,9 +53,8 @@ class Settings(Singleton):
 
     def Save(self):
         try:
-            fd = open(self.filename, "w", encoding="utf-8")
-            self.cp.write(fd)
-            fd.close()
+            with open(self.filename, "w", encoding="utf-8") as fd:
+                self.cp.write(fd)
         except OSError:
             pass
 
@@ -77,7 +78,7 @@ class Settings(Singleton):
         self.cp.add_section("History")
         for idx, filename in enumerate(fileList):
             if idx < 10 and os.path.exists(filename):
-                self.cp.set("History", "%d" % idx, os.path.abspath(filename))
+                self.cp.set("History", str(idx), os.path.abspath(filename))
         self.Save()
 
     def GetFileHistory(self):
@@ -140,7 +141,7 @@ class Settings(Singleton):
         if self.cp.has_option("General", "LastProfile"):
             try:
                 return self.cp.get("General", "LastProfile")
-            except:
+            except:  # noqa: S110
                 pass
         return None
 
@@ -154,7 +155,7 @@ class Settings(Singleton):
         if self.cp.has_option("General", "Renderer"):
             try:
                 return self.cp.getint("General", "Renderer")
-            except:
+            except:  # noqa: S110
                 pass
         return None
 

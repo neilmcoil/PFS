@@ -37,8 +37,6 @@ from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
 
 
 class DlgPositionInput(wx.Dialog):
-    _custom_classes = {"wx.Panel": ["PnlDlgHeader"]}
-
     def _init_coll_szStart_Items(self, parent):
         # generated method, don't edit
 

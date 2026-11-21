@@ -12,6 +12,8 @@ import wx.svg
 
 import photofilmstrip.res.images
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Art:
     artIdPrefix = "PFS_"
@@ -25,13 +27,13 @@ class Art:
     @classmethod
     def UpdateFromSystem(cls, which=None):
         osDescr = wx.GetOsDescription()
-        logging.debug("UpdateFromSystem: %s", osDescr)
+        LOGGER.debug("UpdateFromSystem: %s", osDescr)
         if not osDescr.lower().startswith("windows"):
             cls.isDark = wx.SystemSettings.GetAppearance().IsDark()
 
     @classmethod
     def GetBitmap(cls, artId, artClient=wx.ART_OTHER, size=(-1, -1)):
-        logging.debug("Art.GetBitmap(%s, %s, %s)", artId, artClient, size)
+        LOGGER.debug("Art.GetBitmap(%s, %s, %s)", artId, artClient, size)
         artClient = cls.PrepareArtClient(artClient)
         data = cls.GetData(artId)
 
@@ -58,7 +60,7 @@ class Art:
 
     @classmethod
     def GetBitmapBundle(cls, artId, artClient=wx.ART_OTHER, size=(-1, -1)):
-        logging.debug("Art.GetBitmapBundle(%s, %s, %s)", artId, artClient, size)
+        LOGGER.debug("Art.GetBitmapBundle(%s, %s, %s)", artId, artClient, size)
         artClient = cls.PrepareArtClient(artClient)
         data = cls.GetData(artId)
 
@@ -110,7 +112,7 @@ class Art:
         if isinstance(artClient, bytes):
             artClient = artClient.decode()
         if artClient == wx.ART_TOOLBAR.decode():
-            logging.debug("Art.PrepareArtClient(%s) -> wx.ART_MENU", artClient)
+            LOGGER.debug("Art.PrepareArtClient(%s) -> wx.ART_MENU", artClient)
         # artClient = wx.ART_MENU
         return artClient
 

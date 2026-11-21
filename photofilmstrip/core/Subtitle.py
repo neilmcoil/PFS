@@ -18,7 +18,7 @@ class SubtitleSrt:
         minutes = int(totalSecs / 60.0) % 60
         seconds = int(totalSecs) % 60
         frac = int((totalSecs - int(totalSecs)) * 1000.0)
-        return "%02d:%02d:%02d,%03d" % (hours, minutes, seconds, frac)
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d},{frac:03d}"
 
     def __GetPicDuration(self, pic):
         return pic.GetDuration() * self.__factor
@@ -31,12 +31,7 @@ class SubtitleSrt:
         start = self.__FormatTime(self.__curTime)
         end = self.__FormatTime(self.__curTime + self.__GetPicDuration(pic))
 
-        result = "%(idx)d\n%(start)s --> %(end)s\n%(text)s\n\n" % {
-            "idx": idx,
-            "start": start,
-            "end": end,
-            "text": text,
-        }
+        result = f"{idx:d}\n{start} --> {end}\n{text}\n\n"
 
         return result
 
@@ -44,24 +39,22 @@ class SubtitleSrt:
         if self.__outFile is None:
             return
         idx = 1
-        fd = open(
+        with open(
             self.__outFile + ".srt",
             "w",
             encoding="utf-8-sig",
             errors="replace",
             newline="",
-        )
-        for pic in pics:
-            data = self.__ProcessPic(idx, pic)
-            if data is not None:
-                idx += 1
-                fd.write(data)
+        ) as fd:
+            for pic in pics:
+                data = self.__ProcessPic(idx, pic)
+                if data is not None:
+                    idx += 1
+                    fd.write(data)
 
-            self.__curTime += self.__GetPicDuration(pic) + (
-                pic.GetTransitionDuration() * self.__factor
-            )
-
-        fd.close()
+                self.__curTime += self.__GetPicDuration(pic) + (
+                    pic.GetTransitionDuration() * self.__factor
+                )
 
 
 class SrtParser:
@@ -76,8 +69,7 @@ class SrtParser:
 
     def Parse(self):
         self.__data = []
-        fd = open(self.__path, "r", encoding="utf-8-sig")
-        try:
+        with open(self.__path, "r", encoding="utf-8-sig") as fd:
             while 1:
                 lineIdx = fd.readline()
                 if not lineIdx:
@@ -102,8 +94,6 @@ class SrtParser:
                         break
 
                 self.__data.append((start, end, "\n".join(lineTxt)))
-        finally:
-            fd.close()
 
     def __ParseTime(self, text):
         hours = int(text[:2])

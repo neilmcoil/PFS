@@ -44,7 +44,7 @@ class BaseRenderer(metaclass=MetaBaseRenderer):
         if prop in cls.GetProperties():
             cls.PROP_VALUES[prop] = value  # pylint: disable=no-member
         else:
-            logging.getLogger(cls.GetName()).warning(_("Unknown property: %s"), prop)
+            logging.getLogger(cls.__name__).warning(_("Unknown property: %s"), prop)
 
     @classmethod
     def GetProperty(cls, prop):

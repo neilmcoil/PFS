@@ -33,8 +33,6 @@ from photofilmstrip.lib.Settings import Settings
 
 
 class DlgRender(wx.Dialog):
-    _custom_classes = {"wx.Choice": ["FormatComboBox"], "wx.Panel": ["PnlDlgHeader"]}
-
     DEFAULT_PROFILE = "HD 720p@25.00 fps"
 
     def _init_coll_sizerMain_Items(self, parent):

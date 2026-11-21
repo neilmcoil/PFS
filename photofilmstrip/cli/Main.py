@@ -20,6 +20,8 @@ from photofilmstrip.lib.jobimpl.IVisualJobHandler import IVisualJobHandler
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.lib.util import CheckFile
 
+LOGGER = logging.getLogger(__name__)
+
 
 class CliGui(IVisualJobHandler):
     def __init__(self):
@@ -32,9 +34,9 @@ class CliGui(IVisualJobHandler):
         width = 37
         chars = "=" * int(width * percent)
         chars = chars[:width]
-        line = "|%-3d%%%-37s| %s" % (int(percent * 100), chars, self._info)
+        line = f"|{int(percent * 100):<3d}%{chars:<37s}| {self._info}"
         line = line[:80]
-        print("%-80s\r" % (line), end=" ")
+        print(f"{line:<80s}\r", end=" ")
 
     def OnHandleJobBegin(self, jobContext):
         pass
@@ -58,10 +60,12 @@ class CliGui(IVisualJobHandler):
         print("(C) 2019 Jens Göpfert")
         print(Constants.APP_URL)
         print()
-        print("%-20s: %s" % (_("processing project"), project))
-        print("%-20s: %s" % (_("using renderer"), rendererClass.GetName()))
-        print("%-20s: %s" % (_("output format"), profile.GetName(withRes=True)))
-        print("%-20s: %1.f" % (_("framerate"), profile.GetFrameRate().AsFloat()))
+        print("{:<20s}: {}".format(_("processing project"), project))
+        print("{:<20s}: {}".format(_("using renderer"), rendererClass.GetName()))
+        print("{:<20s}: {}".format(_("output format"), profile.GetName(withRes=True)))
+        print(
+            "{:<20s}: {:.1f}".format(_("framerate"), profile.GetFrameRate().AsFloat())
+        )
         print()
 
     def Write(self, text):
@@ -87,11 +91,11 @@ def main(showHelp=False):
 
     profiles = GetOutputProfiles() + GetMPEGProfiles()
     profStr = ", ".join(
-        ["%d=%s" % (idx, prof.GetName()) for idx, prof in enumerate(profiles)]
+        [f"{idx:d}={prof.GetName()}" for idx, prof in enumerate(profiles)]
     )
 
     formatStr = ", ".join(
-        ["%d=%s" % (idx, rdr.GetName()) for idx, rdr in enumerate(RENDERERS)]
+        [f"{idx:d}={rdr.GetName()}" for idx, rdr in enumerate(RENDERERS)]
     )
 
     parser.add_argument("-p", "--project", help=_("specifies the project file"))
@@ -146,33 +150,33 @@ def main(showHelp=False):
     if options.project:
         options.project = os.path.abspath(options.project)
         if not os.path.isfile(options.project):
-            logging.error(_("project file does not exist: %s"), options.project)
+            LOGGER.error(_("project file does not exist: %s"), options.project)
             return 1
     else:
         parser.print_help()
-        logging.error(_("no project file specified!"))
+        LOGGER.error(_("no project file specified!"))
         return 2
 
     if options.videonorm:
         parser.print_help()
-        logging.error(_("Option videonorm is deprecated, use an appropriate profile!"))
+        LOGGER.error(_("Option videonorm is deprecated, use an appropriate profile!"))
         return 4
 
     if options.format not in range(len(RENDERERS)):
         parser.print_help()
-        logging.error(_("invalid format specified: %s"), options.format)
+        LOGGER.error(_("invalid format specified: %s"), options.format)
         return 5
     rendererClass = RENDERERS[options.format]
 
     if options.profile >= len(profiles):
         parser.print_help()
-        logging.error(_("invalid profile specified: %s"), options.profile)
+        LOGGER.error(_("invalid profile specified: %s"), options.profile)
         return 3
     profile = profiles[options.profile]
 
     prjFile = ProjectFile(filename=options.project)
     if not prjFile.Load():
-        logging.error(_("cannot load project"))
+        LOGGER.error(_("cannot load project"))
         return 6
 
     if options.outputpath:
@@ -184,8 +188,8 @@ def main(showHelp=False):
             if not os.path.exists(outpath):
                 try:
                     os.makedirs(outpath)
-                except Exception as err:
-                    logging.error(_("cannot create output path: %s"), err)
+                except OSError as err:
+                    LOGGER.error(_("cannot create output path: %s"), err)
                     return 7
     else:
         outpath = None
@@ -195,9 +199,9 @@ def main(showHelp=False):
         try:
             profile = profile.ToPortraitMode()
         except ValueError:
-            logging.error(
-                _("The selected profile '%s' is not available in portrait mode!")
-                % profile.GetName()
+            LOGGER.error(
+                _("The selected profile '%s' is not available in portrait mode!"),
+                profile.GetName(),
             )
             return 9
 
@@ -205,7 +209,7 @@ def main(showHelp=False):
 
     audioFile = project.GetAudioFile()
     if not CheckFile(audioFile):
-        logging.error(_("Audio file '%s' does not exist!"), audioFile)
+        LOGGER.error(_("Audio file '%s' does not exist!"), audioFile)
         return 8
 
     if rendererClass is StreamRenderer:

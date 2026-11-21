@@ -4,6 +4,7 @@
 # Copyright (C) 2017 Jens Goepfert
 #
 
+import logging
 import os
 
 import wx
@@ -19,7 +20,12 @@ class PnlEditorPage(wx.Panel):
     def __Save(self, filepath):
         try:
             return self._Save(filepath)
-        except Exception as err:
+        except BaseException as err:
+            logging.getLogger(__name__).debug(
+                "Error while saving file '%s'",
+                filepath,
+                exc_info=True,
+            )
             dlg = wx.MessageDialog(
                 self.GetParent(),
                 _("Could not save the file '%(file)s': %(errMsg)s")

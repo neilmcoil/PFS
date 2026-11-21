@@ -16,12 +16,11 @@ from photofilmstrip.core.geom import Rect
 from photofilmstrip.core.GMainLoop import GMainLoop
 from photofilmstrip.core.Media import MediaAudioLevel, MediaOrientation
 
+LOGGER = logging.getLogger(__name__)
+
 
 class StoryEngine:
     TRANSITION_DURATION = None  # Gst.SECOND * 1
-
-    def _Log(self, lvl, msg, *args):
-        logging.log(lvl, msg, *args)
 
     def __init__(self, medias, outFile, profile, gstElements):
         self.medias = medias
@@ -103,13 +102,12 @@ class StoryEngine:
         factory = gst_element.get_factory()
         for propname, value in self.encoderSettings.items():
             if factory and factory.get_name() == "x264enc":
-                self._Log(
-                    logging.DEBUG,
+                LOGGER.debug(
                     "Current value for property %s: %s",
                     propname,
                     gst_element.get_property(propname),
                 )
-                self._Log(logging.DEBUG, "Setting %s to %s", propname, value)
+                LOGGER.debug("Setting %s to %s", propname, value)
                 gst_element.set_property(propname, value)
 
     def _CreateGesElements(self):
@@ -185,7 +183,7 @@ class StoryEngine:
     def _GesGetSrcCaps(self, profile, full=False):
         factories = Gst.ElementFactory.find(profile)
         if not factories:
-            self._Log(logging.ERROR, "Could not find any element with name %s", profile)
+            LOGGER.error("Could not find any element with name %s", profile)
             return
 
         for pad_template in factories.get_static_pad_templates():
@@ -226,8 +224,7 @@ class StoryEngine:
         self.project.save(self.timeline, outfile, None, True)
 
     def _GesOnAssetAdded(self, project, asset):  # pylint: disable=unused-argument
-        self._Log(
-            logging.DEBUG,
+        LOGGER.debug(
             "Asset added: %s %s %s",
             asset,
             asset.get_id(),
@@ -250,7 +247,7 @@ class StoryEngine:
             if success:
                 break
         if orientation:
-            self._Log(logging.DEBUG, "Orientation %s ", orientation)
+            LOGGER.debug("Orientation %s ", orientation)
             nums = re.findall(r".+-(\d+)", orientation)
             if nums:
                 angle = nums[0]
@@ -277,9 +274,9 @@ class StoryEngine:
                         # already added
                         self.assets_added_ctr += 1
 
-        self._Log(logging.DEBUG, "wait for all assets to be loaded")
+        LOGGER.debug("wait for all assets to be loaded")
         while self.assets_added_ctr < assets_ctr:
-            self._Log(logging.DEBUG, "assets loaded: %s", self.assets_added_ctr)
+            LOGGER.debug("assets loaded: %s", self.assets_added_ctr)
             time.sleep(0.1)
 
     def _GetVideoAndAudioFiles(self, media):
@@ -302,7 +299,7 @@ class StoryEngine:
             startTime = self.timeline.get_duration()
 
             videos, audios = self._GetVideoAndAudioFiles(media)
-            self._Log(logging.INFO, "%s: %s %s", media.GetFilename(), videos, audios)
+            LOGGER.info("%s: %s %s", media.GetFilename(), videos, audios)
 
             videoDuration = 0
             videoHasAudio = False
@@ -314,7 +311,7 @@ class StoryEngine:
                 asset = self.project.get_asset(assetInfo.uri, GES.UriClip)
                 discovererInfo = asset.get_info()
                 clipInfo = self._GetClipInfo(discovererInfo)
-                self._Log(logging.INFO, "%s: %s", videoFile, clipInfo)
+                LOGGER.info("%s: %s", videoFile, clipInfo)
                 clipSize = Rect(clipInfo.width, clipInfo.height)
                 if clipInfo.isVertical:
                     clipSize = clipSize.Invert()
@@ -412,7 +409,7 @@ class StoryEngine:
 
                 if audioDuration >= videoDuration:
                     if idxAudio < len(audios) - 1:
-                        self._Log(logging.WARNING, "not all audio files processed")
+                        LOGGER.warning("not all audio files processed")
                     break
 
                 audioStartTime += assetAudioDuration
@@ -455,7 +452,7 @@ class StoryEngine:
         clip_vert_audio_source.set_child_property("mute", True)
 
     def _GesOnErrorLoadingAsset(self, project, error, asset_id, typ):  # pylint: disable=unused-argument
-        self._Log(logging.ERROR, "Could not load asset %s: %s", asset_id, error)
+        LOGGER.error("Could not load asset %s: %s", asset_id, error)
         self.readyEvent.set()
 
     def _GstOnMessage(self, bus, msg):  # pylint: disable=unused-argument
@@ -464,17 +461,16 @@ class StoryEngine:
         :param bus:
         :param msg:
         """
-        self._Log(logging.DEBUG, "_GstOnMessage: %s", msg.type)
+        LOGGER.debug("_GstOnMessage: %s", msg.type)
 
         if msg.type == Gst.MessageType.ERROR:
             err, debug = msg.parse_error()
-            self._Log(
-                logging.ERROR,
+            LOGGER.error(
                 "Error received from element %s: %s",
                 msg.src.get_name(),
                 err,
             )
-            self._Log(logging.DEBUG, "Debugging information: %s", debug)
+            LOGGER.debug("Debugging information: %s", debug)
             self.readyEvent.set()
 
         elif msg.type == Gst.MessageType.EOS:
@@ -483,7 +479,7 @@ class StoryEngine:
         elif msg.type == Gst.MessageType.STATE_CHANGED:
             if msg.src == self.pipeline:
                 prev, new, pending = msg.parse_state_changed()
-                self._Log(logging.DEBUG, "_GstOnMessage: %s %s %s", prev, new, pending)
+                LOGGER.debug("_GstOnMessage: %s %s %s", prev, new, pending)
                 if prev == Gst.State.PAUSED and new == Gst.State.PLAYING:
                     self.posPoller.Enable()
                 elif prev == Gst.State.PLAYING and new == Gst.State.PAUSED:
@@ -491,7 +487,7 @@ class StoryEngine:
                     self.readyEvent.set()
         elif msg.type == Gst.MessageType.WARNING:
             warn = msg.parse_warning()
-            self._Log(logging.WARNING, "_GstOnMessage: %s %s", msg.src.get_name(), warn)
+            LOGGER.warning("_GstOnMessage: %s %s", msg.src.get_name(), warn)
 
         return Gst.BusSyncReply.PASS
 
@@ -508,15 +504,14 @@ class PositionPoller(threading.Thread):
     def run(self):
         while self._active:
             if self._job.IsAborted():
-                logging.getLogger("PositionPoller").log(logging.DEBUG, "Job is aborted")
+                LOGGER.debug("Job is aborted")
                 self._pipeline.set_state(Gst.State.PAUSED)
             if self._enabled:
                 try:
                     res, cur = self._pipeline.query_position(Gst.Format.TIME)
-                    logging.getLogger("PositionPoller").log(
-                        logging.DEBUG, "query_position returned %s %s", res, cur
-                    )
-                except Exception:  # pylint: disable=broad-except
+                    LOGGER.debug("query_position returned %s %s", res, cur)
+                except BaseException:
+                    LOGGER.debug("query_position failed", exc_info=True)
                     res = False
 
                 if res:

@@ -36,7 +36,7 @@ class SingleFileRenderer(BaseRenderer):
         self._counter += 1
 
         outputPath = os.path.dirname(self._outFile)
-        newFilename = os.path.join(outputPath, "%09d.%s" % (self._counter, "jpg"))
+        newFilename = os.path.join(outputPath, f"{self._counter:09d}.jpg")
         with open(newFilename, "wb") as fd:
             fd.write(data)
 

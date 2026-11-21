@@ -3,6 +3,7 @@
 #
 # Copyright (C) 2017 Jens Goepfert
 #
+from typing import ClassVar
 
 import wx
 
@@ -35,7 +36,7 @@ class ActionManager:
     ID_LANG_KA = wx.NewIdRef()
     ID_LANG_TR = wx.NewIdRef()
 
-    LANG_MAP = {
+    LANG_MAP: ClassVar[dict[wx.WindowIDRef, str]] = {
         ID_LANG_EN: "en",
         ID_LANG_FR: "fr",
         ID_LANG_DE: "de",

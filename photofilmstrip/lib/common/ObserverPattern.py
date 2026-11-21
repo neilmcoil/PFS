@@ -14,7 +14,7 @@ class Observable:
             if observer not in self.__observers:
                 self.__observers.append(observer)
         else:
-            raise RuntimeError()
+            raise TypeError()
 
     def RemoveObserver(self, observer):
         self.__observers.remove(observer)

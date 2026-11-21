@@ -266,9 +266,7 @@ class PnlStory(PnlEditorPage, Observer):
         return True
 
     def _UpdateProject(self):
-        medias = []
-        for media in self.treeCtrlr.GetRootItems():
-            medias.append(media)
+        medias = list(self.treeCtrlr.GetRootItems())
         self.__story.SetMedias(medias)
 
     def GetFileExtension(self):

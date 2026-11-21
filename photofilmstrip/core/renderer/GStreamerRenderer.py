@@ -556,13 +556,12 @@ class _GStreamerRenderer(BaseRenderer):
             if len(settingAndProp) == 2:
                 prop, value = settingAndProp
                 try:
-                    # try number as int
                     value = int(value)
-                except:  # pylint: disable-msg=bare-except
+                except ValueError:
                     try:
                         # try numbers as hex
                         value = int(value, 16)
-                    except:  # pylint: disable-msg=bare-except
+                    except ValueError:
                         pass
                 self.textoverlay.set_property(prop, value)
 

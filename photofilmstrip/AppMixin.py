@@ -22,7 +22,6 @@ class AppMixin:
         logging.basicConfig(
             level=lvl,
             format=self._GetLogFormat(),
-            datefmt="%d.%m.%Y %H:%M:%S",
             filename=self._GetLogFilename(),
         )
 

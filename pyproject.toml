@@ -99,3 +99,12 @@ python-gettext = ">=5"
 sphinx = ">=8"
 pytest = ">=8"
 pylint = ">=3"
+
+
+[tool.ruff]
+builtins = ["_"]
+exclude = ["photofilmstrip/res/images.py"]
+
+[tool.ruff.lint]
+# Skip module name rule
+ignore = ["N999", "E722"]

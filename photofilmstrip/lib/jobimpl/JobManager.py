@@ -15,6 +15,8 @@ from .JobAbortedException import JobAbortedException
 from .LogVisualJobManager import LogVisualJobManager
 from .Worker import Worker, WorkerAbortSignal
 
+LOGGER = logging.getLogger(__name__)
+
 
 class _JobCtxGroup:
     """
@@ -125,8 +127,6 @@ class JobManager(Singleton, Destroyable):
         self.__destroying = False
         self.__jobCtxGroups = {}
 
-        self.__logger = logging.getLogger("JobManager")
-
     def AddVisual(self, visual):
         assert isinstance(visual, IVisualJobManager)
         if self.__defaultVisual in self.__visuals:
@@ -154,7 +154,7 @@ class JobManager(Singleton, Destroyable):
         workers = []
         i = 0
         while i < workerCount:
-            self.__logger.debug("creating worker for group %s", workerCtxGroup)
+            LOGGER.debug("creating worker for group %s", workerCtxGroup)
             worker = Worker(self, workerCtxGroup, i)
             workers.append(worker)
 
@@ -170,7 +170,7 @@ class JobManager(Singleton, Destroyable):
         if jobContext.GetGroupId() not in self.__jobCtxGroups:
             raise RuntimeError(f"job group {jobContext.GetGroupId()} not available")
 
-        self.__logger.debug("%s: register job", jobContext)
+        LOGGER.debug("%s: register job", jobContext)
 
         jcGroup = self.__jobCtxGroups[jobContext.GetGroupId()]
         jcGroup.Put(jobContext)
@@ -179,7 +179,7 @@ class JobManager(Singleton, Destroyable):
             try:
                 visual.RegisterJob(jobContext)
             except Exception:
-                self.__logger.error(
+                LOGGER.error(
                     "RegisterJob for visual <%s> failed",  # IGNORE:W0702
                     visual,
                     exc_info=1,
@@ -215,13 +215,13 @@ class JobManager(Singleton, Destroyable):
                 jcGroup.IncDoneCount()
 
             if jcGroup.CheckBusy():
-                self.__logger.debug(
+                LOGGER.debug(
                     "<%s> block until ready... %s",
                     threading.current_thread().name,
                     jcGroup.DoneCount(),
                 )
                 jcGroup.WaitDoneEvent()
-                self.__logger.debug(
+                LOGGER.debug(
                     "<%s> block released continuing... %s",
                     threading.current_thread().name,
                     jcGroup.DoneCount(),
@@ -233,7 +233,7 @@ class JobManager(Singleton, Destroyable):
                         jcGroup.SetActive(None)
                         self.__FinishCtx(jobCtxActive)
 
-                self.__logger.debug(
+                LOGGER.debug(
                     "<%s> set done... %s",
                     threading.current_thread().name,
                     jcGroup.DoneCount(),
@@ -246,7 +246,7 @@ class JobManager(Singleton, Destroyable):
                 raise queue.Empty()
 
     def __StartCtx(self, ctx):
-        self.__logger.debug(
+        LOGGER.debug(
             "<%s> starting %s...", threading.current_thread().name, ctx.GetName()
         )
         try:
@@ -254,7 +254,7 @@ class JobManager(Singleton, Destroyable):
         except JobAbortedException:
             return False
         except Exception as exc:
-            self.__logger.error(
+            LOGGER.error(
                 "<%s> not started %s",  # IGNORE:W0702
                 threading.current_thread().name,
                 ctx.GetName(),
@@ -263,7 +263,7 @@ class JobManager(Singleton, Destroyable):
             try:
                 ctx.Abort(f"Error: {exc}")
             except:
-                self.__logger.error(
+                LOGGER.error(
                     "<%s> error while aborting faulty started %s",  # IGNORE:W0702
                     threading.current_thread().name,
                     ctx.GetName(),
@@ -271,26 +271,24 @@ class JobManager(Singleton, Destroyable):
                 )
             return False
 
-        self.__logger.debug(
-            "<%s> started %s", threading.current_thread().name, ctx.GetName()
-        )
+        LOGGER.debug("<%s> started %s", threading.current_thread().name, ctx.GetName())
         return True
 
     def __FinishCtx(self, ctx):
-        self.__logger.debug(
+        LOGGER.debug(
             "<%s> finalizing %s...", threading.current_thread().name, ctx.GetName()
         )
         try:
             ctx._Done()  # pylint: disable=protected-access
         except:
-            self.__logger.error(
+            LOGGER.error(
                 "<%s> error %s",  # IGNORE:W0702
                 threading.current_thread().name,
                 ctx.GetName(),
                 exc_info=1,
             )
         finally:
-            self.__logger.debug(
+            LOGGER.debug(
                 "<%s> finished %s", threading.current_thread().name, ctx.GetName()
             )
 
@@ -298,14 +296,14 @@ class JobManager(Singleton, Destroyable):
             try:
                 visual.RemoveJob(ctx)
             except Exception:
-                self.__logger.error(
+                LOGGER.error(
                     "RemoveJob for visual <%s> failed",  # IGNORE:W0702
                     visual,
                     exc_info=1,
                 )
 
     def Destroy(self):
-        self.__logger.debug("start destroying")
+        LOGGER.debug("start destroying")
         self.__destroying = True
         for jcGroup in self.__jobCtxGroups.values():
             for worker in jcGroup.Workers():
@@ -313,11 +311,11 @@ class JobManager(Singleton, Destroyable):
                 jcGroup.Put(None)
 
             for worker in jcGroup.Workers():
-                self.__logger.debug("<%s> joining...", worker.name)
+                LOGGER.debug("<%s> joining...", worker.name)
                 worker.join(3)
                 if worker.is_alive():
-                    self.__logger.warning("<%s> join failed", worker.name)
+                    LOGGER.warning("<%s> join failed", worker.name)
                 else:
-                    self.__logger.debug("<%s> joined!", worker.name)
+                    LOGGER.debug("<%s> joined!", worker.name)
 
-        self.__logger.debug("destroyed")
+        LOGGER.debug("destroyed")

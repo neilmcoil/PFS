@@ -12,6 +12,9 @@ import sqlite3
 from photofilmstrip.core.Media import Media
 from photofilmstrip.core.Story import Story
 
+LOGGER = logging.getLogger(__name__)
+
+
 SCHEMA_REV = 1
 """
 1:
@@ -44,7 +47,7 @@ class StoryFile:
 
     def __del__(self):
         if self.__conn is not None:
-            logging.debug("database not closed properly: %s", self._filename)
+            LOGGER.debug("database not closed properly: %s", self._filename)
             self.__conn.close()
 
     def __Connect(self):
@@ -107,8 +110,8 @@ class StoryFile:
                 cur = self.__GetCursor()
                 cur.execute("SELECT * FROM `media`")
                 return True
-            except BaseException as err:
-                logging.debug("IsOk(%s): %s", self._filename, err)
+            except sqlite3.DatabaseError as err:
+                LOGGER.debug("IsOk(%s): %s", self._filename, err)
                 return False
         finally:
             self.__Close()

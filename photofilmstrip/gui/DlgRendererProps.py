@@ -24,8 +24,6 @@ from photofilmstrip.lib.Settings import Settings
 
 
 class DlgRendererProps(wx.Dialog):
-    _custom_classes = {"wx.Choice": ["FormatComboBox"], "wx.Panel": ["PnlDlgHeader"]}
-
     def _init_coll_sizerCmd_Items(self, parent):
         # generated method, don't edit
 

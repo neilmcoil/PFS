@@ -3,8 +3,8 @@
 #
 # Copyright (C) 2010 Jens Goepfert
 #
-
 import os
+from typing import ClassVar
 
 import wx
 import wx.adv
@@ -218,7 +218,7 @@ class PnlWelcome(wx.Panel):
 
 
 class LinkOpenPfs(IconLabelLink):
-    BMP_MAP = {}
+    BMP_MAP: ClassVar[dict[str, tuple[wx.Bitmap, str]]] = {}
 
     def __init__(self, parent, size=wx.DefaultSize, filename=None):
         self.filename = filename
@@ -232,7 +232,7 @@ class LinkOpenPfs(IconLabelLink):
                 bmp = wxImg.ConvertToBitmap()
             else:
                 bmp = Art.GetBitmap("PFS_ICON", size=parent.FromDIP(wx.Size(48, 48)))
-            descr = "%d images" % imgCount
+            descr = _("{} images").format(imgCount)
             LinkOpenPfs.BMP_MAP[filename] = (bmp, descr)
 
         bmp, descr = LinkOpenPfs.BMP_MAP[filename]

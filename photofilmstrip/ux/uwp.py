@@ -14,6 +14,8 @@ from photofilmstrip.lib.jobimpl.IVisualJobManager import IVisualJobManager
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.ux.Ux import Ux, UxAdapter, UxPreventStartupSignal
 
+LOGGER = logging.getLogger(__name__)
+
 
 class UwpAdapter(UxAdapter, IVisualJobManager):
     def __init__(self, svcClientPath):
@@ -33,9 +35,7 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
         if self.svcClient is None:
             return
 
-        logging.getLogger("UwpService").debug(
-            "Current Exit-Code %s", self.svcClient.poll()
-        )
+        LOGGER.debug("Current Exit-Code %s", self.svcClient.poll())
 
         for line in lines:
             self.svcClient.stdin.write(line.encode("utf-8"))
@@ -87,7 +87,7 @@ class UwpAdapter(UxAdapter, IVisualJobManager):
 def ux_init():
     pfsPath = os.path.dirname(sys.argv[0])
     svcClientPath = os.path.join(pfsPath, "..", "UwpBridge", "UwpBridge.exe")
-    logging.getLogger("UwpAdapter").debug("trying UwpBridge.exe in '%s'", svcClientPath)
+    LOGGER.debug("trying UwpBridge.exe in '%s'", svcClientPath)
 
     if os.path.isfile(svcClientPath):
         return UwpAdapter(svcClientPath)

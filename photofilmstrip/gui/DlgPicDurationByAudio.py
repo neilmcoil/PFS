@@ -173,12 +173,10 @@ class DlgPicDurationByAudio(wx.Dialog):
         if milliSecs is None:
             return "--:--:--,--"
         else:
-            secs = milliSecs // 1000.0
-            hours = int(secs / 3600.0)
-            minutes = int(secs / 60.0) % 60
-            seconds = int(secs) % 60
-            frac = ((milliSecs / 1000.0) % 1) * 1000
-            return "%02d:%02d:%02d,%03d" % (hours, minutes, seconds, frac)
+            secs, frac = divmod(int(milliSecs), 1000)
+            hours, secs = divmod(secs, 3600)
+            minutes, seconds = divmod(secs, 60)
+            return f"{hours:02d}:{minutes:02d}:{seconds:02d},{frac:03d}"
 
     def __CreateAudioInfoText(self, posMiliSecs):
         return "{}: {}".format(_("Playing time"), self.__TimeToStr(posMiliSecs))

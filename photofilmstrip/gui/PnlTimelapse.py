@@ -75,10 +75,10 @@ class PnlTimelapse(PnlPfsProject):
             assert True, "totalTime is invalid"
 
         if index == 0:
-            return "%s: %d" % (_("Images"), imgCount)
+            return "{}: {}".format(_("Images"), imgCount)
 
         elif index == 1:
-            return "%s: %d" % (_("Frames"), frameCount)
+            return "{}: {}".format(_("Frames"), frameCount)
         else:
             return ""
 
