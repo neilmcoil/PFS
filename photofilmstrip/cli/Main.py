@@ -83,7 +83,7 @@ class DummyGui(IVisualJobHandler):
 
 
 def main(showHelp=False):
-    parser = argparse.ArgumentParser(prog="%s-cli" % Constants.APP_NAME.lower())
+    parser = argparse.ArgumentParser(prog=f"{Constants.APP_NAME.lower()}-cli")
 
     profiles = GetOutputProfiles() + GetMPEGProfiles()
     profStr = ", ".join(
@@ -121,8 +121,7 @@ def main(showHelp=False):
         "--draft",
         action="store_true",
         default=False,
-        help="%s - %s"
-        % (
+        help="{} - {}".format(
             _("enable draft mode"),
             _(
                 "Activate this option to generate a preview of your PhotoFilmStrip. The rendering process will speed up dramatically, but results in lower quality."

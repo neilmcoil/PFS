@@ -55,14 +55,14 @@ class RenderEngineSlideshow(RenderEngine):
         returns the number of pictures
         """
         fr = self._profile.GetFrameRate().AsFloat()
-        return int(round(pic.GetDuration() * fr * self.__picCountFactor))
+        return round(pic.GetDuration() * fr * self.__picCountFactor)
 
     def __GetTransCount(self, pic):
         """
         returns the number of pictures needed for the transition
         """
         fr = self._profile.GetFrameRate().AsFloat()
-        return int(round(pic.GetTransitionDuration() * fr * self.__picCountFactor))
+        return round(pic.GetTransitionDuration() * fr * self.__picCountFactor)
 
     def __TransAndFinal(
         self, infoText, trans, picFrom, picTo, pathRectsFrom, pathRectsTo
@@ -175,12 +175,9 @@ class RenderEngineTimelapse(RenderEngine):
             picPattern = PicturePattern.Create(pic.GetFilename())
             if not picPattern.IsOk():
                 raise RenderException(
-                    (
-                        "Filename '%s' does not match a number pattern "
-                        "which is necessary for a time lapse "
-                        "slide show!"
-                    )
-                    % pic.GetFilename()
+                    f"Filename '{pic.GetFilename()}' does not match a number pattern "
+                    "which is necessary for a time lapse "
+                    "slide show!"
                 )
 
             picNum = picPattern.num
@@ -197,8 +194,7 @@ class RenderEngineTimelapse(RenderEngine):
             picCount = nextPicPattern.num - picNum
             if picCount < 0:
                 raise RenderException(
-                    ("The picture counter is not increasing: %s")
-                    % nextPic.GetFilename()
+                    f"The picture counter is not increasing: {nextPic.GetFilename()}"
                 )
 
             if idxPic + 1 == len(pics) - 1:

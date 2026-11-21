@@ -33,10 +33,10 @@ class ActionCenterPath(IAction):
             scaledHeight = width / ratio
 
         centerRect = (
-            int(round((width - scaledWidth) / 2.0)),
-            int(round((height - scaledHeight) / 2.0)),
-            int(round(scaledWidth)),
-            int(round(scaledHeight)),
+            round((width - scaledWidth) / 2.0),
+            round((height - scaledHeight) / 2.0),
+            round(scaledWidth),
+            round(scaledHeight),
         )
         self.__picture.SetStartRect(centerRect)
         self.__picture.SetTargetRect(centerRect)

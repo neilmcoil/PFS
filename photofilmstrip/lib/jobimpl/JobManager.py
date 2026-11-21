@@ -168,7 +168,7 @@ class JobManager(Singleton, Destroyable):
 
     def EnqueueContext(self, jobContext):
         if jobContext.GetGroupId() not in self.__jobCtxGroups:
-            raise RuntimeError("job group %s not available" % jobContext.GetGroupId())
+            raise RuntimeError(f"job group {jobContext.GetGroupId()} not available")
 
         self.__logger.debug("%s: register job", jobContext)
 
@@ -261,7 +261,7 @@ class JobManager(Singleton, Destroyable):
                 exc_info=1,
             )
             try:
-                ctx.Abort("Error: %s" % exc)
+                ctx.Abort(f"Error: {exc}")
             except:
                 self.__logger.error(
                     "<%s> error while aborting faulty started %s",  # IGNORE:W0702

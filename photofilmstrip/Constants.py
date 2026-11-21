@@ -25,8 +25,8 @@ except ImportError:
 
 APP_NAME = "PhotoFilmStrip"
 APP_VERSION = VERSION
-APP_VERSION_SUFFIX = "%s%s" % (APP_VERSION, VERSION_SUFFIX)
-APP_VERSION_FULL = "%s-%s" % (APP_VERSION_SUFFIX, SCM_REV)
+APP_VERSION_SUFFIX = f"{APP_VERSION}{VERSION_SUFFIX}"
+APP_VERSION_FULL = f"{APP_VERSION_SUFFIX}-{SCM_REV}"
 APP_SLOGAN = "PhotoFilmStrip - Creates movies out of your pictures."
 APP_DESCRIPTION = """\
 PhotoFilmStrip creates movies out of your pictures in just 3 steps. First select your photos, customize the motion path and render the video. There are several output possibilities for VCD, SVCD, DVD up to FULL-HD.

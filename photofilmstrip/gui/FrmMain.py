@@ -108,7 +108,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
         self.Bind(wx.EVT_MENU, self.OnAbout, id=wx.ID_ABOUT)
         self.Bind(wx.EVT_MENU, self.OnHelpIndex, id=wx.ID_HELP)
-        for wxId in ActionManager.LANG_MAP.keys():
+        for wxId in ActionManager.LANG_MAP:
             self.Bind(wx.EVT_MENU, self.OnChangeLanguage, id=wxId)
 
         self.Bind(
@@ -304,15 +304,13 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
     def OnProjectSave(self, event):
         pnlEditor = self.__GetCurrentPnlEditor()
-        if pnlEditor:
-            if pnlEditor.OnSave():
-                self.AddFileToHistory(pnlEditor.GetSaveFilePath())
+        if pnlEditor and pnlEditor.OnSave():
+            self.AddFileToHistory(pnlEditor.GetSaveFilePath())
 
     def OnProjectSaveAs(self, event):
         pnlEditor = self.__GetCurrentPnlEditor()
-        if pnlEditor:
-            if pnlEditor.OnSaveAs():
-                self.AddFileToHistory(pnlEditor.GetSaveFilePath())
+        if pnlEditor and pnlEditor.OnSaveAs():
+            self.AddFileToHistory(pnlEditor.GetSaveFilePath())
 
     def OnProjectClose(self, event):
         sel = self.notebook.GetSelection()
@@ -348,7 +346,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         info = wx.adv.AboutDialogInfo()
         info.Name = Constants.APP_NAME
         info.Version = Constants.APP_VERSION_FULL
-        info.Copyright = "(C) 2025 %s" % Constants.DEVELOPERS[0]
+        info.Copyright = f"(C) 2025 {Constants.DEVELOPERS[0]}"
         info.Description = wordwrap(
             _(
                 "PhotoFilmStrip creates movies out of your pictures in just 3 steps. First select your photos, customize the motion path and render the video. There are several output possibilities for VCD, SVCD, DVD up to FULL-HD."
@@ -356,7 +354,10 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
             350,
             wx.ClientDC(self),
         )
-        info.WebSite = (Constants.APP_URL, "%s %s" % (Constants.APP_NAME, _("online")))
+        info.WebSite = (
+            Constants.APP_URL,
+            "{} {}".format(Constants.APP_NAME, _("online")),
+        )
         info.Developers = Constants.DEVELOPERS
         info.Translators = Constants.TRANSLATORS
 
@@ -393,7 +394,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         if page is None:
             self.statusBar.SetStatusText(Constants.APP_URL, 1)
             self.statusBar.SetStatusText(
-                "%s %s" % (Constants.APP_NAME, Constants.APP_VERSION), 2
+                f"{Constants.APP_NAME} {Constants.APP_VERSION}", 2
             )
         else:
             self.statusBar.SetStatusText(page.GetStatusText(0), 1)

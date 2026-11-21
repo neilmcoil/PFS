@@ -540,7 +540,7 @@ class PnlPfsProject(PnlEditorPage, Observer):
             _("Export slideshow"),
             Settings().GetProjectPath(),
             curFilePath,
-            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
+            "{} {}".format(_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
             wx.FD_SAVE,
         )
         if dlg.ShowModal() == wx.ID_OK:
@@ -557,7 +557,7 @@ class PnlPfsProject(PnlEditorPage, Observer):
             _("Import Slideshow"),
             Settings().GetProjectPath(),
             "",
-            "%s %s" % (_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
+            "{} {}".format(_("Portable slideshow"), "(*.ppfs)|*.ppfs"),
             wx.FD_OPEN,
         )
         if dlg.ShowModal() == wx.ID_OK:

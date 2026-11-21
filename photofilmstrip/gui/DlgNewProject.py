@@ -235,7 +235,7 @@ class DlgNewProject(wx.Dialog):
         projName = self.tcProject.GetValue().strip()
         projName = projName.strip(".")
         filepath = os.path.join(
-            self.tcFolder.GetValue().strip(), projName, "%s.pfs" % projName
+            self.tcFolder.GetValue().strip(), projName, f"{projName}.pfs"
         )
         return filepath
 

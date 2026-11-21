@@ -117,7 +117,7 @@ class ImageSectionEditor(wx.Panel, Observer):
             newWidth = iw * ry
             self._zoom = ry
 
-        self._imgProxy.Scale(int(round(newWidth)), int(round(newHeight)))
+        self._imgProxy.Scale(round(newWidth), round(newHeight))
 
     def __DrawBitmap(self, dc):
         if self._imgProxy.IsOk():
@@ -133,15 +133,15 @@ class ImageSectionEditor(wx.Panel, Observer):
         iw, ih = self._imgProxy.GetCurrentSize()
         left = (cw - iw) / 2.0
         top = (ch - ih) / 2.0
-        return int(round(left)), int(round(top))
+        return round(left), round(top)
 
     def __SectRectToClientRect(self):
         left, top = self.__GetBmpTopLeft()
         sectRect = wx.Rect(
-            left + int(round(self._sectRect.GetLeft() * self._zoom)),
-            top + int(round(self._sectRect.GetTop() * self._zoom)),
-            int(round(self._sectRect.GetWidth() * self._zoom)),
-            int(round(self._sectRect.GetHeight() * self._zoom)),
+            left + round(self._sectRect.GetLeft() * self._zoom),
+            top + round(self._sectRect.GetTop() * self._zoom),
+            round(self._sectRect.GetWidth() * self._zoom),
+            round(self._sectRect.GetHeight() * self._zoom),
         )
         return sectRect
 
@@ -200,7 +200,7 @@ class ImageSectionEditor(wx.Panel, Observer):
                 - ((now - self._lastRectUpdate) - (self.INFO_TIME_OUT // 2))
                 / (self.INFO_TIME_OUT // 2)
             ) * 255
-            alpha = int(round(alpha))
+            alpha = round(alpha)
         alpha = max(alpha, 0)
         dc.SetTextForeground(wx.Colour(255, 255, 255, alpha))
         font = wx.SystemSettings.GetFont(wx.SYS_SYSTEM_FONT)
@@ -264,8 +264,8 @@ class ImageSectionEditor(wx.Panel, Observer):
 
     def __ClientToImage(self, px, py):
         bmpLeft, bmpTop = self.__GetBmpTopLeft()
-        nx = int(round((px - bmpLeft) / self._zoom))
-        ny = int(round((py - bmpTop) / self._zoom))
+        nx = round((px - bmpLeft) / self._zoom)
+        ny = round((py - bmpTop) / self._zoom)
         return nx, ny
 
     def __FindPosition(self, cpx, cpy):
@@ -469,10 +469,10 @@ class ImageSectionEditor(wx.Panel, Observer):
                         ny = self._imgProxy.GetHeight()
 
                 # everything should be ok now
-                self._sectRect.SetX(int(round(nx)))
-                self._sectRect.SetY(int(round(ny)))
-                self._sectRect.SetWidth(int(round(width)))
-                self._sectRect.SetHeight(int(round(height)))
+                self._sectRect.SetX(round(nx))
+                self._sectRect.SetY(round(ny))
+                self._sectRect.SetWidth(round(width))
+                self._sectRect.SetHeight(round(height))
             self._SendRectChangedEvent()
 
             self.__UpdateSectRect()
@@ -505,9 +505,9 @@ class ImageSectionEditor(wx.Panel, Observer):
 
         step = 20
         if rotation > 0:
-            self._sectRect.Inflate(step, int(round(step / self.RATIO)))
+            self._sectRect.Inflate(step, round(step / self.RATIO))
         else:
-            self._sectRect.Inflate(-step, -int(round(step / self.RATIO)))
+            self._sectRect.Inflate(-step, -round(step / self.RATIO))
 
         self._SendRectChangedEvent()
         self.__UpdateSectRect()
@@ -522,19 +522,19 @@ class ImageSectionEditor(wx.Panel, Observer):
         key = event.GetKeyCode()
         step = 20
         if key == wx.WXK_NUMPAD_ADD:
-            self._sectRect.Inflate(step, int(round(step / self.RATIO)))
+            self._sectRect.Inflate(step, round(step / self.RATIO))
         elif key == wx.WXK_NUMPAD_SUBTRACT:
-            self._sectRect.Inflate(-step, -int(round(step / self.RATIO)))
+            self._sectRect.Inflate(-step, -round(step / self.RATIO))
         elif key == wx.WXK_NUMPAD_DIVIDE:
             width = 1280
             self._sectRect.SetWidth(width)
-            self._sectRect.SetHeight(int(round(width / self.RATIO)))
+            self._sectRect.SetHeight(round(width / self.RATIO))
         elif key == wx.WXK_NUMPAD_MULTIPLY:
             self._sectRect = wx.Rect(
                 0,
                 0,
                 self._imgProxy.GetWidth(),
-                int(round(self._imgProxy.GetWidth() / self.RATIO)),
+                round(self._imgProxy.GetWidth() / self.RATIO),
             )
         elif key == wx.WXK_LEFT:
             if event.ShiftDown():
@@ -579,10 +579,10 @@ class ImageSectionEditor(wx.Panel, Observer):
         if self._lock:
             if width > self._imgProxy.GetWidth():
                 width = self._imgProxy.GetWidth()
-                height = int(round(width / self.RATIO))
+                height = round(width / self.RATIO)
             if height > self._imgProxy.GetHeight():
                 height = self._imgProxy.GetHeight()
-                width = int(round(height * self.RATIO))
+                width = round(height * self.RATIO)
 
             left = max(left, 0)
             if left + width > self._imgProxy.GetWidth():
@@ -644,7 +644,7 @@ class ImageSectionEditor(wx.Panel, Observer):
 
 class ScaleThread(threading.Thread):
     def __init__(self, picture, callbackOnDone):
-        threading.Thread.__init__(self, name="reload %s" % picture.GetFilename())
+        threading.Thread.__init__(self, name=f"reload {picture.GetFilename()}")
         self._picture = picture
         self._abort = False
         self._callbackOnDone = callbackOnDone

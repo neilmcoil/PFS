@@ -101,14 +101,11 @@ class PnlWelcome(wx.Panel):
             fileHistory = Settings().GetFileHistory()
             for recentFile in fileHistory:
                 if ProjectFile(filename=recentFile).IsOk():
-                    htmlPart = (
-                        """<td align="center" valign="bottom">
+                    htmlPart = f"""<td align="center" valign="bottom">
                         <wxp module="photofilmstrip.gui.PnlWelcome" class="LinkOpenPfs">
-                            <param name="filename" value="%s">
+                            <param name="filename" value="{recentFile}">
                         </wxp>
                     </td>"""
-                        % recentFile
-                    )
                     htmlParts.append(htmlPart)
 
             breakAt = 4
@@ -151,21 +148,20 @@ class PnlWelcome(wx.Panel):
 
         Settings().SetLastKnownVersion(self.__updateChecker.GetVersion())
 
-        html = """<h3 align="center">%(title)s</h3>
+        html = """<h3 align="center">{title}</h3>
   <center>
     <wxp module="photofilmstrip.gui.PnlWelcome" class="PfsHyperlink">
-        <param name="label" value="Download %(appname)s %(version)s">
+        <param name="label" value="Download {appname} {version}">
     </wxp>
   </center>
-  <p>%(msg)s</p>
-  <pre>%(changes)s</pre>""" % {
-            "title": _("Update available"),
-            "appname": Constants.APP_NAME,
-            "version": self.__updateChecker.GetVersion(),
-            "msg": _("The following changes has been made:"),
-            "changes": self.__updateChecker.GetChanges(),
-            "url": Constants.APP_URL,
-        }
+  <p>{msg}</p>
+  <pre>{changes}</pre>""".format(
+            title=_("Update available"),
+            appname=Constants.APP_NAME,
+            version=self.__updateChecker.GetVersion(),
+            msg=_("The following changes has been made:"),
+            changes=self.__updateChecker.GetChanges(),
+        )
 
         self.htmlUpdate = html
         self.RefreshPage(withHistory=False)

@@ -94,7 +94,7 @@ class ActionRender(IAction):
 
         totalLength = self.__photoFilmStrip.GetDuration(False)
         if totalLength == -1:
-            totalLength = int(round((audioLength + 500) / 1000.0))
+            totalLength = round((audioLength + 500) / 1000.0)
 
         renderer = self.__rendererClass()
         renderer.Init(self.__profile, self.__photoFilmStrip.GetAspect(), outFile)
@@ -116,7 +116,7 @@ class ActionRender(IAction):
                 self.__photoFilmStrip.GetLoop(),
             )
 
-        name = "%s (%s)" % (self.__photoFilmStrip.GetName(), self.__profile.GetName())
+        name = f"{self.__photoFilmStrip.GetName()} ({self.__profile.GetName()})"
 
         self.__renderJob = RenderJob(name, renderer, renderEngine.GetTasks())
         self.__renderJob.AddUxEvent(uxEvent)

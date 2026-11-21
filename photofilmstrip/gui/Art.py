@@ -116,7 +116,7 @@ class Art:
 
     @staticmethod
     def IsSvg(data):
-        return data and (data.startswith(b"<?xml") or data.startswith(b"<svg"))
+        return data and (data.startswith((b"<?xml", b"<svg")))
 
     @classmethod
     def PrepareSvg(cls, data):

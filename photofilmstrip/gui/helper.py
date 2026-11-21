@@ -39,7 +39,7 @@ def ChopText(dc, text, maxSize):
         return text, width
 
     for i in range(len(text), -1, -1):
-        s = "%s ... %s" % (text[: i * 33 // 100], text[-i * 67 // 100 :])
+        s = f"{text[: i * 33 // 100]} ... {text[-i * 67 // 100 :]}"
 
         width, __ = dc.GetTextExtent(s)
 

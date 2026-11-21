@@ -22,7 +22,7 @@ class Job(IJobContext):
         IJobContext.__init__(self)
         self.__groupId = groupId
 
-        self.__logger = logging.getLogger("Job<%s> %s" % (groupId, self))
+        self.__logger = logging.getLogger(f"Job<{groupId}> {self}")
 
         self.__workQueue = queue.Queue()
         self.__resultObject = NoResultObject(WorkLoad())
@@ -124,9 +124,7 @@ class SingleWorkLoad(WorkLoad):
             kwargs = {}
 
         assert callable(target), "target must be callable"
-        assert isinstance(args, list) or isinstance(args, tuple), (
-            "args must be of type list or tuple"
-        )
+        assert isinstance(args, (list, tuple)), "args must be of type list or tuple"
         assert isinstance(kwargs, dict), "kwargs must be of type dict"
 
         self.__job = job

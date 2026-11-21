@@ -434,30 +434,22 @@ class DlgPositionInput(wx.Dialog):
         self.spinStartY.SetRange(0, self.__pic.GetHeight())
         self.spinStartWidth.SetRange(
             0,
-            min(
-                int(round(self.__pic.GetHeight() * self.__ratio)), self.__pic.GetWidth()
-            ),
+            min(round(self.__pic.GetHeight() * self.__ratio), self.__pic.GetWidth()),
         )
         self.spinStartHeight.SetRange(
             0,
-            min(
-                int(round(self.__pic.GetWidth() / self.__ratio)), self.__pic.GetHeight()
-            ),
+            min(round(self.__pic.GetWidth() / self.__ratio), self.__pic.GetHeight()),
         )
 
         self.spinEndX.SetRange(0, self.__pic.GetWidth())
         self.spinEndY.SetRange(0, self.__pic.GetHeight())
         self.spinEndWidth.SetRange(
             0,
-            min(
-                int(round(self.__pic.GetHeight() * self.__ratio)), self.__pic.GetWidth()
-            ),
+            min(round(self.__pic.GetHeight() * self.__ratio), self.__pic.GetWidth()),
         )
         self.spinEndHeight.SetRange(
             0,
-            min(
-                int(round(self.__pic.GetWidth() / self.__ratio)), self.__pic.GetHeight()
-            ),
+            min(round(self.__pic.GetWidth() / self.__ratio), self.__pic.GetHeight()),
         )
 
         # Init values
@@ -496,20 +488,20 @@ class DlgPositionInput(wx.Dialog):
 
         if wxId == wxID_DLGPOSITIONINPUTSPINSTARTWIDTH:
             self.spinStartHeight.SetValue(
-                int(round(self.spinStartWidth.GetValue() / self.__ratio))
+                round(self.spinStartWidth.GetValue() / self.__ratio)
             )
         if wxId == wxID_DLGPOSITIONINPUTSPINSTARTHEIGHT:
             self.spinStartWidth.SetValue(
-                int(round(self.spinStartHeight.GetValue() * self.__ratio))
+                round(self.spinStartHeight.GetValue() * self.__ratio)
             )
 
         if wxId == wxID_DLGPOSITIONINPUTSPINENDWIDTH:
             self.spinEndHeight.SetValue(
-                int(round(self.spinEndWidth.GetValue() / self.__ratio))
+                round(self.spinEndWidth.GetValue() / self.__ratio)
             )
         if wxId == wxID_DLGPOSITIONINPUTSPINENDHEIGHT:
             self.spinEndWidth.SetValue(
-                int(round(self.spinEndHeight.GetValue() * self.__ratio))
+                round(self.spinEndHeight.GetValue() * self.__ratio)
             )
 
         self.__doOnChange = True

@@ -34,7 +34,7 @@ class StreamRenderer(SingleFileRenderer):
         if imgFormat in ["JPEG", "PPM"]:
             return ImageDataFinalizeHandler(imgFormat)
         else:
-            raise RuntimeError("unsupported format: %s" % imgFormat)
+            raise RuntimeError(f"unsupported format: {imgFormat}")
 
     def ToSink(self, data):
         sys.stdout.buffer.write(data)

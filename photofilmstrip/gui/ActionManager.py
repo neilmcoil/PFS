@@ -164,9 +164,8 @@ class ActionManager:
         # )
         menu.AppendSeparator()
 
-        if editor:
-            if editor.AddMenuFileActions(menu):
-                menu.AppendSeparator()
+        if editor and editor.AddMenuFileActions(menu):
+            menu.AppendSeparator()
 
         CreateMenuItem(
             menu,

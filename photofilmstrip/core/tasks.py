@@ -16,12 +16,11 @@ class Task:
         self.subTasks = []
 
     def __str__(self):
-        return "%s: %s" % (self.__class__.__name__, self.info)
+        return f"{self.__class__.__name__}: {self.info}"
 
     def IterSubTasks(self):
         for subTask in self.subTasks:
-            for subSubTask in subTask.IterSubTasks():
-                yield subSubTask
+            yield from subTask.IterSubTasks()
             yield subTask
 
     def GetInfo(self):

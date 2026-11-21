@@ -102,13 +102,7 @@ class DlgBugReport(wx.Dialog):
         )
         params = urllib.parse.urlencode(
             {
-                "bugreport": "%s-%s\n\n%s\n%s\n"
-                % (
-                    Constants.APP_NAME,
-                    Constants.APP_VERSION_FULL,
-                    self.tcMsg.GetValue(),
-                    info,
-                )
+                "bugreport": f"{Constants.APP_NAME}-{Constants.APP_VERSION_FULL}\n\n{self.tcMsg.GetValue()}\n{info}\n"
             }
         )
         params = params.encode("utf_8")

@@ -131,7 +131,7 @@ class DlgSlideshowProperties(wx.Dialog):
             self.rbManual.SetValue(True)
             pfsDur = duration
 
-        pfsDur = int(round(pfsDur))
+        pfsDur = round(pfsDur)
 
         dur = wx.DateTime.Now()
         dur.SetHMS(pfsDur // 3600, (pfsDur % 3600) // 60, pfsDur % 60)

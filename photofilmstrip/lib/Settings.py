@@ -27,7 +27,7 @@ class Settings(Singleton):
                 userpath = tempfile.gettempdir()
             setPath = userpath
 
-        self.filename = os.path.join(setPath, ".%s" % Constants.APP_NAME)
+        self.filename = os.path.join(setPath, f".{Constants.APP_NAME}")
 
         logging.debug("settings file: %s", self.filename)
 

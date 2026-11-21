@@ -313,8 +313,7 @@ class DlgRender(wx.Dialog):
                 profName = profile.GetName()
 
             self.choiceProfile.Append(
-                "%s (%sx%s)"
-                % (profName, profile.GetResolution()[0], profile.GetResolution()[1]),
+                f"{profName} ({profile.GetResolution()[0]}x{profile.GetResolution()[1]})",
                 profile,
             )
 

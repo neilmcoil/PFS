@@ -38,10 +38,7 @@ def IsPathWritable(path):
 
 
 def CheckFile(filename):
-    if filename and not os.path.isfile(filename):
-        return False
-    else:
-        return True
+    return not (filename and not os.path.isfile(filename))
 
 
 def StartFile(filename):

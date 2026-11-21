@@ -181,5 +181,5 @@ class Picture(Observable):
         self.Notify("bitmap")
 
     def GetKey(self):
-        key = "%s:%s:%s" % (self.GetFilename(), self.GetRotation(), self.GetEffect())
+        key = f"{self.GetFilename()}:{self.GetRotation()}:{self.GetEffect()}"
         return key

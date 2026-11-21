@@ -144,7 +144,7 @@ class _GStreamerRenderer(BaseRenderer):
         self.finished = False
         frameRate = self.GetProfile().GetFrameRate()
         # 1000ms / fps == x msec/frame
-        self.imgDuration = int(round(1000 * Gst.MSECOND / frameRate.AsFloat()))
+        self.imgDuration = round(1000 * Gst.MSECOND / frameRate.AsFloat())
         self._Log(logging.DEBUG, "set imgDuration=%s", self.imgDuration)
 
         self.pipeline = Gst.Pipeline()

@@ -102,7 +102,7 @@ def __CreateDummyImage(message):
 
     draw = ImageDraw.Draw(img)
     font = draw.getfont()
-    font.size = int(round(font.size * 1.4))
+    font.size = round(font.size * 1.4)
 
     blankCount = message.count(" ")
     for splitCount in range(blankCount):
@@ -250,10 +250,10 @@ def GetThumbnail(picture, width=None, height=None):
         thumbHeight = height
     elif width is not None:
         thumbWidth = width
-        thumbHeight = int(round(thumbWidth / aspect))
+        thumbHeight = round(thumbWidth / aspect)
     elif height is not None:
         thumbHeight = height
-        thumbWidth = int(round(thumbHeight * aspect))
+        thumbWidth = round(thumbHeight * aspect)
 
     # prescale image to speed up processing
     img.thumbnail(

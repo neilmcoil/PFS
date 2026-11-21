@@ -13,7 +13,7 @@ class FrameRate:
         self.str = strValue
 
     def __str__(self, *args, **kwargs):
-        return "%.2f fps" % self.num
+        return f"{self.num:.2f} fps"
 
     def AsFloat(self):
         return self.num

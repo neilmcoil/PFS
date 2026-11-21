@@ -302,10 +302,9 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         mPos = event.GetPosition()
         unscrolledPos = self.CalcUnscrolledPosition(mPos)
         idx = self.HitTest(mPos)
-        if event.Moving():
-            if idx != self.__hvrIdx:
-                self.__hvrIdx = idx
-                self.Refresh()
+        if event.Moving() and idx != self.__hvrIdx:
+            self.__hvrIdx = idx
+            self.Refresh()
 
         if event.Dragging():
             if idx != -1:
@@ -338,22 +337,21 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             self.__hvrIdx = -1
             self.Refresh()
 
-        if event.LeftDown() and not event.Dragging():
-            if idx != -1:
-                if event.ControlDown():
-                    self.Select(idx, idx not in self.__selIdxs, False)
-                elif event.ShiftDown():
-                    if not self.__selIdxs:
-                        # nothing selected
-                        self.Select(idx)
-                    else:
-                        step = 1 if idx > self.__selIdxs[0] else -1
-                        for ct, _idx in enumerate(
-                            range(self.__selIdxs[0], idx + step, step)
-                        ):
-                            self.Select(_idx, deselectOthers=ct == 0)
-                else:
+        if event.LeftDown() and not event.Dragging() and idx != -1:
+            if event.ControlDown():
+                self.Select(idx, idx not in self.__selIdxs, False)
+            elif event.ShiftDown():
+                if not self.__selIdxs:
+                    # nothing selected
                     self.Select(idx)
+                else:
+                    step = 1 if idx > self.__selIdxs[0] else -1
+                    for ct, _idx in enumerate(
+                        range(self.__selIdxs[0], idx + step, step)
+                    ):
+                        self.Select(_idx, deselectOthers=ct == 0)
+            else:
+                self.Select(idx)
 
         if event.LeftUp() and self.__dragIdx != -1:
             self.__FinishDnD()
@@ -445,7 +443,7 @@ class PhotoFilmStripList(wx.ScrolledWindow):
     def GetThumbSize(self, pic):
         aspect = pic.GetWidth() / pic.GetHeight()
         thumbHeight = self.THUMB_HEIGHT
-        thumbWidth = int(round(thumbHeight * aspect))
+        thumbWidth = round(thumbHeight * aspect)
         return thumbWidth, thumbHeight
 
     def GetDiaRect(self, idx):

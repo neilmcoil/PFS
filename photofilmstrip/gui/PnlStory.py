@@ -601,14 +601,12 @@ class TreeItm:
             return self.parent.children.index(self)
 
     def Iter(self):
-        for child in self.children:
-            yield child
+        yield from self.children
 
     def IterRek(self):
         for child in self.children:
             yield child
-            for subChild in child.IterRek():
-                yield subChild
+            yield from child.IterRek()
 
     def Row(self):
         row = 0
