@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  photofilmstrip\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-11-09 22:13+0100\n"
+"POT-Creation-Date: 2026-11-22 15:30+0100\n"
 "PO-Revision-Date: 2026-11-09 21:40+0100\n"
 "Last-Translator: Jens Göpfert <mail@jensgoepfert.de>\n"
 "Language: ta\n"
@@ -19,56 +19,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: photofilmstrip/action/ActionAutoPath.py:23
-#: photofilmstrip/gui/PnlPfsProject.py:117
+#: photofilmstrip/action/ActionAutoPath.py:20
+#: photofilmstrip/gui/PnlPfsProject.py:115
 msgid "Random motion"
 msgstr "சீரற்ற நகர்ச்சி"
 
-#: photofilmstrip/action/ActionCenterPath.py:21
+#: photofilmstrip/action/ActionCenterPath.py:18
 msgid "Centralize motion"
 msgstr "நகர்ச்சியை மையப்படுத்து"
 
-#: photofilmstrip/action/ActionI18N.py:24
-#: photofilmstrip/gui/ActionManager.py:175
+#: photofilmstrip/action/ActionI18N.py:20
+#: photofilmstrip/gui/ActionManager.py:219
 msgid "Language"
 msgstr "மொழி"
 
-#: photofilmstrip/action/ActionOpenFolder.py:20
+#: photofilmstrip/action/ActionOpenFolder.py:18
 #: photofilmstrip/gui/PnlRenderJobVisual.py:29
 msgid "Open folder"
 msgstr "அடைவைத் திற"
 
-#: photofilmstrip/action/ActionPlayVideo.py:20
-#: photofilmstrip/gui/PnlRenderJobVisual.py:23 photofilmstrip/ux/gnome.py:46
-#: photofilmstrip/ux/gnome.py:49
+#: photofilmstrip/action/ActionPlayVideo.py:18
+#: photofilmstrip/gui/PnlRenderJobVisual.py:21 photofilmstrip/ux/gnome.py:46
+#: photofilmstrip/ux/gnome.py:52
 msgid "Play video"
 msgstr "நிகழ்படத்தை ஓட்டு"
 
-#: photofilmstrip/action/ActionRender.py:38
+#: photofilmstrip/action/ActionRender.py:36
 msgid "Start"
 msgstr "தொடங்கு"
 
-#: photofilmstrip/action/ActionRender.py:84
+#: photofilmstrip/action/ActionRender.py:83
 msgid "The following audio files are invalid or missing:"
 msgstr "பின்வரும் ஒலிக் கோப்புகள் செல்லாதவை அல்லது காணப்படவில்லை:"
 
-#: photofilmstrip/cli/Main.py:46 photofilmstrip/cli/Main.py:202
+#: photofilmstrip/cli/Main.py:45 photofilmstrip/cli/Main.py:239
 msgid "all done"
 msgstr "எல்லாம் முடிந்தது"
 
-#: photofilmstrip/cli/Main.py:64
+#: photofilmstrip/cli/Main.py:63
 msgid "processing project"
 msgstr "திட்டப்பணி செயலாக்கப்படுகிறது"
 
-#: photofilmstrip/cli/Main.py:65
+#: photofilmstrip/cli/Main.py:64
 msgid "using renderer"
 msgstr "நிகழ்பட வழங்கி பயன்படுத்தப்படுகிறது"
 
-#: photofilmstrip/cli/Main.py:66
+#: photofilmstrip/cli/Main.py:65
 msgid "output format"
 msgstr "வெளிப்பாட்டு வடிவம்"
 
-#: photofilmstrip/cli/Main.py:68
+#: photofilmstrip/cli/Main.py:67
 msgid "framerate"
 msgstr "சட்டத் திறன்"
 
@@ -76,23 +76,23 @@ msgstr "சட்டத் திறன்"
 msgid "specifies the project file"
 msgstr "திட்டப்பணிக் கோப்பை குறிப்பிடுகிறது"
 
-#: photofilmstrip/cli/Main.py:102
+#: photofilmstrip/cli/Main.py:105
 msgid "The path where to save the output files. Use - for stdout."
 msgstr ""
 "வெளிப்பாட்டுக் கோப்புகளை சேமிக்க வேண்டிய இடம். திட்ட வெளிப்பாட்டுக்கு '-'"
 " பயன்படுத்தவும்."
 
-#: photofilmstrip/cli/Main.py:104 photofilmstrip/cli/Main.py:128
+#: photofilmstrip/cli/Main.py:114 photofilmstrip/cli/Main.py:162
 msgid "Option videonorm is deprecated, use an appropriate profile!"
 msgstr ""
 "videonorm விருப்பம் வழக்கொழிந்துவிட்டது. பொருத்தமான சுயவிவரத்தைப் "
 "பயன்படுத்தவும்!"
 
-#: photofilmstrip/cli/Main.py:106
+#: photofilmstrip/cli/Main.py:129
 msgid "enable draft mode"
 msgstr "வரைவு நிலையை செயல்படுத்து"
 
-#: photofilmstrip/cli/Main.py:106 photofilmstrip/gui/DlgRender.py:168
+#: photofilmstrip/cli/Main.py:131 photofilmstrip/gui/DlgRender.py:242
 msgid ""
 "Activate this option to generate a preview of your PhotoFilmStrip. The "
 "rendering process will speed up dramatically, but results in lower "
@@ -102,142 +102,142 @@ msgstr ""
 "செயல்படுத்தவும். செயலாக்க வேகம் வியப்பூட்டும் அளவுக்கு கூடும், ஆனால் தரம்"
 " குறையும்."
 
-#: photofilmstrip/cli/Main.py:119
+#: photofilmstrip/cli/Main.py:153
 #, python-format
 msgid "project file does not exist: %s"
 msgstr "திட்டப்பணி கோப்பு இல்லை: %s"
 
-#: photofilmstrip/cli/Main.py:123
+#: photofilmstrip/cli/Main.py:157
 msgid "no project file specified!"
 msgstr "திட்டப்பணி கோப்பு குறிப்பிடப்படவில்லை!"
 
-#: photofilmstrip/cli/Main.py:133
+#: photofilmstrip/cli/Main.py:167
 #, python-format
 msgid "invalid format specified: %s"
 msgstr "தவறான வடிவம் குறிப்பிடப்பட்டுள்ளது: %s"
 
-#: photofilmstrip/cli/Main.py:139
+#: photofilmstrip/cli/Main.py:173
 #, python-format
 msgid "invalid profile specified: %s"
 msgstr "குறிப்பிடப்பட்ட தன்விவரம் ஏற்றுக்கொள்ளத்தக்கது இல்லை: %s"
 
-#: photofilmstrip/cli/Main.py:145
+#: photofilmstrip/cli/Main.py:179
 msgid "cannot load project"
 msgstr "திட்டப்பணியை ஏற்ற முடியவில்லை"
 
-#: photofilmstrip/cli/Main.py:158
+#: photofilmstrip/cli/Main.py:192
 #, python-format
 msgid "cannot create output path: %s"
 msgstr "வெளிப்பாட்டு பாதையை உருவாக்க முடியவில்லை: %s"
 
-#: photofilmstrip/cli/Main.py:168
+#: photofilmstrip/cli/Main.py:203
 #, python-format
 msgid "The selected profile '%s' is not available in portrait mode!"
 msgstr "தேர்ந்தெடுக்கப்பட்ட '%s' சுயவிவரம் செங்குத்துப் பயன்முறையில் கிடைக்காது!"
 
-#: photofilmstrip/cli/Main.py:175 photofilmstrip/gui/DlgConfigureAudio.py:291
-#: photofilmstrip/gui/DlgConfigureAudio.py:313
+#: photofilmstrip/cli/Main.py:212 photofilmstrip/gui/DlgConfigureAudio.py:343
+#: photofilmstrip/gui/DlgConfigureAudio.py:366
 #, python-format
 msgid "Audio file '%s' does not exist!"
 msgstr "ஒலிக் கோப்பு '%s' கோப்பமைப்பில் இல்லை!"
 
-#: photofilmstrip/cli/Main.py:196
+#: photofilmstrip/cli/Main.py:233
 msgid "...aborted!"
 msgstr "...நிறுத்தப்பட்டது!"
 
-#: photofilmstrip/core/BaseRenderer.py:50
+#: photofilmstrip/core/BaseRenderer.py:47
 #, python-format
 msgid "Unknown property: %s"
 msgstr "தெரியாத பண்பு: %s"
 
-#: photofilmstrip/core/BaseRenderer.py:58
+#: photofilmstrip/core/BaseRenderer.py:55
 msgid "<default>"
 msgstr "<இயல்பிருப்பு>"
 
-#: photofilmstrip/core/BaseRenderer.py:73
+#: photofilmstrip/core/BaseRenderer.py:70
 msgid "no"
 msgstr "இல்லை"
 
-#: photofilmstrip/core/Media.py:119
+#: photofilmstrip/core/Media.py:118
 msgid "Auto detect"
 msgstr "தானாகக் கண்டறி"
 
-#: photofilmstrip/core/Media.py:120
+#: photofilmstrip/core/Media.py:119
 msgid "Rotate left"
 msgstr "இடப்புறம் சுழற்று"
 
-#: photofilmstrip/core/Media.py:121
+#: photofilmstrip/core/Media.py:120
 msgid "Rotate right"
 msgstr "வலப்புறம் சுழற்று"
 
-#: photofilmstrip/core/Media.py:122
+#: photofilmstrip/core/Media.py:121
 msgid "Upside down"
 msgstr "தலைகீழாக"
 
-#: photofilmstrip/core/Media.py:147
+#: photofilmstrip/core/Media.py:145
 msgid "Muted"
 msgstr "ஒலி முடக்கப்பட்டது"
 
-#: photofilmstrip/core/Media.py:148
+#: photofilmstrip/core/Media.py:146
 msgid "Silent"
 msgstr "மெதுவான ஒலி"
 
-#: photofilmstrip/core/Media.py:149
+#: photofilmstrip/core/Media.py:147
 msgid "Medium"
 msgstr "நடுத்தர ஒலி"
 
-#: photofilmstrip/core/Media.py:150
+#: photofilmstrip/core/Media.py:148
 msgid "Loud"
 msgstr "உரத்த ஒலி"
 
-#: photofilmstrip/core/Media.py:151
+#: photofilmstrip/core/Media.py:149
 msgid "Full"
 msgstr "முழு ஒலி"
 
-#: photofilmstrip/core/ProjectFile.py:221
+#: photofilmstrip/core/ProjectFile.py:239
 #, python-format
 msgid "Saving '%s' ..."
 msgstr "'%s' சேமிக்கப்படுகிறது..."
 
-#: photofilmstrip/core/ProjectFile.py:279
+#: photofilmstrip/core/ProjectFile.py:299
 #, python-format
 msgid "Loading '%s' ..."
 msgstr "'%s' ஏற்றப்படுகிறது..."
 
-#: photofilmstrip/core/RenderEngine.py:123
-#: photofilmstrip/core/RenderEngine.py:218
+#: photofilmstrip/core/RenderEngine.py:121
+#: photofilmstrip/core/RenderEngine.py:227
 #, python-format
 msgid "processing transition %d/%d"
 msgstr "சீர்மாற்றம் %d/%d செயலாக்கப்படுகிறது"
 
-#: photofilmstrip/core/RenderEngine.py:133
-#: photofilmstrip/core/RenderEngine.py:227
+#: photofilmstrip/core/RenderEngine.py:135
+#: photofilmstrip/core/RenderEngine.py:242
 #, python-format
 msgid "processing image %d/%d"
 msgstr "நிழற்படம் %d/%d செயலாக்கப்படுகிறது"
 
-#: photofilmstrip/core/RenderEngine.py:155
+#: photofilmstrip/core/RenderEngine.py:157
 msgid "processing loop transition"
 msgstr "சுழற்சி சீர்மாற்றம் செயலாக்கப்படுகிறது"
 
-#: photofilmstrip/core/StoryEngine.py:68
+#: photofilmstrip/core/StoryEngine.py:64
 msgid "Prepare rendering..."
 msgstr "நிகழ்பட உருவாக்கம் தயாராகிறது..."
 
-#: photofilmstrip/core/StoryEngine.py:86 photofilmstrip/gui/FrmMain.py:163
+#: photofilmstrip/core/StoryEngine.py:82 photofilmstrip/gui/FrmMain.py:179
 msgid "Rendering in progress..."
 msgstr "நிகழ்பட உருவாக்கம் நடைபெறுகிறது..."
 
-#: photofilmstrip/core/tasks.py:48
+#: photofilmstrip/core/tasks.py:44
 msgid "generating subtitle"
 msgstr "துனை உரை உருவாக்கப்படுகிறது"
 
-#: photofilmstrip/core/renderer/CairoRenderer.py:35
-#: photofilmstrip/gui/PnlStory.py:314
+#: photofilmstrip/core/renderer/CairoRenderer.py:34
+#: photofilmstrip/gui/PnlStory.py:350
 msgid "Preview"
 msgstr "முன்னோட்டம்"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:55
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:50
 msgid "GStreamer (python-gst-1.0) required!"
 msgstr "GStreamer (python-gst-1.0) தேவை!"
 
@@ -245,136 +245,136 @@ msgstr "GStreamer (python-gst-1.0) தேவை!"
 msgid "Bitrate must be a number!"
 msgstr "நுண்மி விகிதம் எண்ணாக இருக்க வேண்டும்!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:565
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:648
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:718
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:818
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:867
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:919
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:601
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:687
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:759
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:858
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:906
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:957
 msgid "libav (gstreamer1.0-libav) required!"
 msgstr "libav (gstreamer1.0-libav) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:569
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:652
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:605
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:691
 msgid "x264-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "x264 கோடெக் (gstreamer1.0-plugins-ugly) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:573
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:726
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:609
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:767
 msgid "MKV-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "MKV ஒருங்கிணைப்பி (gstreamer1.0-plugins-good) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:656
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:695
 msgid "MP4-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "MP4 ஒருங்கிணைப்பி (gstreamer1.0-plugins-good) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:722
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:763
 msgid "x265-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "x265 கோடெக் (gstreamer1.0-plugins-ugly) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:764
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:804
 msgid "Theora-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Theora கோடெக் (gstreamer1.0-plugins-base) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:768
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:808
 msgid "Vorbis-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Vorbis கோடெக் (gstreamer1.0-plugins-base) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:772
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:812
 msgid "OGV-Muxer (gstreamer1.0-plugins-base) required!"
 msgstr "OGV ஒருங்கிணைப்பி (gstreamer1.0-plugins-base) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:814
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:863
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:915
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:854
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:902
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:953
 msgid "MPEG-1/2-Codec (gstreamer1.0-libav) required!"
 msgstr "MPEG-1/2 கோடெக் (gstreamer1.0-libav) தேவை!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:822
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:871
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:923
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:862
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:910
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:961
 msgid "MPEG-Muxer (gstreamer1.0-plugins-bad) required!"
 msgstr "MPEG ஒருங்கிணைப்பி (gstreamer1.0-plugins-bad) தேவை!"
 
-#: photofilmstrip/core/renderer/SingleFileRenderer.py:21
+#: photofilmstrip/core/renderer/SingleFileRenderer.py:19
 msgid "Single pictures"
 msgstr "ஒற்றைப் படங்கள்"
 
-#: photofilmstrip/gui/ActionManager.py:64
-#: photofilmstrip/gui/ActionManager.py:195
+#: photofilmstrip/gui/ActionManager.py:69
+#: photofilmstrip/gui/ActionManager.py:242
 msgid "&File"
 msgstr "&கோப்பு"
 
-#: photofilmstrip/gui/ActionManager.py:65
-#: photofilmstrip/gui/ActionManager.py:196
+#: photofilmstrip/gui/ActionManager.py:70
+#: photofilmstrip/gui/ActionManager.py:243
 msgid "&Edit"
 msgstr "&திருத்து"
 
-#: photofilmstrip/gui/ActionManager.py:66
-#: photofilmstrip/gui/ActionManager.py:158 photofilmstrip/gui/DlgRender.py:142
-#: photofilmstrip/gui/DlgRendererProps.py:88
+#: photofilmstrip/gui/ActionManager.py:71
+#: photofilmstrip/gui/ActionManager.py:198 photofilmstrip/gui/DlgRender.py:196
+#: photofilmstrip/gui/DlgRendererProps.py:117
 msgid "&Help"
 msgstr "&உதவி"
 
-#: photofilmstrip/gui/ActionManager.py:80
+#: photofilmstrip/gui/ActionManager.py:87
 msgid "New Slideshow"
 msgstr "புதிய படக்காட்சி"
 
-#: photofilmstrip/gui/ActionManager.py:85
+#: photofilmstrip/gui/ActionManager.py:95
 msgid "Open"
 msgstr "திற"
 
-#: photofilmstrip/gui/ActionManager.py:91
+#: photofilmstrip/gui/ActionManager.py:104
 msgid "Save"
 msgstr "சேமி"
 
-#: photofilmstrip/gui/ActionManager.py:101
+#: photofilmstrip/gui/ActionManager.py:118
 msgid "Show job queue"
 msgstr "பணி வரிசையைக் காட்டு"
 
-#: photofilmstrip/gui/ActionManager.py:110
-#: photofilmstrip/gui/PnlSlideshow.py:26
+#: photofilmstrip/gui/ActionManager.py:131
+#: photofilmstrip/gui/PnlSlideshow.py:29
 msgid "Slideshow"
 msgstr "படக்காட்சி"
 
-#: photofilmstrip/gui/ActionManager.py:112
-#: photofilmstrip/gui/PnlTimelapse.py:20
+#: photofilmstrip/gui/ActionManager.py:137
+#: photofilmstrip/gui/PnlTimelapse.py:21
 msgid "Timelapse"
 msgstr "காலச்சுருக்கக் காட்சி"
 
-#: photofilmstrip/gui/ActionManager.py:115
+#: photofilmstrip/gui/ActionManager.py:141
 msgid "Story"
 msgstr "கதை"
 
-#: photofilmstrip/gui/ActionManager.py:120
+#: photofilmstrip/gui/ActionManager.py:146
 msgid "New"
 msgstr "புதியது"
 
-#: photofilmstrip/gui/ActionManager.py:122
+#: photofilmstrip/gui/ActionManager.py:150
 msgid "&Open"
 msgstr "&திற"
 
-#: photofilmstrip/gui/ActionManager.py:127
+#: photofilmstrip/gui/ActionManager.py:158
 msgid "&Save"
 msgstr "&சேமி"
 
-#: photofilmstrip/gui/ActionManager.py:140
+#: photofilmstrip/gui/ActionManager.py:174
 msgid "&Close"
 msgstr "&மூடு"
 
-#: photofilmstrip/gui/ActionManager.py:145
+#: photofilmstrip/gui/ActionManager.py:182
 msgid "E&xit"
 msgstr "&வெளியேறு"
 
-#: photofilmstrip/gui/ActionManager.py:178
+#: photofilmstrip/gui/ActionManager.py:224
 msgid "&About"
 msgstr "&பற்றி"
 
-#: photofilmstrip/gui/DlgBugReport.py:54
+#: photofilmstrip/gui/DlgBugReport.py:51
 msgid "An unexpected error occured"
 msgstr "எதிர்பார்க்காத பிழை ஏற்பட்டுள்ளது"
 
-#: photofilmstrip/gui/DlgBugReport.py:57
+#: photofilmstrip/gui/DlgBugReport.py:56
 #, python-format
 msgid ""
 "An unexpected error occured. Do you want to send this bug report to the "
@@ -383,87 +383,87 @@ msgstr ""
 "எதிர்பார்க்காத பிழை ஏற்பட்டுள்ளது. இப்பிழையின் அறிக்கையை %s இன் "
 "உருவாக்குநர்களுக்கு அனுப்ப விரும்புகிறீர்களா?"
 
-#: photofilmstrip/gui/DlgBugReport.py:112
+#: photofilmstrip/gui/DlgBugReport.py:121
 msgid "Bug-Report send. Thank you for your support."
 msgstr "வழு அறிக்கை அனுப்பப்பட்டது. உங்கள் ஆதரவுக்கு நன்றி."
 
-#: photofilmstrip/gui/DlgBugReport.py:113 photofilmstrip/gui/FrmMain.py:316
+#: photofilmstrip/gui/DlgBugReport.py:122 photofilmstrip/gui/FrmMain.py:341
 msgid "Information"
 msgstr "தகவல்"
 
-#: photofilmstrip/gui/DlgBugReport.py:119
+#: photofilmstrip/gui/DlgBugReport.py:130
 msgid "Sorry, this function is temporary not available.."
 msgstr "மன்னிக்கவும், இச்செயல்பாட்டை தற்காலிகமாக பயன்படுத்தமுடியாது."
 
-#: photofilmstrip/gui/DlgBugReport.py:120
-#: photofilmstrip/gui/DlgConfigureAudio.py:292
-#: photofilmstrip/gui/DlgConfigureAudio.py:304
-#: photofilmstrip/gui/DlgConfigureAudio.py:314
-#: photofilmstrip/gui/DlgNewProject.py:180
-#: photofilmstrip/gui/DlgNewProject.py:191
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:209
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:217
-#: photofilmstrip/gui/FrmMain.py:415 photofilmstrip/gui/PnlPfsProject.py:478
-#: photofilmstrip/gui/PnlTimelapse.py:115
+#: photofilmstrip/gui/DlgBugReport.py:131
+#: photofilmstrip/gui/DlgConfigureAudio.py:344
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
+#: photofilmstrip/gui/DlgConfigureAudio.py:367
+#: photofilmstrip/gui/DlgNewProject.py:197
+#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:214
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:226
+#: photofilmstrip/gui/FrmMain.py:451 photofilmstrip/gui/PnlPfsProject.py:622
+#: photofilmstrip/gui/PnlTimelapse.py:130
 msgid "Error"
 msgstr "பிழை"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:61
+#: photofilmstrip/gui/DlgConfigureAudio.py:72
 msgid "Configure your audio files that are used as a background music."
 msgstr "பின்னணி இசையாகப் பயன்படுத்தப்படும் ஒலிக் கோப்புகளை அமைக்கவும்."
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:98
+#: photofilmstrip/gui/DlgConfigureAudio.py:135
 msgid "Set the duration of your slideshow to fit your audio files"
 msgstr "ஒலிக் கோப்புகளுக்கு ஏற்றவாறு படக்காட்சியின் நேர அளவை அமைக்கவும்"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:100
-#: photofilmstrip/gui/DlgNewProject.py:89
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:51
-#: photofilmstrip/gui/DlgPositionInput.py:244
-#: photofilmstrip/gui/DlgRender.py:148
-#: photofilmstrip/gui/DlgRendererProps.py:94
-#: photofilmstrip/gui/DlgSlideshowProperties.py:77
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:97
+#: photofilmstrip/gui/DlgConfigureAudio.py:139
+#: photofilmstrip/gui/DlgNewProject.py:94
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:56
+#: photofilmstrip/gui/DlgPositionInput.py:381
+#: photofilmstrip/gui/DlgRender.py:207
+#: photofilmstrip/gui/DlgRendererProps.py:128
+#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:162
 msgid "&Cancel"
 msgstr "&இரத்து"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:105
-#: photofilmstrip/gui/DlgNewProject.py:91
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
-#: photofilmstrip/gui/DlgPositionInput.py:250
-#: photofilmstrip/gui/DlgRendererProps.py:99
-#: photofilmstrip/gui/DlgSlideshowProperties.py:79
+#: photofilmstrip/gui/DlgConfigureAudio.py:143
+#: photofilmstrip/gui/DlgNewProject.py:96
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:57
+#: photofilmstrip/gui/DlgPositionInput.py:392
+#: photofilmstrip/gui/DlgRendererProps.py:141
+#: photofilmstrip/gui/DlgSlideshowProperties.py:89
 msgid "&Ok"
 msgstr "&சரி"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:112
-#: photofilmstrip/gui/DlgConfigureAudio.py:117
-#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
-#: photofilmstrip/gui/PnlTimelapse.py:35 photofilmstrip/gui/PnlTimelapse.py:36
+#: photofilmstrip/gui/DlgConfigureAudio.py:152
+#: photofilmstrip/gui/DlgConfigureAudio.py:158
+#: photofilmstrip/gui/PnlSlideshow.py:59 photofilmstrip/gui/PnlSlideshow.py:60
+#: photofilmstrip/gui/PnlTimelapse.py:41 photofilmstrip/gui/PnlTimelapse.py:42
 msgid "Configure music"
 msgstr "இசையை அமை"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:126
+#: photofilmstrip/gui/DlgConfigureAudio.py:168
 msgid "Select an entry"
 msgstr "ஓர் உருப்படியைத் தேர்ந்தெடு"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:127
+#: photofilmstrip/gui/DlgConfigureAudio.py:171
 msgid "Browse for audio files"
 msgstr "ஒலிக் கோப்புகளைத் தேடு"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:185
+#: photofilmstrip/gui/DlgConfigureAudio.py:234
 msgid "Select music"
 msgstr "இசையை தேர்ந்தெடு"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:187
+#: photofilmstrip/gui/DlgConfigureAudio.py:237
 msgid "Audio files"
 msgstr "ஒலி கோப்புகள்"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:303
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
 msgid "Audio file not supported!"
 msgstr "ஒலிக் கோப்பு ஆதரிக்கப்படவில்லை!"
 
-#: photofilmstrip/gui/DlgNewProject.py:64
+#: photofilmstrip/gui/DlgNewProject.py:65
 msgid "Project name:"
 msgstr "திட்டப்பணியின் பெயர்:"
 
@@ -471,59 +471,59 @@ msgstr "திட்டப்பணியின் பெயர்:"
 msgid "Folder:"
 msgstr "அடைவு:"
 
-#: photofilmstrip/gui/DlgNewProject.py:81
+#: photofilmstrip/gui/DlgNewProject.py:83
 msgid "Aspect ratio:"
 msgstr "உருவ விகிதம்:"
 
-#: photofilmstrip/gui/DlgNewProject.py:85
+#: photofilmstrip/gui/DlgNewProject.py:88
 msgid "Portrait mode"
 msgstr "செங்குத்துப் பயன்முறை"
 
-#: photofilmstrip/gui/DlgNewProject.py:121
+#: photofilmstrip/gui/DlgNewProject.py:129
 msgid "Unnamed project"
 msgstr "பெயரிடப்படாத திட்டப்பணி"
 
-#: photofilmstrip/gui/DlgNewProject.py:125
+#: photofilmstrip/gui/DlgNewProject.py:133
 msgid "My PhotoFilmStrips"
 msgstr "எனது நிழற்படத்தொடர்கள்"
 
-#: photofilmstrip/gui/DlgNewProject.py:150
+#: photofilmstrip/gui/DlgNewProject.py:158
 msgid "Browse for folder"
 msgstr "அடைவுக்கு உலாவவும்"
 
-#: photofilmstrip/gui/DlgNewProject.py:169
+#: photofilmstrip/gui/DlgNewProject.py:178
 #, python-format
 msgid "Folder does not exists! Do you want %s to create it?"
 msgstr "அடைவு இல்லை! அதை %s உருவாக்க வேண்டுமா?"
 
-#: photofilmstrip/gui/DlgNewProject.py:170
-#: photofilmstrip/gui/PnlEditorPage.py:29
-#: photofilmstrip/gui/PnlEditorPage.py:49
-#: photofilmstrip/gui/PnlEditorPage.py:88
-#: photofilmstrip/gui/WxProjectFile.py:101
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:227
+#: photofilmstrip/gui/DlgNewProject.py:180
+#: photofilmstrip/gui/PnlEditorPage.py:34
+#: photofilmstrip/gui/PnlEditorPage.py:56
+#: photofilmstrip/gui/PnlEditorPage.py:101
+#: photofilmstrip/gui/WxProjectFile.py:107
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:284
 msgid "Question"
 msgstr "வினா"
 
-#: photofilmstrip/gui/DlgNewProject.py:179
+#: photofilmstrip/gui/DlgNewProject.py:196
 #, python-format
 msgid "Cannot create folder: %s"
 msgstr "அடைவை உருவாக்க முடியவில்லை: %s"
 
-#: photofilmstrip/gui/DlgNewProject.py:190
+#: photofilmstrip/gui/DlgNewProject.py:209
 msgid "Cannot write into folder!"
 msgstr "அடைவில் எழுத முடியவில்லை!"
 
-#: photofilmstrip/gui/DlgNewProject.py:204
+#: photofilmstrip/gui/DlgNewProject.py:224
 msgid "The project name must be filled."
 msgstr "திட்டப்பணியின் பெயர் நிரப்பப்பட வேண்டும்."
 
-#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgNewProject.py:236
 msgid "The project name contains invalid characters."
 msgstr "திட்டப்பணிப் பெயரில் ஏற்கமுடியாத எழுத்துக்கள் உள்ளன."
 
 #: photofilmstrip/gui/DlgPicDurationByAudio.py:24
-#: photofilmstrip/gui/PnlSlideshow.py:55 photofilmstrip/gui/PnlSlideshow.py:56
+#: photofilmstrip/gui/PnlSlideshow.py:69 photofilmstrip/gui/PnlSlideshow.py:70
 msgid "Adjust picture durations"
 msgstr "படங்களின் நேர அளவுகளைச் சரிசெய்"
 
@@ -531,7 +531,7 @@ msgstr "படங்களின் நேர அளவுகளைச் சர
 msgid "Adjust picture durations to audio file"
 msgstr "ஒலிக் கோப்புக்கு ஏற்றவாறு படங்களின் நேர அளவுகளைச் சரிசெய்"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:31
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:34
 msgid ""
 "Find your picture duration by playing the audio file of your project and\n"
 "pressing the hit button to apply the current playing time."
@@ -539,28 +539,28 @@ msgstr ""
 "திட்டப்பணியின் ஒலிக் கோப்பை இயக்கி, படங்களின் நேர அளவைக் கண்டறியவும்.\n"
 "தற்போதைய இயக்க நேரத்தைப் பயன்படுத்த, குறி பொத்தானை அழுத்தவும்."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:44
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:154
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:49
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:158
 msgid "Play"
 msgstr "இயக்கு"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:47
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
 msgid "Hit"
 msgstr "குறி"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:101
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:105
 msgid "Stop"
 msgstr "நிறுத்து"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:180
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:184
 msgid "Playing time"
 msgstr "இயக்க நேரம்"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:208
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:213
 msgid "Your project does not have an audio file configured."
 msgstr "உங்கள் திட்டப்பணியில் ஒலிக் கோப்பு அமைக்கப்படவில்லை."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:216
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:224
 msgid ""
 "Your project uses more than one audio file. Currently the durations can "
 "be adjusted only for one audio file."
@@ -568,89 +568,89 @@ msgstr ""
 "உங்கள் திட்டப்பணி ஒன்றுக்கு மேற்பட்ட ஒலிக் கோப்புகளைப் பயன்படுத்துகிறது. "
 "தற்போது ஒரு ஒலிக் கோப்புக்கு மட்டுமே நேர அளவுகளைச் சரிசெய்ய முடியும்."
 
-#: photofilmstrip/gui/DlgPositionInput.py:146
+#: photofilmstrip/gui/DlgPositionInput.py:156
 msgid "Motion positions"
 msgstr "நகர் நிலைகள்"
 
-#: photofilmstrip/gui/DlgPositionInput.py:153
+#: photofilmstrip/gui/DlgPositionInput.py:170
 msgid "Start position"
 msgstr "தொடக்க நிலை"
 
-#: photofilmstrip/gui/DlgPositionInput.py:161
-#: photofilmstrip/gui/DlgPositionInput.py:205
+#: photofilmstrip/gui/DlgPositionInput.py:189
+#: photofilmstrip/gui/DlgPositionInput.py:288
 msgid "Location:"
 msgstr "இருப்பிடம்:"
 
-#: photofilmstrip/gui/DlgPositionInput.py:179
-#: photofilmstrip/gui/DlgPositionInput.py:221
+#: photofilmstrip/gui/DlgPositionInput.py:229
+#: photofilmstrip/gui/DlgPositionInput.py:328
 msgid "Size:"
 msgstr "அளவு :"
 
-#: photofilmstrip/gui/DlgPositionInput.py:197
+#: photofilmstrip/gui/DlgPositionInput.py:269
 msgid "End position"
 msgstr "இறுதி நிலை"
 
-#: photofilmstrip/gui/DlgPositionInput.py:239
+#: photofilmstrip/gui/DlgPositionInput.py:368
 msgid "Reset"
 msgstr "மீளமை"
 
-#: photofilmstrip/gui/DlgPositionInput.py:258
+#: photofilmstrip/gui/DlgPositionInput.py:405
 msgid "Adjust motion positions directly"
 msgstr "நகர் நிலைகளை நேராக சரிசெய்யவும்"
 
-#: photofilmstrip/gui/DlgRender.py:97
+#: photofilmstrip/gui/DlgRender.py:101
 msgid "Render project"
 msgstr "திட்டப்பணியிலிருந்து நிகழ்படத்தை உருவாக்கு"
 
-#: photofilmstrip/gui/DlgRender.py:108
+#: photofilmstrip/gui/DlgRender.py:124
 msgid "Format:"
 msgstr "வடிவம்:"
 
-#: photofilmstrip/gui/DlgRender.py:123
+#: photofilmstrip/gui/DlgRender.py:155
 msgid "Properties"
 msgstr "பண்புகள்"
 
-#: photofilmstrip/gui/DlgRender.py:128
+#: photofilmstrip/gui/DlgRender.py:164
 msgid "Profile:"
 msgstr "விவரகுறிப்பு:"
 
-#: photofilmstrip/gui/DlgRender.py:137
+#: photofilmstrip/gui/DlgRender.py:185
 msgid "Draft"
 msgstr "வரைவு"
 
-#: photofilmstrip/gui/DlgRender.py:153
+#: photofilmstrip/gui/DlgRender.py:220
 msgid "&Start"
 msgstr "&தொடங்கு"
 
-#: photofilmstrip/gui/DlgRender.py:165
+#: photofilmstrip/gui/DlgRender.py:237
 msgid "Configure output and start render process"
 msgstr "வெளிப்பாட்டை உருவமைத்து உருவாக்கச் செயலைத் தொடங்கு"
 
-#: photofilmstrip/gui/DlgRendererProps.py:52
+#: photofilmstrip/gui/DlgRendererProps.py:55
 msgid "Property"
 msgstr "பண்பு"
 
-#: photofilmstrip/gui/DlgRendererProps.py:54
+#: photofilmstrip/gui/DlgRendererProps.py:61
 msgid "Value"
 msgstr "மதிப்பு"
 
-#: photofilmstrip/gui/DlgRendererProps.py:73
+#: photofilmstrip/gui/DlgRendererProps.py:86
 msgid "Output properties"
 msgstr "வெளிப்பாட்டு பண்புகள்"
 
-#: photofilmstrip/gui/DlgRendererProps.py:115
+#: photofilmstrip/gui/DlgRendererProps.py:167
 msgid "Edit extended output properties"
 msgstr "நீட்டித்த வெளிப்பாட்டு பண்புகளை திருத்து"
 
-#: photofilmstrip/gui/DlgRendererProps.py:149
+#: photofilmstrip/gui/DlgRendererProps.py:205
 msgid "Edit property"
 msgstr "பண்பை திருத்து"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:51
+#: photofilmstrip/gui/DlgSlideshowProperties.py:50
 msgid "Total length:"
 msgstr "மொத்த நீளம்:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:53
+#: photofilmstrip/gui/DlgSlideshowProperties.py:55
 msgid ""
 "Overrides the duration of single pictures and gives the project this "
 "total length."
@@ -658,65 +658,65 @@ msgstr ""
 "தனிப் படங்களின் நேரங்களை புறக்கணித்து திட்டப்பணிக்கு இந்த மொத்த நீளத்தை "
 "கொடுக்கிறது."
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:57
+#: photofilmstrip/gui/DlgSlideshowProperties.py:60
 msgid "User defined:"
 msgstr "பயனர் வரையறுத்தது:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:68
+#: photofilmstrip/gui/DlgSlideshowProperties.py:77
 msgid "Fit to audio files"
 msgstr "ஒலிக் கோப்புகளுக்கு ஏற்ப அமை"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:72
+#: photofilmstrip/gui/DlgSlideshowProperties.py:81
 msgid "Create seamless loop"
 msgstr "தடையற்ற சுழற்சியை உருவாக்கு"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:73
+#: photofilmstrip/gui/DlgSlideshowProperties.py:82
 msgid "Last image transitions back to first image"
 msgstr "கடைசிப் படம் மீண்டும் முதல் படமாக மாறும்"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/gui/DlgSlideshowProperties.py:99
 msgid "Slideshow properties"
 msgstr "படக்காட்சிப் பண்புகள்"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:91
+#: photofilmstrip/gui/DlgSlideshowProperties.py:104
 msgid "Configure slideshow properties"
 msgstr "படக்காட்சிப் பண்புகளை அமை"
 
-#: photofilmstrip/gui/FrmMain.py:82
+#: photofilmstrip/gui/FrmMain.py:87
 msgid "Welcome"
 msgstr "நல்வரவு"
 
-#: photofilmstrip/gui/FrmMain.py:84
+#: photofilmstrip/gui/FrmMain.py:92
 msgid "Job queue"
 msgstr "பணி வரிசை"
 
-#: photofilmstrip/gui/FrmMain.py:256 photofilmstrip/gui/PnlWelcome.py:59
+#: photofilmstrip/gui/FrmMain.py:274 photofilmstrip/gui/PnlWelcome.py:60
 msgid "Create new slideshow"
 msgstr "புதிய படக்காட்சியை உருவாக்கு"
 
-#: photofilmstrip/gui/FrmMain.py:263
+#: photofilmstrip/gui/FrmMain.py:281
 msgid "Create new timelapse"
 msgstr "புதிய காலச்சுருக்கக் காட்சியை உருவாக்கு"
 
-#: photofilmstrip/gui/FrmMain.py:271
+#: photofilmstrip/gui/FrmMain.py:289
 msgid "New Story"
 msgstr "புதிய கதை"
 
-#: photofilmstrip/gui/FrmMain.py:275
+#: photofilmstrip/gui/FrmMain.py:295
 #, python-format
 msgid "Select %s-Project"
 msgstr "%s-திட்டப்பணியை தேர்ந்தெடு"
 
-#: photofilmstrip/gui/FrmMain.py:277
+#: photofilmstrip/gui/FrmMain.py:300
 msgid "Files"
 msgstr "கோப்புகள்"
 
-#: photofilmstrip/gui/FrmMain.py:315
+#: photofilmstrip/gui/FrmMain.py:339
 #, python-format
 msgid "You must restart %s for your new language setting to take effect."
 msgstr "உங்கள் புதிய மொழி அமைப்பு செயல்பட %s ஐ மறுதுவக்க வேண்டும்."
 
-#: photofilmstrip/gui/FrmMain.py:326
+#: photofilmstrip/gui/FrmMain.py:354
 msgid ""
 "PhotoFilmStrip creates movies out of your pictures in just 3 steps. First"
 " select your photos, customize the motion path and render the video. "
@@ -727,20 +727,20 @@ msgstr ""
 "தக்கபடி மாற்றிக்கொண்டு நிகழ்படத்தை உருவாக்கவும். விசிடி, எஸ்விசிடி, "
 "டிவிடி என்று முழு எச்டி வரை பல வெளியீட்டு வாய்ப்புகள் உள்ளன."
 
-#: photofilmstrip/gui/FrmMain.py:329
+#: photofilmstrip/gui/FrmMain.py:361
 msgid "online"
 msgstr "இணைப்பில்"
 
-#: photofilmstrip/gui/FrmMain.py:413
+#: photofilmstrip/gui/FrmMain.py:449
 #, python-format
 msgid "Invalid %(app)s-Project: %(file)s"
 msgstr "பிழையுற்ற %(app)s-திட்டப்பணி: %(file)s"
 
-#: photofilmstrip/gui/PnlAddPics.py:52 photofilmstrip/gui/PnlWelcome.py:31
+#: photofilmstrip/gui/PnlAddPics.py:64 photofilmstrip/gui/PnlWelcome.py:28
 msgid "Welcome to PhotoFilmStrip"
 msgstr "நிழற்படத்தொடருக்கு நல்வரவு"
 
-#: photofilmstrip/gui/PnlAddPics.py:54
+#: photofilmstrip/gui/PnlAddPics.py:67
 msgid ""
 "Drag some pictures onto this text or\n"
 "click the button below\n"
@@ -750,110 +750,110 @@ msgstr ""
 "கீழேயுள்ள பொத்தானை அழுத்தி\n"
 "உங்கள் புதிய நிழற்படத்தொடரில் படங்களைச் சேர்க்கவும்."
 
-#: photofilmstrip/gui/PnlEditPicture.py:142
+#: photofilmstrip/gui/PnlEditPicture.py:154
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
-#: photofilmstrip/gui/PnlEditPicture.py:146
+#: photofilmstrip/gui/PnlEditPicture.py:164
 msgid "Rotation:"
 msgstr "சுழற்சி:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:166
+#: photofilmstrip/gui/PnlEditPicture.py:210
 msgid "Effect:"
 msgstr "விளைவு:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:180
+#: photofilmstrip/gui/PnlEditPicture.py:242
 msgid "Process"
 msgstr "செயல்பாடு"
 
-#: photofilmstrip/gui/PnlEditPicture.py:184
+#: photofilmstrip/gui/PnlEditPicture.py:252
 msgid "Movement:"
 msgstr "நகர்ச்சி:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:196
-#: photofilmstrip/gui/PnlEditPicture.py:212
-#: photofilmstrip/gui/PnlEditPicture.py:359
+#: photofilmstrip/gui/PnlEditPicture.py:281
+#: photofilmstrip/gui/PnlEditPicture.py:320
+#: photofilmstrip/gui/PnlEditPicture.py:491
 msgid "sec"
 msgstr "நொடி"
 
-#: photofilmstrip/gui/PnlEditPicture.py:200
+#: photofilmstrip/gui/PnlEditPicture.py:291
 msgid "Transition:"
 msgstr "சீர்மாற்றம்:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:220
+#: photofilmstrip/gui/PnlEditPicture.py:339
 msgid "Subtitle"
 msgstr "துணை உரை"
 
-#: photofilmstrip/gui/PnlEditPicture.py:240
+#: photofilmstrip/gui/PnlEditPicture.py:371
 msgid "Linear"
 msgstr "சீரான வேகம்"
 
-#: photofilmstrip/gui/PnlEditPicture.py:241
+#: photofilmstrip/gui/PnlEditPicture.py:372
 msgid "Accelerated"
 msgstr "வேகமடையும்"
 
-#: photofilmstrip/gui/PnlEditPicture.py:242
+#: photofilmstrip/gui/PnlEditPicture.py:373
 msgid "Delayed"
 msgstr "மெதுவடையும்"
 
-#: photofilmstrip/gui/PnlEditPicture.py:250
+#: photofilmstrip/gui/PnlEditPicture.py:381
 msgid "No effect"
 msgstr "எந்த விளைவுமில்லை"
 
-#: photofilmstrip/gui/PnlEditPicture.py:251
+#: photofilmstrip/gui/PnlEditPicture.py:382
 msgid "Black and White"
 msgstr "கருப்பு வெள்ளை"
 
-#: photofilmstrip/gui/PnlEditPicture.py:252
+#: photofilmstrip/gui/PnlEditPicture.py:383
 msgid "Sepia tone"
 msgstr "பழுப்பு கலப்பு"
 
-#: photofilmstrip/gui/PnlEditPicture.py:258
+#: photofilmstrip/gui/PnlEditPicture.py:389
 msgid "None"
 msgstr "எதுவுமில்லை"
 
-#: photofilmstrip/gui/PnlEditPicture.py:259
+#: photofilmstrip/gui/PnlEditPicture.py:390
 msgid "Fade"
 msgstr "மங்கு"
 
-#: photofilmstrip/gui/PnlEditPicture.py:260
+#: photofilmstrip/gui/PnlEditPicture.py:391
 msgid "Roll"
 msgstr "உருட்டு"
 
-#: photofilmstrip/gui/PnlEditPicture.py:354
+#: photofilmstrip/gui/PnlEditPicture.py:484
 msgid "fpp"
 msgstr "fpp"
 
-#: photofilmstrip/gui/PnlEditPicture.py:355
+#: photofilmstrip/gui/PnlEditPicture.py:486
 msgid "frames per picture - the number of frames each picture will be shown"
 msgstr ""
 "ஒரு படத்திற்கான சட்டகங்கள் - ஒவ்வொரு படமும் காட்டப்படும் சட்டகங்களின் "
 "எண்ணிக்கை"
 
-#: photofilmstrip/gui/PnlEditorPage.py:26
+#: photofilmstrip/gui/PnlEditorPage.py:31
 #, python-format
 msgid "Could not save the file '%(file)s': %(errMsg)s"
 msgstr "கோப்பு '%(file)s' ஐ சேமிக்க முடியவில்லை: %(errMsg)s"
 
-#: photofilmstrip/gui/PnlEditorPage.py:45
+#: photofilmstrip/gui/PnlEditorPage.py:51
 msgid "New file"
 msgstr "புதிய கோப்பு"
 
-#: photofilmstrip/gui/PnlEditorPage.py:48
+#: photofilmstrip/gui/PnlEditorPage.py:55
 #, python-format
 msgid "'%s' has been modified. Save changes?"
 msgstr "'%s' மாற்றப்பட்டுள்ளது. மாற்றங்களை சேமிக்க வேண்டுமா?"
 
-#: photofilmstrip/gui/PnlEditorPage.py:74
+#: photofilmstrip/gui/PnlEditorPage.py:82
 #, python-format
 msgid "Save %s"
 msgstr "%s சேமி"
 
-#: photofilmstrip/gui/PnlEditorPage.py:77
+#: photofilmstrip/gui/PnlEditorPage.py:87
 msgid "File"
 msgstr "கோப்பு"
 
-#: photofilmstrip/gui/PnlEditorPage.py:87
+#: photofilmstrip/gui/PnlEditorPage.py:100
 #, python-format
 msgid "Overwrite existing file '%s'?"
 msgstr "ஏற்கனவே உள்ள '%s' கோப்பை மேலெழுத வேண்டுமா?"
@@ -863,113 +863,113 @@ msgstr "ஏற்கனவே உள்ள '%s' கோப்பை மேலெ�
 msgid "Set motion start to end"
 msgstr "நகர்ச்சி தொடக்கத்தை முடிவாக அமை"
 
-#: photofilmstrip/gui/PnlPfsProject.py:124
 #: photofilmstrip/gui/PnlPfsProject.py:126
+#: photofilmstrip/gui/PnlPfsProject.py:128
 msgid "Set motion end to start"
 msgstr "நகர்ச்சி முடிவை தொடக்கமாக அமை"
 
-#: photofilmstrip/gui/PnlPfsProject.py:128
-#: photofilmstrip/gui/PnlPfsProject.py:130
+#: photofilmstrip/gui/PnlPfsProject.py:132
+#: photofilmstrip/gui/PnlPfsProject.py:134
 msgid "Swap motion"
 msgstr "நகர்ச்சியின் தொடக்கத்தையும் முடிவையும் பரிமாற்று"
 
-#: photofilmstrip/gui/PnlPfsProject.py:133
-#: photofilmstrip/gui/PnlPfsProject.py:135
+#: photofilmstrip/gui/PnlPfsProject.py:139
+#: photofilmstrip/gui/PnlPfsProject.py:141
 msgid "Adjust motion manual"
 msgstr "நகர்ச்சியை கைமுறையாக சரிசெய்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:138
-#: photofilmstrip/gui/PnlPfsProject.py:140
+#: photofilmstrip/gui/PnlPfsProject.py:146
+#: photofilmstrip/gui/PnlPfsProject.py:148
 msgid "Preserve image dimension"
 msgstr "படத்தின் பரிமாணங்களைப் பாதுகாத்திடு"
 
-#: photofilmstrip/gui/PnlPfsProject.py:301
+#: photofilmstrip/gui/PnlPfsProject.py:392
 msgid "&Import Pictures"
 msgstr "&படங்களை இறக்குமதி செய்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:306
+#: photofilmstrip/gui/PnlPfsProject.py:400
 msgid "Move picture &left"
 msgstr "படத்தை &இடதுபுறமாக நகர்த்து"
 
-#: photofilmstrip/gui/PnlPfsProject.py:310
+#: photofilmstrip/gui/PnlPfsProject.py:407
 msgid "Move picture &right"
 msgstr "படத்தை வ&லதுபுறமாக நகர்த்து"
 
-#: photofilmstrip/gui/PnlPfsProject.py:315
+#: photofilmstrip/gui/PnlPfsProject.py:415
 msgid "R&emove Picture"
 msgstr "படத்தை &நீக்கு"
 
-#: photofilmstrip/gui/PnlPfsProject.py:320
+#: photofilmstrip/gui/PnlPfsProject.py:423
 msgid "Rotate &clockwise"
 msgstr "வல&ஞ்சுழியாக சுழற்று"
 
-#: photofilmstrip/gui/PnlPfsProject.py:324
+#: photofilmstrip/gui/PnlPfsProject.py:430
 msgid "Rotate counter clock&wise"
 msgstr "இ&டஞ்சுழியாக சுழற்று"
 
-#: photofilmstrip/gui/PnlPfsProject.py:329
+#: photofilmstrip/gui/PnlPfsProject.py:438
 msgid "Random &motion"
 msgstr "சீரற்ற &நகர்ச்சி"
 
-#: photofilmstrip/gui/PnlPfsProject.py:333
+#: photofilmstrip/gui/PnlPfsProject.py:445
 msgid "Centralize m&otion"
 msgstr "நகர்ச்சியை &மையப்படுத்து"
 
-#: photofilmstrip/gui/PnlPfsProject.py:393
+#: photofilmstrip/gui/PnlPfsProject.py:532
 msgid "Export slideshow"
 msgstr "படக்காட்சியை ஏற்றுமதி செய்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:396
-#: photofilmstrip/gui/PnlPfsProject.py:409
+#: photofilmstrip/gui/PnlPfsProject.py:535
+#: photofilmstrip/gui/PnlPfsProject.py:552
 msgid "Portable slideshow"
 msgstr "எடுத்துச் செல்லக்கூடிய படக்காட்சி"
 
-#: photofilmstrip/gui/PnlPfsProject.py:407
+#: photofilmstrip/gui/PnlPfsProject.py:549
 msgid "Import Slideshow"
 msgstr "படக்காட்சியை இறக்குமதி செய்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:418
+#: photofilmstrip/gui/PnlPfsProject.py:564
 msgid "Import images"
 msgstr "படங்களை இறக்குமதி செய்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:420
+#: photofilmstrip/gui/PnlPfsProject.py:567
 msgid "Image files"
 msgstr "படக்கோப்புகள்"
 
-#: photofilmstrip/gui/PnlPfsProject.py:666
+#: photofilmstrip/gui/PnlPfsProject.py:811
 #, python-format
 msgid "Audio file '%s' does not exist! Continue anyway?"
 msgstr "ஒலிக் கோப்பு '%s' காணப்படவில்லை! எப்படியும் தொடர வேண்டுமா?"
 
-#: photofilmstrip/gui/PnlPfsProject.py:667
+#: photofilmstrip/gui/PnlPfsProject.py:812
 msgid "Warning"
 msgstr "எச்சரிக்கை"
 
-#: photofilmstrip/gui/PnlSlideshow.py:31
+#: photofilmstrip/gui/PnlSlideshow.py:36
 msgid "&Properties"
 msgstr "&பண்புகள்"
 
-#: photofilmstrip/gui/PnlSlideshow.py:40 photofilmstrip/gui/PnlSlideshow.py:41
-#: photofilmstrip/gui/PnlTimelapse.py:27 photofilmstrip/gui/PnlTimelapse.py:28
+#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
+#: photofilmstrip/gui/PnlTimelapse.py:30 photofilmstrip/gui/PnlTimelapse.py:31
 msgid "Import Pictures"
 msgstr "படங்களை இறக்குமதி செய்"
 
-#: photofilmstrip/gui/PnlSlideshow.py:63 photofilmstrip/gui/PnlSlideshow.py:64
-#: photofilmstrip/gui/PnlStory.py:319 photofilmstrip/gui/PnlStory.py:320
-#: photofilmstrip/gui/PnlTimelapse.py:43 photofilmstrip/gui/PnlTimelapse.py:44
+#: photofilmstrip/gui/PnlSlideshow.py:80 photofilmstrip/gui/PnlSlideshow.py:81
+#: photofilmstrip/gui/PnlStory.py:358 photofilmstrip/gui/PnlStory.py:359
+#: photofilmstrip/gui/PnlTimelapse.py:52 photofilmstrip/gui/PnlTimelapse.py:53
 msgid "Render filmstrip"
 msgstr "படத்தொடரை காட்டு"
 
-#: photofilmstrip/gui/PnlSlideshow.py:91 photofilmstrip/gui/PnlTimelapse.py:68
+#: photofilmstrip/gui/PnlSlideshow.py:113 photofilmstrip/gui/PnlTimelapse.py:78
 msgid "Images"
 msgstr "படங்கள்"
 
-#: photofilmstrip/gui/PnlSlideshow.py:96
+#: photofilmstrip/gui/PnlSlideshow.py:118
 msgid "Duration"
 msgstr "நேர அளவு"
 
-#: photofilmstrip/gui/PnlStory.py:99 photofilmstrip/gui/PnlStory.py:274
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:98 photofilmstrip/gui/PnlStory.py:279
+#: photofilmstrip/gui/PnlStory.py:310
 msgid "Add media"
 msgstr "ஊடகத்தைச் சேர்"
 
@@ -977,77 +977,77 @@ msgstr "ஊடகத்தைச் சேர்"
 msgid "Media files"
 msgstr "ஊடகக் கோப்புகள்"
 
-#: photofilmstrip/gui/PnlStory.py:177
+#: photofilmstrip/gui/PnlStory.py:180
 msgid "Video file"
 msgstr "நிகழ்படக் கோப்பு"
 
-#: photofilmstrip/gui/PnlStory.py:179
+#: photofilmstrip/gui/PnlStory.py:183
 msgid "Video files"
 msgstr "நிகழ்படக் கோப்புகள்"
 
-#: photofilmstrip/gui/PnlStory.py:198
+#: photofilmstrip/gui/PnlStory.py:203
 #, python-format
 msgid "Generate video %s"
 msgstr "%s நிகழ்படத்தை உருவாக்கு"
 
-#: photofilmstrip/gui/PnlStory.py:226
+#: photofilmstrip/gui/PnlStory.py:230
 msgid "An audio stream needs to contain at least one video stream!"
 msgstr "ஒலி ஓட்டத்தில் குறைந்தது ஒரு நிகழ்பட ஓட்டமாவது இருக்க வேண்டும்!"
 
-#: photofilmstrip/gui/PnlStory.py:279 photofilmstrip/gui/PnlStory.py:297
+#: photofilmstrip/gui/PnlStory.py:287 photofilmstrip/gui/PnlStory.py:318
 msgid "Move up"
 msgstr "மேலே நகர்த்து"
 
-#: photofilmstrip/gui/PnlStory.py:282 photofilmstrip/gui/PnlStory.py:300
+#: photofilmstrip/gui/PnlStory.py:293 photofilmstrip/gui/PnlStory.py:324
 msgid "Move down"
 msgstr "கீழே நகர்த்து"
 
-#: photofilmstrip/gui/PnlStory.py:285 photofilmstrip/gui/PnlStory.py:310
+#: photofilmstrip/gui/PnlStory.py:299 photofilmstrip/gui/PnlStory.py:343
 msgid "Remove"
 msgstr "நீக்கு"
 
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:311
 msgid "Add clip"
 msgstr "துணுக்கைச் சேர்"
 
-#: photofilmstrip/gui/PnlStory.py:303
+#: photofilmstrip/gui/PnlStory.py:330
 msgid "Move out"
 msgstr "வெளியே நகர்த்து"
 
-#: photofilmstrip/gui/PnlStory.py:306
+#: photofilmstrip/gui/PnlStory.py:336
 msgid "Move in"
 msgstr "உள்ளே நகர்த்து"
 
-#: photofilmstrip/gui/PnlStory.py:472
+#: photofilmstrip/gui/PnlStory.py:522
 msgid "It's not allowed to create more than two levels!"
 msgstr "இரண்டுக்கும் மேற்பட்ட நிலைகளை உருவாக்க அனுமதியில்லை!"
 
-#: photofilmstrip/gui/PnlStory.py:478
+#: photofilmstrip/gui/PnlStory.py:529
 msgid "It's not allowed to put a video stream inside a video stream!"
 msgstr "ஒரு நிகழ்பட ஓட்டத்திற்குள் மற்றொரு நிகழ்பட ஓட்டத்தை வைக்க அனுமதியில்லை!"
 
-#: photofilmstrip/gui/PnlStory.py:480
+#: photofilmstrip/gui/PnlStory.py:533
 msgid "It's not allowed to put an audio stream inside an audio stream!"
 msgstr "ஓர் ஒலி ஓட்டத்திற்குள் மற்றோர் ஒலி ஓட்டத்தை வைக்க அனுமதியில்லை!"
 
-#: photofilmstrip/gui/PnlStory.py:736
+#: photofilmstrip/gui/PnlStory.py:783
 msgid "Orientation"
 msgstr "திசையமைவு"
 
-#: photofilmstrip/gui/PnlStory.py:749
+#: photofilmstrip/gui/PnlStory.py:795
 msgid "Audio"
 msgstr "ஒலி"
 
-#: photofilmstrip/gui/PnlTimelapse.py:71
+#: photofilmstrip/gui/PnlTimelapse.py:81
 msgid "Frames"
 msgstr "சட்டகங்கள்"
 
-#: photofilmstrip/gui/PnlTimelapse.py:94
+#: photofilmstrip/gui/PnlTimelapse.py:105
 #, python-format
 msgid "The picture counter is not increasing: %s"
 msgstr "பட எண்ணிக்கை அதிகரிக்கவில்லை: %s"
 
-#: photofilmstrip/gui/PnlTimelapse.py:112
+#: photofilmstrip/gui/PnlTimelapse.py:125
 #, python-format
 msgid ""
 "Filename '%s' does not match a number pattern which is necessary for a "
@@ -1056,35 +1056,40 @@ msgstr ""
 "'%s' என்ற கோப்புப் பெயர், காலச்சுருக்கப் படக்காட்சிக்குத் தேவையான எண் "
 "வடிவத்துடன் பொருந்தவில்லை!"
 
-#: photofilmstrip/gui/PnlWelcome.py:38 photofilmstrip/gui/PnlWelcome.py:113
+#: photofilmstrip/gui/PnlWelcome.py:35 photofilmstrip/gui/PnlWelcome.py:116
 msgid "Recent projects"
 msgstr "அண்மைய திட்டப்பணிகள்"
 
-#: photofilmstrip/gui/PnlWelcome.py:63
+#: photofilmstrip/gui/PnlWelcome.py:66
 msgid "Open existing project"
 msgstr "இருக்கும் திட்டப்பணியை திற"
 
-#: photofilmstrip/gui/PnlWelcome.py:119
+#: photofilmstrip/gui/PnlWelcome.py:122
 msgid "How to start..."
 msgstr "தொடங்குவது எப்படி..."
 
-#: photofilmstrip/gui/PnlWelcome.py:120
+#: photofilmstrip/gui/PnlWelcome.py:123
 msgid "Create a new project or load an existing one."
 msgstr "புதிய திட்டப்பணியை உருவாக்கு அல்லது இருக்கும் ஒன்றை ஏற்று."
 
-#: photofilmstrip/gui/PnlWelcome.py:153
+#: photofilmstrip/gui/PnlWelcome.py:159
 msgid "Update available"
 msgstr "மேம்பாடு இருக்கிறது"
 
-#: photofilmstrip/gui/PnlWelcome.py:156
+#: photofilmstrip/gui/PnlWelcome.py:162
 msgid "The following changes has been made:"
 msgstr "பின்வரும் மாற்றங்கள் செய்யப்பட்டுள்ளன:"
 
-#: photofilmstrip/gui/PnlWelcome.py:247
+#: photofilmstrip/gui/PnlWelcome.py:235
+#, python-brace-format
+msgid "{} images"
+msgstr ""
+
+#: photofilmstrip/gui/PnlWelcome.py:270
 msgid "Clear list"
 msgstr "பட்டியலை அழி"
 
-#: photofilmstrip/gui/PnlWelcome.py:250
+#: photofilmstrip/gui/PnlWelcome.py:274
 msgid "Removes all entries from this list. The project files are kept."
 msgstr ""
 "பட்டியலிலுள்ள எல்லா உருப்படிகளையும் நீக்கும். திட்டப்பணிக் கோப்புகள் "
@@ -1095,12 +1100,12 @@ msgstr ""
 msgid "Loading project %s"
 msgstr "%s திட்டப்பணி ஏற்றப்படுகிறது"
 
-#: photofilmstrip/gui/WxProjectFile.py:75
+#: photofilmstrip/gui/WxProjectFile.py:76
 #, python-format
 msgid "Saving project %s"
 msgstr "%s திட்டப்பணி சேமிக்கப்படுகிறது"
 
-#: photofilmstrip/gui/WxProjectFile.py:100
+#: photofilmstrip/gui/WxProjectFile.py:104
 #, python-format
 msgid ""
 "Some images does not exist in the folder '%s' anymore. If the files has "
@@ -1110,58 +1115,58 @@ msgstr ""
 "நகர்த்தப்பட்டிருந்தால் புதிய இருப்பிடத்தை தேர்ந்தெடுக்கவும். புதிய "
 "அடைவின் பாதையை தேரந்தெடுக்க விரும்புகிறீர்களா?"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:64
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:82
 msgid "Info"
 msgstr "தகவல்"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:73
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:102
 msgid "Elapsed time"
 msgstr "கடந்த நேரம்"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:85
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:132
 msgid "Remaining time"
 msgstr "மீதமுள்ள நேரம்"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:203
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:272
 msgid "Unknown"
 msgstr "தெரியாதது"
 
-#: photofilmstrip/lib/jobimpl/PnlJobManager.py:50
+#: photofilmstrip/lib/jobimpl/PnlJobManager.py:65
 msgid "&Clear list"
 msgstr "பட்டியலை &அழி"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:130
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:182
 msgid "Abort"
 msgstr "கைவிடு"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:136
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:190
 msgid "Remove from list"
 msgstr "பட்டியலிலிருந்து நீக்கு"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:226
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:283
 msgid "Abort selected process?"
 msgstr "தேர்ந்தெடுத்த செயல்முறையைக் கைவிட வேண்டுமா?"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:29
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:25
+#: photofilmstrip/lib/jobimpl/VisualJob.py:33
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:22
 msgid "Waiting..."
 msgstr "காத்திருக்கிறது..."
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:68
-#: photofilmstrip/lib/jobimpl/VisualJob.py:85
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:60
+#: photofilmstrip/lib/jobimpl/VisualJob.py:73
+#: photofilmstrip/lib/jobimpl/VisualJob.py:90
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:59
 msgid "Aborted"
 msgstr "நிறுத்தப்பட்டது"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:70
+#: photofilmstrip/lib/jobimpl/VisualJob.py:75
 msgid "Done"
 msgstr "முடிந்தது"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:79
+#: photofilmstrip/lib/jobimpl/VisualJob.py:84
 msgid "Aborting..."
 msgstr "நிறுத்துகிறது..."
 
-#: photofilmstrip/ux/gnome.py:62 photofilmstrip/ux/uwp.py:66
+#: photofilmstrip/ux/gnome.py:65 photofilmstrip/ux/uwp.py:67
 msgid "Slideshow created!"
 msgstr "படக்காட்சி உருவாக்கப்பட்டது!"
 

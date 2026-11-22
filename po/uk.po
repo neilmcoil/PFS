@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  photofilmstrip\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-11-09 22:13+0100\n"
+"POT-Creation-Date: 2026-11-22 15:30+0100\n"
 "PO-Revision-Date: 2026-11-09 21:41+0100\n"
 "Last-Translator: Jens Göpfert <mail@jensgoepfert.de>\n"
 "Language: uk\n"
@@ -20,56 +20,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: photofilmstrip/action/ActionAutoPath.py:23
-#: photofilmstrip/gui/PnlPfsProject.py:117
+#: photofilmstrip/action/ActionAutoPath.py:20
+#: photofilmstrip/gui/PnlPfsProject.py:115
 msgid "Random motion"
 msgstr "Випадковий рух"
 
-#: photofilmstrip/action/ActionCenterPath.py:21
+#: photofilmstrip/action/ActionCenterPath.py:18
 msgid "Centralize motion"
 msgstr "Центрувати рух"
 
-#: photofilmstrip/action/ActionI18N.py:24
-#: photofilmstrip/gui/ActionManager.py:175
+#: photofilmstrip/action/ActionI18N.py:20
+#: photofilmstrip/gui/ActionManager.py:219
 msgid "Language"
 msgstr "Мова"
 
-#: photofilmstrip/action/ActionOpenFolder.py:20
+#: photofilmstrip/action/ActionOpenFolder.py:18
 #: photofilmstrip/gui/PnlRenderJobVisual.py:29
 msgid "Open folder"
 msgstr "Відкрити теку"
 
-#: photofilmstrip/action/ActionPlayVideo.py:20
-#: photofilmstrip/gui/PnlRenderJobVisual.py:23 photofilmstrip/ux/gnome.py:46
-#: photofilmstrip/ux/gnome.py:49
+#: photofilmstrip/action/ActionPlayVideo.py:18
+#: photofilmstrip/gui/PnlRenderJobVisual.py:21 photofilmstrip/ux/gnome.py:46
+#: photofilmstrip/ux/gnome.py:52
 msgid "Play video"
 msgstr "Відтворити відео"
 
-#: photofilmstrip/action/ActionRender.py:38
+#: photofilmstrip/action/ActionRender.py:36
 msgid "Start"
 msgstr "Почати"
 
-#: photofilmstrip/action/ActionRender.py:84
+#: photofilmstrip/action/ActionRender.py:83
 msgid "The following audio files are invalid or missing:"
 msgstr "Наведені нижче звукові файли недійсні або відсутні:"
 
-#: photofilmstrip/cli/Main.py:46 photofilmstrip/cli/Main.py:202
+#: photofilmstrip/cli/Main.py:45 photofilmstrip/cli/Main.py:239
 msgid "all done"
 msgstr "завершено"
 
-#: photofilmstrip/cli/Main.py:64
+#: photofilmstrip/cli/Main.py:63
 msgid "processing project"
 msgstr "обробка проекту"
 
-#: photofilmstrip/cli/Main.py:65
+#: photofilmstrip/cli/Main.py:64
 msgid "using renderer"
 msgstr "з використанням обробника"
 
-#: photofilmstrip/cli/Main.py:66
+#: photofilmstrip/cli/Main.py:65
 msgid "output format"
 msgstr "формат виводу"
 
-#: photofilmstrip/cli/Main.py:68
+#: photofilmstrip/cli/Main.py:67
 msgid "framerate"
 msgstr "частота кадрів"
 
@@ -77,19 +77,19 @@ msgstr "частота кадрів"
 msgid "specifies the project file"
 msgstr "вказує файл проекту"
 
-#: photofilmstrip/cli/Main.py:102
+#: photofilmstrip/cli/Main.py:105
 msgid "The path where to save the output files. Use - for stdout."
 msgstr "Шлях для збереження вихідних файлів. Використайте - для stdout."
 
-#: photofilmstrip/cli/Main.py:104 photofilmstrip/cli/Main.py:128
+#: photofilmstrip/cli/Main.py:114 photofilmstrip/cli/Main.py:162
 msgid "Option videonorm is deprecated, use an appropriate profile!"
 msgstr "Параметр videonorm застарів, використовуйте відповідний профіль!"
 
-#: photofilmstrip/cli/Main.py:106
+#: photofilmstrip/cli/Main.py:129
 msgid "enable draft mode"
 msgstr "увімкнути чернетковий режим"
 
-#: photofilmstrip/cli/Main.py:106 photofilmstrip/gui/DlgRender.py:168
+#: photofilmstrip/cli/Main.py:131 photofilmstrip/gui/DlgRender.py:242
 msgid ""
 "Activate this option to generate a preview of your PhotoFilmStrip. The "
 "rendering process will speed up dramatically, but results in lower "
@@ -98,142 +98,142 @@ msgstr ""
 "Виберіть цей параметр, щоб створити попередній перегляд фільму. Обробка "
 "значно прискориться, але знизиться якість."
 
-#: photofilmstrip/cli/Main.py:119
+#: photofilmstrip/cli/Main.py:153
 #, python-format
 msgid "project file does not exist: %s"
 msgstr "файла проекту %s не існує."
 
-#: photofilmstrip/cli/Main.py:123
+#: photofilmstrip/cli/Main.py:157
 msgid "no project file specified!"
 msgstr "не вказаний файл проекту!"
 
-#: photofilmstrip/cli/Main.py:133
+#: photofilmstrip/cli/Main.py:167
 #, python-format
 msgid "invalid format specified: %s"
 msgstr "вказано неправильний формат: %s"
 
-#: photofilmstrip/cli/Main.py:139
+#: photofilmstrip/cli/Main.py:173
 #, python-format
 msgid "invalid profile specified: %s"
 msgstr "вказано неправильний профіль: %s"
 
-#: photofilmstrip/cli/Main.py:145
+#: photofilmstrip/cli/Main.py:179
 msgid "cannot load project"
 msgstr "неможливо завантажити проєкт"
 
-#: photofilmstrip/cli/Main.py:158
+#: photofilmstrip/cli/Main.py:192
 #, python-format
 msgid "cannot create output path: %s"
 msgstr "неможливо створити вихідний шлях %s"
 
-#: photofilmstrip/cli/Main.py:168
+#: photofilmstrip/cli/Main.py:203
 #, python-format
 msgid "The selected profile '%s' is not available in portrait mode!"
 msgstr "Вибраний профіль '%s' недоступний у портретному режимі!"
 
-#: photofilmstrip/cli/Main.py:175 photofilmstrip/gui/DlgConfigureAudio.py:291
-#: photofilmstrip/gui/DlgConfigureAudio.py:313
+#: photofilmstrip/cli/Main.py:212 photofilmstrip/gui/DlgConfigureAudio.py:343
+#: photofilmstrip/gui/DlgConfigureAudio.py:366
 #, python-format
 msgid "Audio file '%s' does not exist!"
 msgstr "Звукового файла '%s' не існує!"
 
-#: photofilmstrip/cli/Main.py:196
+#: photofilmstrip/cli/Main.py:233
 msgid "...aborted!"
 msgstr "...припинено!"
 
-#: photofilmstrip/core/BaseRenderer.py:50
+#: photofilmstrip/core/BaseRenderer.py:47
 #, python-format
 msgid "Unknown property: %s"
 msgstr "Невідома властивість: %s"
 
-#: photofilmstrip/core/BaseRenderer.py:58
+#: photofilmstrip/core/BaseRenderer.py:55
 msgid "<default>"
 msgstr "<типово>"
 
-#: photofilmstrip/core/BaseRenderer.py:73
+#: photofilmstrip/core/BaseRenderer.py:70
 msgid "no"
 msgstr "ні"
 
-#: photofilmstrip/core/Media.py:119
+#: photofilmstrip/core/Media.py:118
 msgid "Auto detect"
 msgstr "Визначати автоматично"
 
-#: photofilmstrip/core/Media.py:120
+#: photofilmstrip/core/Media.py:119
 msgid "Rotate left"
 msgstr "Повернути ліворуч"
 
-#: photofilmstrip/core/Media.py:121
+#: photofilmstrip/core/Media.py:120
 msgid "Rotate right"
 msgstr "Повернути праворуч"
 
-#: photofilmstrip/core/Media.py:122
+#: photofilmstrip/core/Media.py:121
 msgid "Upside down"
 msgstr "Догори дриґом"
 
-#: photofilmstrip/core/Media.py:147
+#: photofilmstrip/core/Media.py:145
 msgid "Muted"
 msgstr "Звук вимкнено"
 
-#: photofilmstrip/core/Media.py:148
+#: photofilmstrip/core/Media.py:146
 msgid "Silent"
 msgstr "Тихо"
 
-#: photofilmstrip/core/Media.py:149
+#: photofilmstrip/core/Media.py:147
 msgid "Medium"
 msgstr "Помірно"
 
-#: photofilmstrip/core/Media.py:150
+#: photofilmstrip/core/Media.py:148
 msgid "Loud"
 msgstr "Гучно"
 
-#: photofilmstrip/core/Media.py:151
+#: photofilmstrip/core/Media.py:149
 msgid "Full"
 msgstr "Максимально"
 
-#: photofilmstrip/core/ProjectFile.py:221
+#: photofilmstrip/core/ProjectFile.py:239
 #, python-format
 msgid "Saving '%s' ..."
 msgstr "Збереження '%s' ..."
 
-#: photofilmstrip/core/ProjectFile.py:279
+#: photofilmstrip/core/ProjectFile.py:299
 #, python-format
 msgid "Loading '%s' ..."
 msgstr "Завантаження '%s' ..."
 
-#: photofilmstrip/core/RenderEngine.py:123
-#: photofilmstrip/core/RenderEngine.py:218
+#: photofilmstrip/core/RenderEngine.py:121
+#: photofilmstrip/core/RenderEngine.py:227
 #, python-format
 msgid "processing transition %d/%d"
 msgstr "обробка переміщення %d/%d"
 
-#: photofilmstrip/core/RenderEngine.py:133
-#: photofilmstrip/core/RenderEngine.py:227
+#: photofilmstrip/core/RenderEngine.py:135
+#: photofilmstrip/core/RenderEngine.py:242
 #, python-format
 msgid "processing image %d/%d"
 msgstr "обробка зображення %d/%d"
 
-#: photofilmstrip/core/RenderEngine.py:155
+#: photofilmstrip/core/RenderEngine.py:157
 msgid "processing loop transition"
 msgstr "обробка переходу для зациклення"
 
-#: photofilmstrip/core/StoryEngine.py:68
+#: photofilmstrip/core/StoryEngine.py:64
 msgid "Prepare rendering..."
 msgstr "Підготовка до створення відео..."
 
-#: photofilmstrip/core/StoryEngine.py:86 photofilmstrip/gui/FrmMain.py:163
+#: photofilmstrip/core/StoryEngine.py:82 photofilmstrip/gui/FrmMain.py:179
 msgid "Rendering in progress..."
 msgstr "Триває створення відео..."
 
-#: photofilmstrip/core/tasks.py:48
+#: photofilmstrip/core/tasks.py:44
 msgid "generating subtitle"
 msgstr "створення субтитрів"
 
-#: photofilmstrip/core/renderer/CairoRenderer.py:35
-#: photofilmstrip/gui/PnlStory.py:314
+#: photofilmstrip/core/renderer/CairoRenderer.py:34
+#: photofilmstrip/gui/PnlStory.py:350
 msgid "Preview"
 msgstr "Попередній перегляд"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:55
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:50
 msgid "GStreamer (python-gst-1.0) required!"
 msgstr "Потрібен GStreamer (python-gst-1.0)!"
 
@@ -241,136 +241,136 @@ msgstr "Потрібен GStreamer (python-gst-1.0)!"
 msgid "Bitrate must be a number!"
 msgstr "Швидкість потоку має бути числом!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:565
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:648
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:718
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:818
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:867
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:919
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:601
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:687
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:759
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:858
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:906
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:957
 msgid "libav (gstreamer1.0-libav) required!"
 msgstr "Потрібен libav (gstreamer1.0-libav)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:569
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:652
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:605
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:691
 msgid "x264-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "Потрібен кодек x264 (gstreamer1.0-plugins-ugly)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:573
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:726
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:609
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:767
 msgid "MKV-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "Потрібен мультиплексор MKV (gstreamer1.0-plugins-good)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:656
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:695
 msgid "MP4-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "Потрібен мультиплексор MP4 (gstreamer1.0-plugins-good)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:722
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:763
 msgid "x265-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "Потрібен кодек x265 (gstreamer1.0-plugins-ugly)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:764
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:804
 msgid "Theora-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Потрібен кодек Theora (gstreamer1.0-plugins-base)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:768
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:808
 msgid "Vorbis-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Потрібен кодек Vorbis (gstreamer1.0-plugins-base)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:772
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:812
 msgid "OGV-Muxer (gstreamer1.0-plugins-base) required!"
 msgstr "Потрібен мультиплексор OGV (gstreamer1.0-plugins-base)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:814
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:863
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:915
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:854
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:902
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:953
 msgid "MPEG-1/2-Codec (gstreamer1.0-libav) required!"
 msgstr "Потрібен кодек MPEG-1/2 (gstreamer1.0-libav)!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:822
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:871
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:923
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:862
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:910
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:961
 msgid "MPEG-Muxer (gstreamer1.0-plugins-bad) required!"
 msgstr "Потрібен мультиплексор MPEG (gstreamer1.0-plugins-bad)!"
 
-#: photofilmstrip/core/renderer/SingleFileRenderer.py:21
+#: photofilmstrip/core/renderer/SingleFileRenderer.py:19
 msgid "Single pictures"
 msgstr "Окремі зображення"
 
-#: photofilmstrip/gui/ActionManager.py:64
-#: photofilmstrip/gui/ActionManager.py:195
+#: photofilmstrip/gui/ActionManager.py:69
+#: photofilmstrip/gui/ActionManager.py:242
 msgid "&File"
 msgstr "&Файл"
 
-#: photofilmstrip/gui/ActionManager.py:65
-#: photofilmstrip/gui/ActionManager.py:196
+#: photofilmstrip/gui/ActionManager.py:70
+#: photofilmstrip/gui/ActionManager.py:243
 msgid "&Edit"
 msgstr "З&міни"
 
-#: photofilmstrip/gui/ActionManager.py:66
-#: photofilmstrip/gui/ActionManager.py:158 photofilmstrip/gui/DlgRender.py:142
-#: photofilmstrip/gui/DlgRendererProps.py:88
+#: photofilmstrip/gui/ActionManager.py:71
+#: photofilmstrip/gui/ActionManager.py:198 photofilmstrip/gui/DlgRender.py:196
+#: photofilmstrip/gui/DlgRendererProps.py:117
 msgid "&Help"
 msgstr "До&помога"
 
-#: photofilmstrip/gui/ActionManager.py:80
+#: photofilmstrip/gui/ActionManager.py:87
 msgid "New Slideshow"
 msgstr "Нове слайд-шоу"
 
-#: photofilmstrip/gui/ActionManager.py:85
+#: photofilmstrip/gui/ActionManager.py:95
 msgid "Open"
 msgstr "Відкрити"
 
-#: photofilmstrip/gui/ActionManager.py:91
+#: photofilmstrip/gui/ActionManager.py:104
 msgid "Save"
 msgstr "Зберегти"
 
-#: photofilmstrip/gui/ActionManager.py:101
+#: photofilmstrip/gui/ActionManager.py:118
 msgid "Show job queue"
 msgstr "Показати чергу завдань"
 
-#: photofilmstrip/gui/ActionManager.py:110
-#: photofilmstrip/gui/PnlSlideshow.py:26
+#: photofilmstrip/gui/ActionManager.py:131
+#: photofilmstrip/gui/PnlSlideshow.py:29
 msgid "Slideshow"
 msgstr "Слайд-шоу"
 
-#: photofilmstrip/gui/ActionManager.py:112
-#: photofilmstrip/gui/PnlTimelapse.py:20
+#: photofilmstrip/gui/ActionManager.py:137
+#: photofilmstrip/gui/PnlTimelapse.py:21
 msgid "Timelapse"
 msgstr "Таймлапс"
 
-#: photofilmstrip/gui/ActionManager.py:115
+#: photofilmstrip/gui/ActionManager.py:141
 msgid "Story"
 msgstr "Історія"
 
-#: photofilmstrip/gui/ActionManager.py:120
+#: photofilmstrip/gui/ActionManager.py:146
 msgid "New"
 msgstr "Новий"
 
-#: photofilmstrip/gui/ActionManager.py:122
+#: photofilmstrip/gui/ActionManager.py:150
 msgid "&Open"
 msgstr "&Відкрити"
 
-#: photofilmstrip/gui/ActionManager.py:127
+#: photofilmstrip/gui/ActionManager.py:158
 msgid "&Save"
 msgstr "&Зберегти"
 
-#: photofilmstrip/gui/ActionManager.py:140
+#: photofilmstrip/gui/ActionManager.py:174
 msgid "&Close"
 msgstr "&Закрити"
 
-#: photofilmstrip/gui/ActionManager.py:145
+#: photofilmstrip/gui/ActionManager.py:182
 msgid "E&xit"
 msgstr "В&ихід"
 
-#: photofilmstrip/gui/ActionManager.py:178
+#: photofilmstrip/gui/ActionManager.py:224
 msgid "&About"
 msgstr "&Про..."
 
-#: photofilmstrip/gui/DlgBugReport.py:54
+#: photofilmstrip/gui/DlgBugReport.py:51
 msgid "An unexpected error occured"
 msgstr "Виникла несподівана помилка"
 
-#: photofilmstrip/gui/DlgBugReport.py:57
+#: photofilmstrip/gui/DlgBugReport.py:56
 #, python-format
 msgid ""
 "An unexpected error occured. Do you want to send this bug report to the "
@@ -379,87 +379,87 @@ msgstr ""
 "Трапилась помилка. Чи бажаєте ви надіслати звіт про помилку розробникам "
 "%s?"
 
-#: photofilmstrip/gui/DlgBugReport.py:112
+#: photofilmstrip/gui/DlgBugReport.py:121
 msgid "Bug-Report send. Thank you for your support."
 msgstr "Повідомлення про помилку надіслане. Дякуємо за підтримку."
 
-#: photofilmstrip/gui/DlgBugReport.py:113 photofilmstrip/gui/FrmMain.py:316
+#: photofilmstrip/gui/DlgBugReport.py:122 photofilmstrip/gui/FrmMain.py:341
 msgid "Information"
 msgstr "Інформація"
 
-#: photofilmstrip/gui/DlgBugReport.py:119
+#: photofilmstrip/gui/DlgBugReport.py:130
 msgid "Sorry, this function is temporary not available.."
 msgstr "Вибачте, ця функція тимчасово недоступна."
 
-#: photofilmstrip/gui/DlgBugReport.py:120
-#: photofilmstrip/gui/DlgConfigureAudio.py:292
-#: photofilmstrip/gui/DlgConfigureAudio.py:304
-#: photofilmstrip/gui/DlgConfigureAudio.py:314
-#: photofilmstrip/gui/DlgNewProject.py:180
-#: photofilmstrip/gui/DlgNewProject.py:191
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:209
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:217
-#: photofilmstrip/gui/FrmMain.py:415 photofilmstrip/gui/PnlPfsProject.py:478
-#: photofilmstrip/gui/PnlTimelapse.py:115
+#: photofilmstrip/gui/DlgBugReport.py:131
+#: photofilmstrip/gui/DlgConfigureAudio.py:344
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
+#: photofilmstrip/gui/DlgConfigureAudio.py:367
+#: photofilmstrip/gui/DlgNewProject.py:197
+#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:214
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:226
+#: photofilmstrip/gui/FrmMain.py:451 photofilmstrip/gui/PnlPfsProject.py:622
+#: photofilmstrip/gui/PnlTimelapse.py:130
 msgid "Error"
 msgstr "Помилка"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:61
+#: photofilmstrip/gui/DlgConfigureAudio.py:72
 msgid "Configure your audio files that are used as a background music."
 msgstr "Налаштуйте звукові файли, які використовуються як фонова музика."
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:98
+#: photofilmstrip/gui/DlgConfigureAudio.py:135
 msgid "Set the duration of your slideshow to fit your audio files"
 msgstr "Узгодити тривалість слайд-шоу з тривалістю звукових файлів"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:100
-#: photofilmstrip/gui/DlgNewProject.py:89
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:51
-#: photofilmstrip/gui/DlgPositionInput.py:244
-#: photofilmstrip/gui/DlgRender.py:148
-#: photofilmstrip/gui/DlgRendererProps.py:94
-#: photofilmstrip/gui/DlgSlideshowProperties.py:77
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:97
+#: photofilmstrip/gui/DlgConfigureAudio.py:139
+#: photofilmstrip/gui/DlgNewProject.py:94
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:56
+#: photofilmstrip/gui/DlgPositionInput.py:381
+#: photofilmstrip/gui/DlgRender.py:207
+#: photofilmstrip/gui/DlgRendererProps.py:128
+#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:162
 msgid "&Cancel"
 msgstr "&Скасувати"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:105
-#: photofilmstrip/gui/DlgNewProject.py:91
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
-#: photofilmstrip/gui/DlgPositionInput.py:250
-#: photofilmstrip/gui/DlgRendererProps.py:99
-#: photofilmstrip/gui/DlgSlideshowProperties.py:79
+#: photofilmstrip/gui/DlgConfigureAudio.py:143
+#: photofilmstrip/gui/DlgNewProject.py:96
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:57
+#: photofilmstrip/gui/DlgPositionInput.py:392
+#: photofilmstrip/gui/DlgRendererProps.py:141
+#: photofilmstrip/gui/DlgSlideshowProperties.py:89
 msgid "&Ok"
 msgstr "&Гаразд"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:112
-#: photofilmstrip/gui/DlgConfigureAudio.py:117
-#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
-#: photofilmstrip/gui/PnlTimelapse.py:35 photofilmstrip/gui/PnlTimelapse.py:36
+#: photofilmstrip/gui/DlgConfigureAudio.py:152
+#: photofilmstrip/gui/DlgConfigureAudio.py:158
+#: photofilmstrip/gui/PnlSlideshow.py:59 photofilmstrip/gui/PnlSlideshow.py:60
+#: photofilmstrip/gui/PnlTimelapse.py:41 photofilmstrip/gui/PnlTimelapse.py:42
 msgid "Configure music"
 msgstr "Налаштувати музику"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:126
+#: photofilmstrip/gui/DlgConfigureAudio.py:168
 msgid "Select an entry"
 msgstr "Вибрати елемент"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:127
+#: photofilmstrip/gui/DlgConfigureAudio.py:171
 msgid "Browse for audio files"
 msgstr "Знайти звукові файли"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:185
+#: photofilmstrip/gui/DlgConfigureAudio.py:234
 msgid "Select music"
 msgstr "Вибрати музику"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:187
+#: photofilmstrip/gui/DlgConfigureAudio.py:237
 msgid "Audio files"
 msgstr "Звукові файли"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:303
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
 msgid "Audio file not supported!"
 msgstr "Звуковий файл не підтримується!"
 
-#: photofilmstrip/gui/DlgNewProject.py:64
+#: photofilmstrip/gui/DlgNewProject.py:65
 msgid "Project name:"
 msgstr "Назва проекту:"
 
@@ -467,59 +467,59 @@ msgstr "Назва проекту:"
 msgid "Folder:"
 msgstr "Тека:"
 
-#: photofilmstrip/gui/DlgNewProject.py:81
+#: photofilmstrip/gui/DlgNewProject.py:83
 msgid "Aspect ratio:"
 msgstr "Співвідношення розмірів:"
 
-#: photofilmstrip/gui/DlgNewProject.py:85
+#: photofilmstrip/gui/DlgNewProject.py:88
 msgid "Portrait mode"
 msgstr "Портретний режим"
 
-#: photofilmstrip/gui/DlgNewProject.py:121
+#: photofilmstrip/gui/DlgNewProject.py:129
 msgid "Unnamed project"
 msgstr "Проєкт без назви"
 
-#: photofilmstrip/gui/DlgNewProject.py:125
+#: photofilmstrip/gui/DlgNewProject.py:133
 msgid "My PhotoFilmStrips"
 msgstr "Мої фільми"
 
-#: photofilmstrip/gui/DlgNewProject.py:150
+#: photofilmstrip/gui/DlgNewProject.py:158
 msgid "Browse for folder"
 msgstr "Вибрати теку"
 
-#: photofilmstrip/gui/DlgNewProject.py:169
+#: photofilmstrip/gui/DlgNewProject.py:178
 #, python-format
 msgid "Folder does not exists! Do you want %s to create it?"
 msgstr "Тека не існує! Чи бажаєте, щоб %s створив її?"
 
-#: photofilmstrip/gui/DlgNewProject.py:170
-#: photofilmstrip/gui/PnlEditorPage.py:29
-#: photofilmstrip/gui/PnlEditorPage.py:49
-#: photofilmstrip/gui/PnlEditorPage.py:88
-#: photofilmstrip/gui/WxProjectFile.py:101
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:227
+#: photofilmstrip/gui/DlgNewProject.py:180
+#: photofilmstrip/gui/PnlEditorPage.py:34
+#: photofilmstrip/gui/PnlEditorPage.py:56
+#: photofilmstrip/gui/PnlEditorPage.py:101
+#: photofilmstrip/gui/WxProjectFile.py:107
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:284
 msgid "Question"
 msgstr "Запитання"
 
-#: photofilmstrip/gui/DlgNewProject.py:179
+#: photofilmstrip/gui/DlgNewProject.py:196
 #, python-format
 msgid "Cannot create folder: %s"
 msgstr "Не вдається створити теку: %s"
 
-#: photofilmstrip/gui/DlgNewProject.py:190
+#: photofilmstrip/gui/DlgNewProject.py:209
 msgid "Cannot write into folder!"
 msgstr "Не вдається записати до теки!"
 
-#: photofilmstrip/gui/DlgNewProject.py:204
+#: photofilmstrip/gui/DlgNewProject.py:224
 msgid "The project name must be filled."
 msgstr "Слід вказати назву проекту."
 
-#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgNewProject.py:236
 msgid "The project name contains invalid characters."
 msgstr "Назва проекту містить недопустимі символи."
 
 #: photofilmstrip/gui/DlgPicDurationByAudio.py:24
-#: photofilmstrip/gui/PnlSlideshow.py:55 photofilmstrip/gui/PnlSlideshow.py:56
+#: photofilmstrip/gui/PnlSlideshow.py:69 photofilmstrip/gui/PnlSlideshow.py:70
 msgid "Adjust picture durations"
 msgstr "Налаштувати тривалість показу зображень"
 
@@ -527,7 +527,7 @@ msgstr "Налаштувати тривалість показу зображе�
 msgid "Adjust picture durations to audio file"
 msgstr "Налаштувати тривалість показу зображень відповідно до звукового файлу"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:31
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:34
 msgid ""
 "Find your picture duration by playing the audio file of your project and\n"
 "pressing the hit button to apply the current playing time."
@@ -535,28 +535,28 @@ msgstr ""
 "Визначте тривалість показу зображень, відтворюючи звуковий файл проєкту\n"
 "і натискаючи кнопку «Позначити», щоб застосувати поточний час відтворення."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:44
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:154
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:49
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:158
 msgid "Play"
 msgstr "Відтворити"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:47
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
 msgid "Hit"
 msgstr "Позначити"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:101
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:105
 msgid "Stop"
 msgstr "Зупинити"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:180
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:184
 msgid "Playing time"
 msgstr "Час відтворення"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:208
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:213
 msgid "Your project does not have an audio file configured."
 msgstr "У вашому проєкті не налаштовано звуковий файл."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:216
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:224
 msgid ""
 "Your project uses more than one audio file. Currently the durations can "
 "be adjusted only for one audio file."
@@ -564,89 +564,89 @@ msgstr ""
 "У вашому проєкті використовується кілька звукових файлів. Наразі "
 "тривалість можна налаштувати лише для одного звукового файлу."
 
-#: photofilmstrip/gui/DlgPositionInput.py:146
+#: photofilmstrip/gui/DlgPositionInput.py:156
 msgid "Motion positions"
 msgstr "Позиції руху"
 
-#: photofilmstrip/gui/DlgPositionInput.py:153
+#: photofilmstrip/gui/DlgPositionInput.py:170
 msgid "Start position"
 msgstr "Початок"
 
-#: photofilmstrip/gui/DlgPositionInput.py:161
-#: photofilmstrip/gui/DlgPositionInput.py:205
+#: photofilmstrip/gui/DlgPositionInput.py:189
+#: photofilmstrip/gui/DlgPositionInput.py:288
 msgid "Location:"
 msgstr "Розташування:"
 
-#: photofilmstrip/gui/DlgPositionInput.py:179
-#: photofilmstrip/gui/DlgPositionInput.py:221
+#: photofilmstrip/gui/DlgPositionInput.py:229
+#: photofilmstrip/gui/DlgPositionInput.py:328
 msgid "Size:"
 msgstr "Розмір:"
 
-#: photofilmstrip/gui/DlgPositionInput.py:197
+#: photofilmstrip/gui/DlgPositionInput.py:269
 msgid "End position"
 msgstr "Кінець"
 
-#: photofilmstrip/gui/DlgPositionInput.py:239
+#: photofilmstrip/gui/DlgPositionInput.py:368
 msgid "Reset"
 msgstr "Скинути"
 
-#: photofilmstrip/gui/DlgPositionInput.py:258
+#: photofilmstrip/gui/DlgPositionInput.py:405
 msgid "Adjust motion positions directly"
 msgstr "Налаштуйте рух безпосередньо"
 
-#: photofilmstrip/gui/DlgRender.py:97
+#: photofilmstrip/gui/DlgRender.py:101
 msgid "Render project"
 msgstr "Створити відео з проєкту"
 
-#: photofilmstrip/gui/DlgRender.py:108
+#: photofilmstrip/gui/DlgRender.py:124
 msgid "Format:"
 msgstr "Формат:"
 
-#: photofilmstrip/gui/DlgRender.py:123
+#: photofilmstrip/gui/DlgRender.py:155
 msgid "Properties"
 msgstr "Параметри"
 
-#: photofilmstrip/gui/DlgRender.py:128
+#: photofilmstrip/gui/DlgRender.py:164
 msgid "Profile:"
 msgstr "Профіль:"
 
-#: photofilmstrip/gui/DlgRender.py:137
+#: photofilmstrip/gui/DlgRender.py:185
 msgid "Draft"
 msgstr "Чернетка"
 
-#: photofilmstrip/gui/DlgRender.py:153
+#: photofilmstrip/gui/DlgRender.py:220
 msgid "&Start"
 msgstr "&Почати"
 
-#: photofilmstrip/gui/DlgRender.py:165
+#: photofilmstrip/gui/DlgRender.py:237
 msgid "Configure output and start render process"
 msgstr "Налаштувати вихід і розпочати обробку"
 
-#: photofilmstrip/gui/DlgRendererProps.py:52
+#: photofilmstrip/gui/DlgRendererProps.py:55
 msgid "Property"
 msgstr "Параметр"
 
-#: photofilmstrip/gui/DlgRendererProps.py:54
+#: photofilmstrip/gui/DlgRendererProps.py:61
 msgid "Value"
 msgstr "Значення"
 
-#: photofilmstrip/gui/DlgRendererProps.py:73
+#: photofilmstrip/gui/DlgRendererProps.py:86
 msgid "Output properties"
 msgstr "Параметри виведення"
 
-#: photofilmstrip/gui/DlgRendererProps.py:115
+#: photofilmstrip/gui/DlgRendererProps.py:167
 msgid "Edit extended output properties"
 msgstr "Змінити розширені параметри виведення"
 
-#: photofilmstrip/gui/DlgRendererProps.py:149
+#: photofilmstrip/gui/DlgRendererProps.py:205
 msgid "Edit property"
 msgstr "Змінити параметр"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:51
+#: photofilmstrip/gui/DlgSlideshowProperties.py:50
 msgid "Total length:"
 msgstr "Загальна тривалість:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:53
+#: photofilmstrip/gui/DlgSlideshowProperties.py:55
 msgid ""
 "Overrides the duration of single pictures and gives the project this "
 "total length."
@@ -654,65 +654,65 @@ msgstr ""
 "Скасовує значення тривалості окремих зображень і задає загальну "
 "тривалість проекту."
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:57
+#: photofilmstrip/gui/DlgSlideshowProperties.py:60
 msgid "User defined:"
 msgstr "Вказати:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:68
+#: photofilmstrip/gui/DlgSlideshowProperties.py:77
 msgid "Fit to audio files"
 msgstr "Узгодити зі звуковими файлами"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:72
+#: photofilmstrip/gui/DlgSlideshowProperties.py:81
 msgid "Create seamless loop"
 msgstr "Створити безшовний цикл"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:73
+#: photofilmstrip/gui/DlgSlideshowProperties.py:82
 msgid "Last image transitions back to first image"
 msgstr "Останнє зображення плавно переходить назад до першого"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/gui/DlgSlideshowProperties.py:99
 msgid "Slideshow properties"
 msgstr "Властивості слайд-шоу"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:91
+#: photofilmstrip/gui/DlgSlideshowProperties.py:104
 msgid "Configure slideshow properties"
 msgstr "Налаштувати властивості слайд-шоу"
 
-#: photofilmstrip/gui/FrmMain.py:82
+#: photofilmstrip/gui/FrmMain.py:87
 msgid "Welcome"
 msgstr "Вітаємо"
 
-#: photofilmstrip/gui/FrmMain.py:84
+#: photofilmstrip/gui/FrmMain.py:92
 msgid "Job queue"
 msgstr "Черга завдань"
 
-#: photofilmstrip/gui/FrmMain.py:256 photofilmstrip/gui/PnlWelcome.py:59
+#: photofilmstrip/gui/FrmMain.py:274 photofilmstrip/gui/PnlWelcome.py:60
 msgid "Create new slideshow"
 msgstr "Створити нове слайд-шоу"
 
-#: photofilmstrip/gui/FrmMain.py:263
+#: photofilmstrip/gui/FrmMain.py:281
 msgid "Create new timelapse"
 msgstr "Створити новий таймлапс"
 
-#: photofilmstrip/gui/FrmMain.py:271
+#: photofilmstrip/gui/FrmMain.py:289
 msgid "New Story"
 msgstr "Нова історія"
 
-#: photofilmstrip/gui/FrmMain.py:275
+#: photofilmstrip/gui/FrmMain.py:295
 #, python-format
 msgid "Select %s-Project"
 msgstr "Вибрати проект %s"
 
-#: photofilmstrip/gui/FrmMain.py:277
+#: photofilmstrip/gui/FrmMain.py:300
 msgid "Files"
 msgstr "Файли"
 
-#: photofilmstrip/gui/FrmMain.py:315
+#: photofilmstrip/gui/FrmMain.py:339
 #, python-format
 msgid "You must restart %s for your new language setting to take effect."
 msgstr "Потрібно перезапустити %s щоб активувати нові мовні параметри."
 
-#: photofilmstrip/gui/FrmMain.py:326
+#: photofilmstrip/gui/FrmMain.py:354
 msgid ""
 "PhotoFilmStrip creates movies out of your pictures in just 3 steps. First"
 " select your photos, customize the motion path and render the video. "
@@ -722,20 +722,20 @@ msgstr ""
 "виберіть фотографії, налаштуйте шляхи переміщення і обробіть відео. Є "
 "можливість виводити у форматах VCD, SVCD, DVD аж до FULL-HD."
 
-#: photofilmstrip/gui/FrmMain.py:329
+#: photofilmstrip/gui/FrmMain.py:361
 msgid "online"
 msgstr "онлайн"
 
-#: photofilmstrip/gui/FrmMain.py:413
+#: photofilmstrip/gui/FrmMain.py:449
 #, python-format
 msgid "Invalid %(app)s-Project: %(file)s"
 msgstr "Неправильний %(app)s-Проект: %(file)s"
 
-#: photofilmstrip/gui/PnlAddPics.py:52 photofilmstrip/gui/PnlWelcome.py:31
+#: photofilmstrip/gui/PnlAddPics.py:64 photofilmstrip/gui/PnlWelcome.py:28
 msgid "Welcome to PhotoFilmStrip"
 msgstr "Ласкаво просимо до PhotoFilmStrip"
 
-#: photofilmstrip/gui/PnlAddPics.py:54
+#: photofilmstrip/gui/PnlAddPics.py:67
 msgid ""
 "Drag some pictures onto this text or\n"
 "click the button below\n"
@@ -745,110 +745,110 @@ msgstr ""
 "клацніть кнопку внизу,\n"
 "щоб додати зображення до нового проекту."
 
-#: photofilmstrip/gui/PnlEditPicture.py:142
+#: photofilmstrip/gui/PnlEditPicture.py:154
 msgid "Settings"
 msgstr "Налаштування"
 
-#: photofilmstrip/gui/PnlEditPicture.py:146
+#: photofilmstrip/gui/PnlEditPicture.py:164
 msgid "Rotation:"
 msgstr "Обертання:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:166
+#: photofilmstrip/gui/PnlEditPicture.py:210
 msgid "Effect:"
 msgstr "Ефект:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:180
+#: photofilmstrip/gui/PnlEditPicture.py:242
 msgid "Process"
 msgstr "Обробка"
 
-#: photofilmstrip/gui/PnlEditPicture.py:184
+#: photofilmstrip/gui/PnlEditPicture.py:252
 msgid "Movement:"
 msgstr "Рух:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:196
-#: photofilmstrip/gui/PnlEditPicture.py:212
-#: photofilmstrip/gui/PnlEditPicture.py:359
+#: photofilmstrip/gui/PnlEditPicture.py:281
+#: photofilmstrip/gui/PnlEditPicture.py:320
+#: photofilmstrip/gui/PnlEditPicture.py:491
 msgid "sec"
 msgstr "сек"
 
-#: photofilmstrip/gui/PnlEditPicture.py:200
+#: photofilmstrip/gui/PnlEditPicture.py:291
 msgid "Transition:"
 msgstr "Переміщення:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:220
+#: photofilmstrip/gui/PnlEditPicture.py:339
 msgid "Subtitle"
 msgstr "Субтитри"
 
-#: photofilmstrip/gui/PnlEditPicture.py:240
+#: photofilmstrip/gui/PnlEditPicture.py:371
 msgid "Linear"
 msgstr "Рівномірний"
 
-#: photofilmstrip/gui/PnlEditPicture.py:241
+#: photofilmstrip/gui/PnlEditPicture.py:372
 msgid "Accelerated"
 msgstr "Прискорений"
 
-#: photofilmstrip/gui/PnlEditPicture.py:242
+#: photofilmstrip/gui/PnlEditPicture.py:373
 msgid "Delayed"
 msgstr "Уповільнений"
 
-#: photofilmstrip/gui/PnlEditPicture.py:250
+#: photofilmstrip/gui/PnlEditPicture.py:381
 msgid "No effect"
 msgstr "Без ефекту"
 
-#: photofilmstrip/gui/PnlEditPicture.py:251
+#: photofilmstrip/gui/PnlEditPicture.py:382
 msgid "Black and White"
 msgstr "Чорно-біле"
 
-#: photofilmstrip/gui/PnlEditPicture.py:252
+#: photofilmstrip/gui/PnlEditPicture.py:383
 msgid "Sepia tone"
 msgstr "Сепія"
 
-#: photofilmstrip/gui/PnlEditPicture.py:258
+#: photofilmstrip/gui/PnlEditPicture.py:389
 msgid "None"
 msgstr "Немає"
 
-#: photofilmstrip/gui/PnlEditPicture.py:259
+#: photofilmstrip/gui/PnlEditPicture.py:390
 msgid "Fade"
 msgstr "Згасання"
 
-#: photofilmstrip/gui/PnlEditPicture.py:260
+#: photofilmstrip/gui/PnlEditPicture.py:391
 msgid "Roll"
 msgstr "Прокручування"
 
-#: photofilmstrip/gui/PnlEditPicture.py:354
+#: photofilmstrip/gui/PnlEditPicture.py:484
 msgid "fpp"
 msgstr "к/з"
 
-#: photofilmstrip/gui/PnlEditPicture.py:355
+#: photofilmstrip/gui/PnlEditPicture.py:486
 msgid "frames per picture - the number of frames each picture will be shown"
 msgstr ""
 "кадрів на зображення — кількість кадрів, протягом яких показується кожне "
 "зображення"
 
-#: photofilmstrip/gui/PnlEditorPage.py:26
+#: photofilmstrip/gui/PnlEditorPage.py:31
 #, python-format
 msgid "Could not save the file '%(file)s': %(errMsg)s"
 msgstr "Неможливо записати файл '%(file)s': %(errMsg)s"
 
-#: photofilmstrip/gui/PnlEditorPage.py:45
+#: photofilmstrip/gui/PnlEditorPage.py:51
 msgid "New file"
 msgstr "Новий файл"
 
-#: photofilmstrip/gui/PnlEditorPage.py:48
+#: photofilmstrip/gui/PnlEditorPage.py:55
 #, python-format
 msgid "'%s' has been modified. Save changes?"
 msgstr "'%s' змінено. Зберегти зміни?"
 
-#: photofilmstrip/gui/PnlEditorPage.py:74
+#: photofilmstrip/gui/PnlEditorPage.py:82
 #, python-format
 msgid "Save %s"
 msgstr "Зберегти %s"
 
-#: photofilmstrip/gui/PnlEditorPage.py:77
+#: photofilmstrip/gui/PnlEditorPage.py:87
 msgid "File"
 msgstr "Файл"
 
-#: photofilmstrip/gui/PnlEditorPage.py:87
+#: photofilmstrip/gui/PnlEditorPage.py:100
 #, python-format
 msgid "Overwrite existing file '%s'?"
 msgstr "Переписати наявний файл '%s'?"
@@ -858,113 +858,113 @@ msgstr "Переписати наявний файл '%s'?"
 msgid "Set motion start to end"
 msgstr "Зробити початкове положення кінцевим"
 
-#: photofilmstrip/gui/PnlPfsProject.py:124
 #: photofilmstrip/gui/PnlPfsProject.py:126
+#: photofilmstrip/gui/PnlPfsProject.py:128
 msgid "Set motion end to start"
 msgstr "Зробити кінцеве положення початковим"
 
-#: photofilmstrip/gui/PnlPfsProject.py:128
-#: photofilmstrip/gui/PnlPfsProject.py:130
+#: photofilmstrip/gui/PnlPfsProject.py:132
+#: photofilmstrip/gui/PnlPfsProject.py:134
 msgid "Swap motion"
 msgstr "Поміняти місцями початок і кінець руху"
 
-#: photofilmstrip/gui/PnlPfsProject.py:133
-#: photofilmstrip/gui/PnlPfsProject.py:135
+#: photofilmstrip/gui/PnlPfsProject.py:139
+#: photofilmstrip/gui/PnlPfsProject.py:141
 msgid "Adjust motion manual"
 msgstr "Налаштувати рух вручну"
 
-#: photofilmstrip/gui/PnlPfsProject.py:138
-#: photofilmstrip/gui/PnlPfsProject.py:140
+#: photofilmstrip/gui/PnlPfsProject.py:146
+#: photofilmstrip/gui/PnlPfsProject.py:148
 msgid "Preserve image dimension"
 msgstr "Зберегти розміри зображення"
 
-#: photofilmstrip/gui/PnlPfsProject.py:301
+#: photofilmstrip/gui/PnlPfsProject.py:392
 msgid "&Import Pictures"
 msgstr "&Імпортувати зображення"
 
-#: photofilmstrip/gui/PnlPfsProject.py:306
+#: photofilmstrip/gui/PnlPfsProject.py:400
 msgid "Move picture &left"
 msgstr "Пересунути зображення &ліворуч"
 
-#: photofilmstrip/gui/PnlPfsProject.py:310
+#: photofilmstrip/gui/PnlPfsProject.py:407
 msgid "Move picture &right"
 msgstr "Пересунути зображення п&раворуч"
 
-#: photofilmstrip/gui/PnlPfsProject.py:315
+#: photofilmstrip/gui/PnlPfsProject.py:415
 msgid "R&emove Picture"
 msgstr "В&илучити зображення"
 
-#: photofilmstrip/gui/PnlPfsProject.py:320
+#: photofilmstrip/gui/PnlPfsProject.py:423
 msgid "Rotate &clockwise"
 msgstr "Повернути &за годинниковою стрілкою"
 
-#: photofilmstrip/gui/PnlPfsProject.py:324
+#: photofilmstrip/gui/PnlPfsProject.py:430
 msgid "Rotate counter clock&wise"
 msgstr "Повернути п&роти годинникової стрілки"
 
-#: photofilmstrip/gui/PnlPfsProject.py:329
+#: photofilmstrip/gui/PnlPfsProject.py:438
 msgid "Random &motion"
 msgstr "Випадковий &рух"
 
-#: photofilmstrip/gui/PnlPfsProject.py:333
+#: photofilmstrip/gui/PnlPfsProject.py:445
 msgid "Centralize m&otion"
 msgstr "&Центрувати рух"
 
-#: photofilmstrip/gui/PnlPfsProject.py:393
+#: photofilmstrip/gui/PnlPfsProject.py:532
 msgid "Export slideshow"
 msgstr "Експортувати слайд-шоу"
 
-#: photofilmstrip/gui/PnlPfsProject.py:396
-#: photofilmstrip/gui/PnlPfsProject.py:409
+#: photofilmstrip/gui/PnlPfsProject.py:535
+#: photofilmstrip/gui/PnlPfsProject.py:552
 msgid "Portable slideshow"
 msgstr "Переносне слайд-шоу"
 
-#: photofilmstrip/gui/PnlPfsProject.py:407
+#: photofilmstrip/gui/PnlPfsProject.py:549
 msgid "Import Slideshow"
 msgstr "Імпортувати слайд-шоу"
 
-#: photofilmstrip/gui/PnlPfsProject.py:418
+#: photofilmstrip/gui/PnlPfsProject.py:564
 msgid "Import images"
 msgstr "Імпорт зображень"
 
-#: photofilmstrip/gui/PnlPfsProject.py:420
+#: photofilmstrip/gui/PnlPfsProject.py:567
 msgid "Image files"
 msgstr "Файли зображень"
 
-#: photofilmstrip/gui/PnlPfsProject.py:666
+#: photofilmstrip/gui/PnlPfsProject.py:811
 #, python-format
 msgid "Audio file '%s' does not exist! Continue anyway?"
 msgstr "Звукового файлу '%s' не існує! Все одно продовжити?"
 
-#: photofilmstrip/gui/PnlPfsProject.py:667
+#: photofilmstrip/gui/PnlPfsProject.py:812
 msgid "Warning"
 msgstr "Застереження"
 
-#: photofilmstrip/gui/PnlSlideshow.py:31
+#: photofilmstrip/gui/PnlSlideshow.py:36
 msgid "&Properties"
 msgstr "В&ластивості"
 
-#: photofilmstrip/gui/PnlSlideshow.py:40 photofilmstrip/gui/PnlSlideshow.py:41
-#: photofilmstrip/gui/PnlTimelapse.py:27 photofilmstrip/gui/PnlTimelapse.py:28
+#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
+#: photofilmstrip/gui/PnlTimelapse.py:30 photofilmstrip/gui/PnlTimelapse.py:31
 msgid "Import Pictures"
 msgstr "Імпортувати зображення"
 
-#: photofilmstrip/gui/PnlSlideshow.py:63 photofilmstrip/gui/PnlSlideshow.py:64
-#: photofilmstrip/gui/PnlStory.py:319 photofilmstrip/gui/PnlStory.py:320
-#: photofilmstrip/gui/PnlTimelapse.py:43 photofilmstrip/gui/PnlTimelapse.py:44
+#: photofilmstrip/gui/PnlSlideshow.py:80 photofilmstrip/gui/PnlSlideshow.py:81
+#: photofilmstrip/gui/PnlStory.py:358 photofilmstrip/gui/PnlStory.py:359
+#: photofilmstrip/gui/PnlTimelapse.py:52 photofilmstrip/gui/PnlTimelapse.py:53
 msgid "Render filmstrip"
 msgstr "Обробити фільм"
 
-#: photofilmstrip/gui/PnlSlideshow.py:91 photofilmstrip/gui/PnlTimelapse.py:68
+#: photofilmstrip/gui/PnlSlideshow.py:113 photofilmstrip/gui/PnlTimelapse.py:78
 msgid "Images"
 msgstr "Зображень"
 
-#: photofilmstrip/gui/PnlSlideshow.py:96
+#: photofilmstrip/gui/PnlSlideshow.py:118
 msgid "Duration"
 msgstr "Тривалість"
 
-#: photofilmstrip/gui/PnlStory.py:99 photofilmstrip/gui/PnlStory.py:274
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:98 photofilmstrip/gui/PnlStory.py:279
+#: photofilmstrip/gui/PnlStory.py:310
 msgid "Add media"
 msgstr "Додати медіа"
 
@@ -972,77 +972,77 @@ msgstr "Додати медіа"
 msgid "Media files"
 msgstr "Медіафайли"
 
-#: photofilmstrip/gui/PnlStory.py:177
+#: photofilmstrip/gui/PnlStory.py:180
 msgid "Video file"
 msgstr "Відеофайл"
 
-#: photofilmstrip/gui/PnlStory.py:179
+#: photofilmstrip/gui/PnlStory.py:183
 msgid "Video files"
 msgstr "Відеофайли"
 
-#: photofilmstrip/gui/PnlStory.py:198
+#: photofilmstrip/gui/PnlStory.py:203
 #, python-format
 msgid "Generate video %s"
 msgstr "Створити відео %s"
 
-#: photofilmstrip/gui/PnlStory.py:226
+#: photofilmstrip/gui/PnlStory.py:230
 msgid "An audio stream needs to contain at least one video stream!"
 msgstr "Звуковий потік має містити принаймні один відеопотік!"
 
-#: photofilmstrip/gui/PnlStory.py:279 photofilmstrip/gui/PnlStory.py:297
+#: photofilmstrip/gui/PnlStory.py:287 photofilmstrip/gui/PnlStory.py:318
 msgid "Move up"
 msgstr "Перемістити вгору"
 
-#: photofilmstrip/gui/PnlStory.py:282 photofilmstrip/gui/PnlStory.py:300
+#: photofilmstrip/gui/PnlStory.py:293 photofilmstrip/gui/PnlStory.py:324
 msgid "Move down"
 msgstr "Перемістити вниз"
 
-#: photofilmstrip/gui/PnlStory.py:285 photofilmstrip/gui/PnlStory.py:310
+#: photofilmstrip/gui/PnlStory.py:299 photofilmstrip/gui/PnlStory.py:343
 msgid "Remove"
 msgstr "Вилучити"
 
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:311
 msgid "Add clip"
 msgstr "Додати кліп"
 
-#: photofilmstrip/gui/PnlStory.py:303
+#: photofilmstrip/gui/PnlStory.py:330
 msgid "Move out"
 msgstr "Перемістити назовні"
 
-#: photofilmstrip/gui/PnlStory.py:306
+#: photofilmstrip/gui/PnlStory.py:336
 msgid "Move in"
 msgstr "Перемістити всередину"
 
-#: photofilmstrip/gui/PnlStory.py:472
+#: photofilmstrip/gui/PnlStory.py:522
 msgid "It's not allowed to create more than two levels!"
 msgstr "Не дозволено створювати більше двох рівнів!"
 
-#: photofilmstrip/gui/PnlStory.py:478
+#: photofilmstrip/gui/PnlStory.py:529
 msgid "It's not allowed to put a video stream inside a video stream!"
 msgstr "Не дозволено розміщувати відеопотік усередині іншого відеопотоку!"
 
-#: photofilmstrip/gui/PnlStory.py:480
+#: photofilmstrip/gui/PnlStory.py:533
 msgid "It's not allowed to put an audio stream inside an audio stream!"
 msgstr "Не дозволено розміщувати звуковий потік усередині іншого звукового потоку!"
 
-#: photofilmstrip/gui/PnlStory.py:736
+#: photofilmstrip/gui/PnlStory.py:783
 msgid "Orientation"
 msgstr "Орієнтація"
 
-#: photofilmstrip/gui/PnlStory.py:749
+#: photofilmstrip/gui/PnlStory.py:795
 msgid "Audio"
 msgstr "Звук"
 
-#: photofilmstrip/gui/PnlTimelapse.py:71
+#: photofilmstrip/gui/PnlTimelapse.py:81
 msgid "Frames"
 msgstr "Кадри"
 
-#: photofilmstrip/gui/PnlTimelapse.py:94
+#: photofilmstrip/gui/PnlTimelapse.py:105
 #, python-format
 msgid "The picture counter is not increasing: %s"
 msgstr "Лічильник зображень не збільшується: %s"
 
-#: photofilmstrip/gui/PnlTimelapse.py:112
+#: photofilmstrip/gui/PnlTimelapse.py:125
 #, python-format
 msgid ""
 "Filename '%s' does not match a number pattern which is necessary for a "
@@ -1051,35 +1051,40 @@ msgstr ""
 "Назва файлу '%s' не відповідає числовому шаблону, необхідному для "
 "слайд-шоу в режимі таймлапсу!"
 
-#: photofilmstrip/gui/PnlWelcome.py:38 photofilmstrip/gui/PnlWelcome.py:113
+#: photofilmstrip/gui/PnlWelcome.py:35 photofilmstrip/gui/PnlWelcome.py:116
 msgid "Recent projects"
 msgstr "Останні проекти"
 
-#: photofilmstrip/gui/PnlWelcome.py:63
+#: photofilmstrip/gui/PnlWelcome.py:66
 msgid "Open existing project"
 msgstr "Відкрити наявний проект"
 
-#: photofilmstrip/gui/PnlWelcome.py:119
+#: photofilmstrip/gui/PnlWelcome.py:122
 msgid "How to start..."
 msgstr "Як розпочати..."
 
-#: photofilmstrip/gui/PnlWelcome.py:120
+#: photofilmstrip/gui/PnlWelcome.py:123
 msgid "Create a new project or load an existing one."
 msgstr "Створіть новий проект або відкрийте наявний."
 
-#: photofilmstrip/gui/PnlWelcome.py:153
+#: photofilmstrip/gui/PnlWelcome.py:159
 msgid "Update available"
 msgstr "Доступне оновлення"
 
-#: photofilmstrip/gui/PnlWelcome.py:156
+#: photofilmstrip/gui/PnlWelcome.py:162
 msgid "The following changes has been made:"
 msgstr "Внесено такі зміни:"
 
-#: photofilmstrip/gui/PnlWelcome.py:247
+#: photofilmstrip/gui/PnlWelcome.py:235
+#, python-brace-format
+msgid "{} images"
+msgstr ""
+
+#: photofilmstrip/gui/PnlWelcome.py:270
 msgid "Clear list"
 msgstr "Очистити список"
 
-#: photofilmstrip/gui/PnlWelcome.py:250
+#: photofilmstrip/gui/PnlWelcome.py:274
 msgid "Removes all entries from this list. The project files are kept."
 msgstr "Вилучає всі елементи зі списку. Файли проєктів зберігаються."
 
@@ -1088,12 +1093,12 @@ msgstr "Вилучає всі елементи зі списку. Файли п�
 msgid "Loading project %s"
 msgstr "Завантаження проєкту %s"
 
-#: photofilmstrip/gui/WxProjectFile.py:75
+#: photofilmstrip/gui/WxProjectFile.py:76
 #, python-format
 msgid "Saving project %s"
 msgstr "Збереження проєкту %s"
 
-#: photofilmstrip/gui/WxProjectFile.py:100
+#: photofilmstrip/gui/WxProjectFile.py:104
 #, python-format
 msgid ""
 "Some images does not exist in the folder '%s' anymore. If the files has "
@@ -1102,58 +1107,58 @@ msgstr ""
 "Деяких зображень вже немає у теці '%s'. Якщо вони переміщені, ви можете "
 "вказати новий шлях. Чи бажаєте ви вказати новий шлях?"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:64
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:82
 msgid "Info"
 msgstr "Інформація"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:73
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:102
 msgid "Elapsed time"
 msgstr "Минуло часу"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:85
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:132
 msgid "Remaining time"
 msgstr "Залишилося часу"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:203
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:272
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: photofilmstrip/lib/jobimpl/PnlJobManager.py:50
+#: photofilmstrip/lib/jobimpl/PnlJobManager.py:65
 msgid "&Clear list"
 msgstr "&Очистити список"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:130
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:182
 msgid "Abort"
 msgstr "Перервати"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:136
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:190
 msgid "Remove from list"
 msgstr "Вилучити зі списку"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:226
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:283
 msgid "Abort selected process?"
 msgstr "Перервати вибраний процес?"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:29
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:25
+#: photofilmstrip/lib/jobimpl/VisualJob.py:33
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:22
 msgid "Waiting..."
 msgstr "Очікування..."
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:68
-#: photofilmstrip/lib/jobimpl/VisualJob.py:85
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:60
+#: photofilmstrip/lib/jobimpl/VisualJob.py:73
+#: photofilmstrip/lib/jobimpl/VisualJob.py:90
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:59
 msgid "Aborted"
 msgstr "припинено"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:70
+#: photofilmstrip/lib/jobimpl/VisualJob.py:75
 msgid "Done"
 msgstr "Готово"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:79
+#: photofilmstrip/lib/jobimpl/VisualJob.py:84
 msgid "Aborting..."
 msgstr "припинення..."
 
-#: photofilmstrip/ux/gnome.py:62 photofilmstrip/ux/uwp.py:66
+#: photofilmstrip/ux/gnome.py:65 photofilmstrip/ux/uwp.py:67
 msgid "Slideshow created!"
 msgstr "Слайд-шоу створено!"
 
