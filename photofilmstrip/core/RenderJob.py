@@ -29,6 +29,7 @@ class RenderJob(VisualJob, Ux):
         self.resultForRendererIdx = 0
         self.resultsForRendererCache = {}
 
+        self.taskResultCacheLock = threading.Lock()
         self.taskResultCache = {}
         self.finalizeHandler = self.renderer.GetFinalizeHandler()
 
@@ -61,9 +62,6 @@ class RenderJob(VisualJob, Ux):
             task.Run(self)
 
         for idx, task in enumerate(self.tasks):
-            for subTask in task.IterSubTasks():
-                self._RegisterTaskResult(subTask, True)
-
             self._RegisterTaskResult(task, False)
 
             prt = RendererResultTask(idx, task)
@@ -89,7 +87,18 @@ class RenderJob(VisualJob, Ux):
             self.taskResultCache[key] = trce
             isNew = True
 
+        LOGGER.debug(
+            "Registering %s (isSubTask=%s) -> new refCount=%d",
+            task.GetKey(),
+            isSubTask,
+            trce.refCount,
+        )
         trce.refCount += 1
+        if isNew:
+            # A cached task runs only once, regardless of its consumer count.
+            # Register only its direct inputs, recursively once per cache entry.
+            for subTask in task.subTasks:
+                self._RegisterTaskResult(subTask, True)
         return isNew
 
     def GetWorkLoad(self):
@@ -97,8 +106,7 @@ class RenderJob(VisualJob, Ux):
         self.SetInfo(task.GetInfo())
 
         LOGGER.debug(
-            "%s: %s: %s - start",
-            threading.current_thread().name,
+            "%s: %s - start",
             self.GetName(),
             task.GetKey(),
         )
@@ -111,8 +119,7 @@ class RenderJob(VisualJob, Ux):
         """
         task = resultObject.GetSource()
         LOGGER.debug(
-            "%s: %s: %s - done",
-            threading.current_thread().name,
+            "%s: %s - done",
             self.GetName(),
             task.GetKey(),
         )
@@ -127,10 +134,10 @@ class RenderJob(VisualJob, Ux):
                 idx = self.resultForRendererIdx
 
                 LOGGER.debug(
-                    "%s: %s: resultToFetch: %s",
-                    threading.current_thread().name,
+                    "%s: resultToFetch: %s, remaining %s",
                     self.GetName(),
                     idx,
+                    len(self.resultsForRendererCache),
                 )
 
                 imgData = self.resultsForRendererCache[idx]
@@ -140,27 +147,38 @@ class RenderJob(VisualJob, Ux):
                 self.resultForRendererIdx += 1
 
                 self.StepProgress()
+            LOGGER.debug(
+                "%s: result not available: %s, remaining %s",
+                self.GetName(),
+                self.resultForRendererIdx,
+                len(self.resultsForRendererCache),
+            )
 
     def ProcessSubTask(self, task, isSubTask=True):
         key = f"{task.GetKey()}{isSubTask}"
-        trce = self.taskResultCache[key]
+        with self.taskResultCacheLock:
+            trce = self.taskResultCache[key]
+        # Do not hold the cache lock while running recursive subtasks.
         result = trce.GetResult()
-        if trce.refCount == 0:
-            LOGGER.debug(
-                "%s: %s: clear cached result %s",
-                threading.current_thread().name,
-                self.GetName(),
-                key,
-            )
-            del self.taskResultCache[key]
-        else:
-            LOGGER.debug(
-                "%s: %s: result ref count %s %s",
-                threading.current_thread().name,
-                self.GetName(),
-                trce.refCount,
-                key,
-            )
+        with self.taskResultCacheLock:
+            trce.refCount -= 1
+            if trce.refCount < 0:
+                LOGGER.warning("%s: refCount went negative for %s", self.GetName(), key)
+                trce.refCount = 0
+            if trce.refCount == 0:
+                LOGGER.debug(
+                    "%s: clear cached result %s",
+                    self.GetName(),
+                    key,
+                )
+                del self.taskResultCache[key]
+            else:
+                LOGGER.debug(
+                    "%s: result ref count %s %s",
+                    self.GetName(),
+                    trce.refCount,
+                    key,
+                )
 
         return result
 
@@ -206,8 +224,8 @@ class TaskResultCacheEntry:
     def GetResult(self):
         with self.lock:
             if self.result is TaskResultCacheEntry.NO_RESULT:
-                self.result = self.task.Run(self.renderJob)
-                if self.finalizeHandler and self.result:
-                    self.result = self.finalizeHandler.ProcessFinalize(self.result)
-            self.refCount -= 1
+                result = self.task.Run(self.renderJob)
+                if self.finalizeHandler and result:
+                    result = self.finalizeHandler.ProcessFinalize(result)
+                self.result = result
             return self.result
