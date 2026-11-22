@@ -1077,7 +1077,7 @@ msgstr "განხორციელდა შემდეგი ცვლი�
 #: photofilmstrip/gui/PnlWelcome.py:235
 #, python-brace-format
 msgid "{} images"
-msgstr ""
+msgstr "{} გამოსახულებები"
 
 #: photofilmstrip/gui/PnlWelcome.py:270
 msgid "Clear list"

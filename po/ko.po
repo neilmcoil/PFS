@@ -1059,7 +1059,7 @@ msgstr "다음과 같이 변경되었습니다:"
 #: photofilmstrip/gui/PnlWelcome.py:235
 #, python-brace-format
 msgid "{} images"
-msgstr ""
+msgstr "{} 이미지"
 
 #: photofilmstrip/gui/PnlWelcome.py:270
 msgid "Clear list"
