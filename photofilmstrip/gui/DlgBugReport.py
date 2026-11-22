@@ -17,7 +17,7 @@ from photofilmstrip import Constants
 from photofilmstrip.gui.Art import Art
 
 EVT_PYTHON_TRACEBACK_TYPE = wx.NewEventType()
-EVT_PYTHON_TRACEBACK = wx.PyEventBinder(EVT_PYTHON_TRACEBACK_TYPE, 1)
+EVT_PYTHON_TRACEBACK: wx.PyEventBinder = wx.PyEventBinder(EVT_PYTHON_TRACEBACK_TYPE, 1)
 
 
 class DlgBugReport(wx.Dialog):

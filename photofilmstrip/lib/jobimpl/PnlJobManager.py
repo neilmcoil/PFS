@@ -2,16 +2,23 @@
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 import wx.lib.scrolledpanel
 
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.lib.jobimpl.PnlJobVisual import PnlJobVisual
+from photofilmstrip.lib.jobimpl.VisualJob import VisualJob
 from photofilmstrip.lib.jobimpl.WxVisualJobManager import (
     EVT_REGISTER_JOB,
     WxVisualJobManager,
 )
+
+if TYPE_CHECKING:
+    from .WxVisualJobManager import JobEvent
 
 [
     wxID_PNLJOBMANAGER,
@@ -21,13 +28,13 @@ from photofilmstrip.lib.jobimpl.WxVisualJobManager import (
 
 
 class PnlJobManager(wx.Panel, WxVisualJobManager):
-    def _init_coll_szMain_Items(self, parent):
+    def _init_coll_szMain_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
         parent.Add(self.pnlJobs, 1, border=0, flag=wx.EXPAND)
         parent.Add(self.cmdClear, 0, border=self.FromDIP(8), flag=wx.ALL)
 
-    def _init_sizers(self):
+    def _init_sizers(self) -> None:
         # generated method, don't edit
         self.szMain = wx.BoxSizer(orient=wx.VERTICAL)
 
@@ -38,7 +45,7 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
         self.SetSizer(self.szMain)
         self.pnlJobs.SetSizer(self.szJobs)
 
-    def _init_ctrls(self, prnt):
+    def _init_ctrls(self, prnt: wx.Window) -> None:
         # generated method, don't edit
         wx.Panel.__init__(
             self,
@@ -75,7 +82,7 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
 
         self._init_sizers()
 
-    def __init__(self, parent, pnlJobClass=PnlJobVisual):
+    def __init__(self, parent: wx.Window, pnlJobClass: type = PnlJobVisual) -> None:
         self._init_ctrls(parent)
         WxVisualJobManager.__init__(self)
         self.Bind(wx.EVT_LIST_ITEM_SELECTED, self.OnSelectItem)
@@ -87,18 +94,20 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
         if isinstance(parent, wx.Frame):
             self.parentFrame = parent
 
-        self._selected = None
+        self._selected: PnlJobVisual | None = None
 
-        self.pnlJobVisuals = []
+        self.pnlJobVisuals: list[PnlJobVisual] = []
         self.pnlJobClass = pnlJobClass
 
         self.Bind(EVT_REGISTER_JOB, self.OnRegisterJob)
 
         JobManager().AddVisual(self)
 
-    def OnRegisterJob(self, event):
+    def OnRegisterJob(self, event: JobEvent) -> None:
         jobContext = event.GetJob()
         if jobContext.GetGroupId() != "render":
+            return
+        if not isinstance(jobContext, VisualJob):
             return
 
         pjv = self.pnlJobClass(self.pnlJobs, self, jobContext)
@@ -118,17 +127,21 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
         if self.parentFrame:
             self.parentFrame.Show()
 
-    def OnSelectItem(self, event):
+    def OnSelectItem(self, event: wx.ListEvent) -> None:
         pnl = event.GetEventObject()
+        if not isinstance(pnl, PnlJobVisual):
+            return
         if pnl != self._selected:
             if self._selected is not None:
                 self._selected.Select(False)
             self._selected = pnl
         self._selected.Select(True)
 
-    def OnKeyDown(self, event):
+    def OnKeyDown(self, event: wx.KeyEvent) -> None:
         key = event.GetKeyCode()
         try:
+            if self._selected is None:
+                raise ValueError("No selected job")
             idx = self.pnlJobVisuals.index(self._selected)
         except ValueError:
             idx = -1
@@ -145,7 +158,9 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
         else:
             event.Skip()
 
-    def RemovePnlJobVisual(self, pnlJobVisual, layout=False):
+    def RemovePnlJobVisual(
+        self, pnlJobVisual: PnlJobVisual, layout: bool = False
+    ) -> bool:
         if pnlJobVisual.jobContext.IsDone():
             if pnlJobVisual is self._selected:
                 self._selected = None
@@ -160,7 +175,7 @@ class PnlJobManager(wx.Panel, WxVisualJobManager):
         else:
             return False
 
-    def OnCmdClearButton(self, event):
+    def OnCmdClearButton(self, event: wx.CommandEvent) -> None:
         removedOne = False
         idx = 0
         while idx < len(self.pnlJobVisuals):

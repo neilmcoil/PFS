@@ -12,7 +12,7 @@ from photofilmstrip.gui.helper import ChopText
 from photofilmstrip.gui.util.ImageCache import EVT_THUMB_READY
 
 EVT_CHANGED_TYPE = wx.NewEventType()
-EVT_CHANGED = wx.PyEventBinder(EVT_CHANGED_TYPE, 1)
+EVT_CHANGED: wx.PyEventBinder = wx.PyEventBinder(EVT_CHANGED_TYPE, 1)
 
 
 class ChangedEvent(wx.PyCommandEvent):

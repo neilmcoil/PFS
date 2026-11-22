@@ -20,7 +20,7 @@ class Aspect:
     ASPECT_1_1 = "1:1"
 
     @classmethod
-    def ToFloat(cls, aspect):
+    def ToFloat(cls, aspect: str) -> float:
         if aspect == cls.ASPECT_21_9:
             return 21.0 / 9.0
         if aspect == cls.ASPECT_16_10:
@@ -45,9 +45,12 @@ class Aspect:
             return 3.0 / 4.0
         if aspect == cls.ASPECT_2_3:
             return 2.0 / 3.0
+        raise ValueError("Not a valid aspect string!")
 
     @classmethod
-    def AsStr(cls, aspect):
+    def AsStr(cls, aspect: str) -> str:
+        if aspect == cls.ASPECT_1_1:
+            return "1/1"
         if aspect == cls.ASPECT_21_9:
             return "21/9"
         if aspect == cls.ASPECT_16_10:
@@ -70,9 +73,10 @@ class Aspect:
             return "3/4"
         if aspect == cls.ASPECT_2_3:
             return "2/3"
+        raise ValueError("Not a valid aspect string!")
 
     @classmethod
-    def ToPortraitMode(cls, aspect):
+    def ToPortraitMode(cls, aspect: str) -> str:
         if aspect == cls.ASPECT_16_10:
             return cls.ASPECT_10_16
         if aspect == cls.ASPECT_16_9:
@@ -86,7 +90,7 @@ class Aspect:
         raise ValueError("Not a valid landscape aspect string!")
 
     @classmethod
-    def IsPortraitMode(cls, aspect):
+    def IsPortraitMode(cls, aspect: str) -> bool:
         return aspect in (
             cls.ASPECT_10_16,
             cls.ASPECT_9_16,

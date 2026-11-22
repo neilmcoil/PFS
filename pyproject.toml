@@ -108,3 +108,7 @@ exclude = ["photofilmstrip/res/images.py"]
 [tool.ruff.lint]
 # Skip module name rule
 ignore = ["N999", "E722"]
+
+[[tool.mypy.overrides]]
+module = ["gi", "gi.repository", "cairo"]
+ignore_missing_imports = true

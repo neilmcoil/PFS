@@ -101,7 +101,7 @@ class ThumbnailGeneratorJob(Job):
 
 
 _EVT_THUMB_READY_TYPE = wx.NewEventType()
-EVT_THUMB_READY = wx.PyEventBinder(_EVT_THUMB_READY_TYPE, 1)
+EVT_THUMB_READY: wx.PyEventBinder = wx.PyEventBinder(_EVT_THUMB_READY_TYPE, 1)
 
 
 class ThumbnailReadyEvent(wx.PyEvent):

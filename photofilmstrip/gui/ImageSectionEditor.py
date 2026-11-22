@@ -16,7 +16,7 @@ from photofilmstrip.lib.common.ObserverPattern import Observable, Observer
 from photofilmstrip.res import cursors
 
 EVT_RECT_CHANGED_TYPE = wx.NewEventType()
-EVT_RECT_CHANGED = wx.PyEventBinder(EVT_RECT_CHANGED_TYPE, 1)
+EVT_RECT_CHANGED: wx.PyEventBinder = wx.PyEventBinder(EVT_RECT_CHANGED_TYPE, 1)
 
 
 class RectChangedEvent(wx.PyCommandEvent):

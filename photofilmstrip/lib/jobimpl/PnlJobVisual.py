@@ -2,6 +2,9 @@
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 
@@ -11,6 +14,11 @@ from photofilmstrip.lib.jobimpl.WxVisualJobHandler import (
     EVT_JOB_UPDATE,
     WxVisualJobHandler,
 )
+
+if TYPE_CHECKING:
+    from .PnlJobManager import PnlJobManager
+    from .VisualJob import VisualJob
+    from .WxVisualJobHandler import UpdateEvent
 
 [
     wxID_PNLJOBVISUAL,
@@ -25,7 +33,7 @@ from photofilmstrip.lib.jobimpl.WxVisualJobHandler import (
 
 
 class PnlJobVisual(wx.Panel, WxVisualJobHandler):
-    def _init_coll_szMain_Items(self, parent):
+    def _init_coll_szMain_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
         parent.Add(
@@ -33,7 +41,7 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
         )
         parent.Add(self.staticLine, 0, border=0, flag=wx.EXPAND)
 
-    def _init_coll_szMiddle_Items(self, parent):
+    def _init_coll_szMiddle_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
         parent.Add(
@@ -50,7 +58,7 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
             flag=wx.EXPAND | wx.TOP | wx.BOTTOM,
         )
 
-    def _init_coll_szTop_Items(self, parent):
+    def _init_coll_szTop_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
         parent.Add(self.bmpJob, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
@@ -62,7 +70,7 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
         parent.Add(self.cmdMenu, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.AddSpacer(self.FromDIP(4))
 
-    def _init_sizers(self):
+    def _init_sizers(self) -> None:
         # generated method, don't edit
         self.szMain = wx.BoxSizer(orient=wx.VERTICAL)
 
@@ -76,7 +84,7 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.SetSizer(self.szMain)
 
-    def _init_ctrls(self, prnt):
+    def _init_ctrls(self, prnt: wx.Window) -> None:
         # generated method, don't edit
         wx.Panel.__init__(
             self,
@@ -162,7 +170,9 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self._init_sizers()
 
-    def __init__(self, parent, pnlJobManager, jobContext):
+    def __init__(
+        self, parent: wx.Window, pnlJobManager: PnlJobManager, jobContext: VisualJob
+    ) -> None:
         self._init_ctrls(parent)
         WxVisualJobHandler.__init__(self)
         self.pnlJobManager = pnlJobManager
@@ -195,12 +205,12 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
             },
         )
 
-        self.curAction = None
+        self.curAction: WxAction | None = None
         self.jobContext.AddVisualJobHandler(self)
 
         self.Bind(EVT_JOB_UPDATE, self.OnJobUpdate)
 
-    def OnJobUpdate(self, event):
+    def OnJobUpdate(self, event: UpdateEvent) -> None:
         fields = event.GetFields()
         if "progress" in fields:
             self.gaugeProgress.SetValue(self.jobContext.GetProgress())
@@ -212,12 +222,12 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
             self.stJobName.SetLabel(self.jobContext.GetName())
         self._SetupAction()
 
-    def __OnLeftDown(self, event):
+    def __OnLeftDown(self, event: wx.MouseEvent) -> None:
         evt = wx.ListEvent(wx.EVT_LIST_ITEM_SELECTED.typeId, self.GetId())
         evt.SetEventObject(self)
         self.GetEventHandler().ProcessEvent(evt)
 
-    def Select(self, value):
+    def Select(self, value) -> None:
         if value:
             if self.IsShownOnScreen():
                 self.SetFocus()
@@ -232,11 +242,12 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.Refresh()
 
-    def OnCmdActionLeftDown(self, event):
-        self.curAction.Execute()
+    def OnCmdActionLeftDown(self, event: wx.MouseEvent) -> None:
+        if self.curAction is not None:
+            self.curAction.Execute()
         event.Skip()
 
-    def OnCmdMenuLeftDown(self, event):
+    def OnCmdMenuLeftDown(self, event: wx.MouseEvent) -> None:
         menu = wx.Menu()
 
         mitm = self._actAbort.ToMenu(self, menu)
@@ -253,10 +264,10 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.cmdMenu.PopupMenu(menu)
 
-    def _OnMenuActions(self, menu):
+    def _OnMenuActions(self, menu: wx.Menu) -> None:
         pass
 
-    def _SetupAction(self):
+    def _SetupAction(self) -> None:
         if self.jobContext.IsIdle() or not self.jobContext.IsDone():
             self.curAction = self._actAbort
         elif self.jobContext.IsAborted() or self.jobContext.IsDone():
@@ -266,18 +277,17 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self._OnSetupAction()
 
-        curTip = self.cmdAction.GetToolTip()
-        if curTip:
-            curTip = curTip.GetTip()
+        toolTip = self.cmdAction.GetToolTip()
+        curTip = toolTip.GetTip() if toolTip else None
 
         if self.curAction and curTip != self.curAction.GetName():
             self.cmdAction.SetBitmap(self.curAction.GetBitmap(wx.ART_TOOLBAR))
             self.cmdAction.SetToolTip(self.curAction.GetName())
 
-    def _OnSetupAction(self):
+    def _OnSetupAction(self) -> None:
         pass
 
-    def _Abort(self):
+    def _Abort(self) -> None:
         dlg = wx.MessageDialog(
             self,
             _("Abort selected process?"),
@@ -290,8 +300,6 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
         finally:
             dlg.Destroy()
 
-    def _Remove(self):
+    def _Remove(self) -> None:
         wx.CallAfter(self.pnlJobManager.RemovePnlJobVisual, self, True)
-
-
-#        self.pnlJobManager.RemovePnlJobVisual(self, True)
+        # self.pnlJobManager.RemovePnlJobVisual(self, True)

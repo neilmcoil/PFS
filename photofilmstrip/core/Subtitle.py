@@ -3,27 +3,32 @@
 #
 # Copyright (C) 2010 Jens Goepfert
 #
+from __future__ import annotations
 
 import os
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .Picture import Picture
 
 
 class SubtitleSrt:
-    def __init__(self, outFile, factor=1.0):
+    def __init__(self, outFile: str, factor: float = 1.0):
         self.__outFile = outFile
         self.__curTime = 0.0
         self.__factor = factor
 
-    def __FormatTime(self, totalSecs):
+    def __FormatTime(self, totalSecs: float) -> str:
         hours = int(totalSecs / 3600.0)
         minutes = int(totalSecs / 60.0) % 60
         seconds = int(totalSecs) % 60
         frac = int((totalSecs - int(totalSecs)) * 1000.0)
         return f"{hours:02d}:{minutes:02d}:{seconds:02d},{frac:03d}"
 
-    def __GetPicDuration(self, pic):
+    def __GetPicDuration(self, pic: Picture) -> float:
         return pic.GetDuration() * self.__factor
 
-    def __ProcessPic(self, idx, pic):
+    def __ProcessPic(self, idx: int, pic: Picture) -> str | None:
         text = pic.GetComment().strip()
         if not text:
             return None
@@ -35,7 +40,7 @@ class SubtitleSrt:
 
         return result
 
-    def Start(self, pics):
+    def Start(self, pics: list[Picture]) -> None:
         if self.__outFile is None:
             return
         idx = 1
@@ -58,16 +63,16 @@ class SubtitleSrt:
 
 
 class SrtParser:
-    def __init__(self, path, framerate):
+    def __init__(self, path: str, framerate: int) -> None:
         self.__path = path
         self.__framerate = framerate
 
-        self.__data = []
+        self.__data: list[tuple[float, float, str]] = []
 
         if os.path.exists(self.__path):
             self.Parse()
 
-    def Parse(self):
+    def Parse(self) -> None:
         self.__data = []
         with open(self.__path, "r", encoding="utf-8-sig") as fd:
             while 1:
@@ -95,7 +100,7 @@ class SrtParser:
 
                 self.__data.append((start, end, "\n".join(lineTxt)))
 
-    def __ParseTime(self, text):
+    def __ParseTime(self, text: str) -> float:
         hours = int(text[:2])
         minutes = int(text[3:5])
         seconds = float(text[6:].replace(",", "."))
@@ -104,7 +109,7 @@ class SrtParser:
 
         return millis
 
-    def Get(self, pic):
+    def Get(self, pic: int) -> str:
         """
         Returns the subtitle for the given frame number considering the frame
         rate.
@@ -118,7 +123,9 @@ class SrtParser:
                 return text
         return ""
 
-    def GetByIndex(self, idx):
+    def GetByIndex(
+        self, idx: int
+    ) -> tuple[str, float, float] | tuple[None, None, None]:
         """
         Returns a result tuple with the text, start time and end time for the
         given index. time stamps are in milliseconds

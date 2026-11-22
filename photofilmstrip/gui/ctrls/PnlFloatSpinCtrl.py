@@ -122,7 +122,7 @@ class PnlFloatSpinCtrl(wx.Panel):
 
 
 _EVT_VALUE_CHANGED_TYPE = wx.NewEventType()
-EVT_VALUE_CHANGED = wx.PyEventBinder(_EVT_VALUE_CHANGED_TYPE, 1)
+EVT_VALUE_CHANGED: wx.PyEventBinder = wx.PyEventBinder(_EVT_VALUE_CHANGED_TYPE, 1)
 
 
 class ValueChangedEvent(wx.PyCommandEvent):

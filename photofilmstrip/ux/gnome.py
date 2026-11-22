@@ -3,7 +3,15 @@
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
+
 import base64
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from photofilmstrip.lib.jobimpl.IVisualJob import IVisualJob
+
+from typing import Any
 
 import gi
 
@@ -13,6 +21,7 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf, Gio, GLib, Notify
 
 from photofilmstrip import Constants
+from photofilmstrip.core.RenderJob import RenderJob
 from photofilmstrip.lib.jobimpl.IVisualJobManager import IVisualJobManager
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.res.images import ICON
@@ -20,18 +29,18 @@ from photofilmstrip.ux.Ux import UxAdapter
 
 
 class UxGnome(UxAdapter, IVisualJobManager):
-    def __init__(self):
+    def __init__(self) -> None:
         JobManager().AddVisual(self)
-        self.notifications = {}
+        self.notifications: dict[int, Notify.Notification] = {}
         self.notificationKey = 0
 
-    def OnInit(self):
+    def OnInit(self) -> None:
         Notify.init(Constants.APP_NAME)
 
-    def RegisterJob(self, job):
+    def RegisterJob(self, job: IVisualJob) -> None:
         pass
 
-    def ShowNotification(self, title, info, path):
+    def ShowNotification(self, title: str, info: str, path: str) -> None:
         data = base64.b64decode(ICON)
 
         data_bytes = GLib.Bytes.new(data)
@@ -57,8 +66,8 @@ class UxGnome(UxAdapter, IVisualJobManager):
         self.notifications[self.notificationKey] = notification
         self.notificationKey += 1
 
-    def RemoveJob(self, job):
-        if job.GetGroupId() != "render":
+    def RemoveJob(self, job: IVisualJob) -> None:
+        if not isinstance(job, RenderJob):
             return
         if not job.IsAborted():
             self.ShowNotification(
@@ -66,13 +75,13 @@ class UxGnome(UxAdapter, IVisualJobManager):
             )
 
     def _PlayVideoAction(
-        self, notifictn, name, notificationKey, path
-    ):  # @UnusedVariable pylint: disable=unused-argument
+        self, notification: Any, name: str, notificationKey: int, path: str
+    ) -> None:  # @UnusedVariable pylint: disable=unused-argument
         from photofilmstrip.action.ActionPlayVideo import ActionPlayVideo
 
         ActionPlayVideo(path).Execute()
         del self.notifications[notificationKey]
 
 
-def ux_init():
+def ux_init() -> UxGnome:
     return UxGnome()

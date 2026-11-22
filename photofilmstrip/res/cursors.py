@@ -44,7 +44,7 @@ DATA_MOVE = [
     [2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2],
 ]
 
-__CURSORS = {}
+__CURSORS: dict[str, wx.Cursor] = {}
 
 
 def __MakeCursor(data):

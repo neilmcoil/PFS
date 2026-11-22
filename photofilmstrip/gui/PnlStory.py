@@ -963,7 +963,7 @@ class PnlOptSelect(wx.Panel):
 
 
 EVT_VALUE_CHANGE_TYPE = wx.NewEventType()
-EVT_VALUE_CHANGE = wx.PyEventBinder(EVT_VALUE_CHANGE_TYPE, 1)
+EVT_VALUE_CHANGE: wx.PyEventBinder = wx.PyEventBinder(EVT_VALUE_CHANGE_TYPE, 1)
 
 
 class ValueChangeEvent(wx.PyCommandEvent):

@@ -3,6 +3,7 @@
 #
 # Copyright (C) 2008 Jens Goepfert
 #
+from __future__ import annotations
 
 import logging
 import os
@@ -26,7 +27,7 @@ FILE_EXTENSIONS_VIDEO = (
 )
 
 
-def IsPathWritable(path):
+def IsPathWritable(path: str) -> bool:
     _path = path
     try:
         with open(os.path.join(_path, "test"), "w") as fd:
@@ -38,11 +39,11 @@ def IsPathWritable(path):
         return False
 
 
-def CheckFile(filename):
+def CheckFile(filename: str) -> bool:
     return not (filename and not os.path.isfile(filename))
 
 
-def StartFile(filename):
+def StartFile(filename: str) -> None:
     if os.name == "nt":
         try:
             os.startfile(filename)  # pylint: disable=no-member
@@ -52,7 +53,7 @@ def StartFile(filename):
         subprocess.Popen(["xdg-open", filename])
 
 
-def GetDocDir(subfolder):
+def GetDocDir(subfolder: str) -> str | None:
     basedir = os.path.dirname(os.path.abspath(sys.argv[0]))
     for docDir in (
         os.path.join("..", "share", "doc", "photofilmstrip", subfolder),  # linux
@@ -65,7 +66,7 @@ def GetDocDir(subfolder):
     return None
 
 
-def GetDataDir(subfolder):
+def GetDataDir(subfolder: str) -> str | None:
     basedir = os.path.dirname(os.path.abspath(sys.argv[0]))
     for dataDir in (
         os.path.join("..", "share", "photofilmstrip", subfolder),  # linux
@@ -79,12 +80,12 @@ def GetDataDir(subfolder):
 
 
 class StreamToLogger:
-    def __init__(self, loggerName, logLevel):
+    def __init__(self, loggerName: str, logLevel: int) -> None:
         self.logger = logging.getLogger(loggerName)
         self.logLevel = logLevel
-        self.buffer = []
+        self.buffer: list[str] = []
 
-    def write(self, value):
+    def write(self, value: str) -> None:
         if value == "\n":
             current = self.buffer
             self.buffer = []
@@ -92,5 +93,5 @@ class StreamToLogger:
         else:
             self.buffer.append(value)
 
-    def flush(self):
+    def flush(self) -> None:
         pass

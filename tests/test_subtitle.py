@@ -165,3 +165,9 @@ def test_multiline_comment_roundtrip(tmp_path, comment):
         2000.0,
     )
     assert parser.GetByIndex(1) == ("Nächster Untertitel", 2000.0, 1000.0)
+
+
+def test_missing_subtitle_index(srt_file):
+    parser = SrtParser(srt_file, 25)
+    assert parser.GetByIndex(-1) == (None, None, None)
+    assert parser.GetByIndex(7) == (None, None, None)

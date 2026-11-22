@@ -252,7 +252,7 @@ class LinkOpenPfs(IconLabelLink):
 
 
 EVT_LINK_TYPE = wx.NewEventType()
-EVT_LINK = wx.PyEventBinder(EVT_LINK_TYPE, 1)
+EVT_LINK: wx.PyEventBinder = wx.PyEventBinder(EVT_LINK_TYPE, 1)
 
 
 class LinkClickedEvent(wx.PyCommandEvent):

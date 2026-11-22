@@ -7,8 +7,9 @@
 import photofilmstrip.core.renderer.CairoRenderer as CR
 import photofilmstrip.core.renderer.GStreamerRenderer as GSR
 import photofilmstrip.core.renderer.SingleFileRenderer as SFR
+from photofilmstrip.core.BaseRenderer import BaseRenderer
 
-RENDERERS = [SFR.SingleFileRenderer]
+RENDERERS: list[type[BaseRenderer]] = [SFR.SingleFileRenderer]
 
 RENDERERS.extend(
     [
