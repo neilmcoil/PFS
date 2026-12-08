@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,12 +6,11 @@
 
 import sys
 
-from photofilmstrip.core.renderer.SingleFileRenderer import SingleFileRenderer
 from photofilmstrip.core.BaseRenderer import ImageDataFinalizeHandler
+from photofilmstrip.core.renderer.SingleFileRenderer import SingleFileRenderer
 
 
 class StreamRenderer(SingleFileRenderer):
-
     def __init__(self):
         SingleFileRenderer.__init__(self)
 
@@ -36,7 +34,7 @@ class StreamRenderer(SingleFileRenderer):
         if imgFormat in ["JPEG", "PPM"]:
             return ImageDataFinalizeHandler(imgFormat)
         else:
-            raise RuntimeError("unsupported format: %s" % imgFormat)
+            raise RuntimeError(f"unsupported format: {imgFormat}")
 
     def ToSink(self, data):
         sys.stdout.buffer.write(data)

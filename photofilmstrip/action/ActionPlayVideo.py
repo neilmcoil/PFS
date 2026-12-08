@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -12,7 +11,6 @@ from photofilmstrip.lib.util import StartFile
 
 
 class ActionPlayVideo(IAction):
-
     def __init__(self, outFile):
         self.outFile = outFile
 

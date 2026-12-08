@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,9 +8,10 @@ import logging
 
 from photofilmstrip.lib.common.ObserverPattern import Observable
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Picture(Observable):
-
     EFFECT_NONE = 0
     EFFECT_BLACK_WHITE = 1
     EFFECT_SEPIA = 2
@@ -24,7 +24,7 @@ class Picture(Observable):
     MOVE_ACCEL = 1
     MOVE_DELAYED = 2
 
-    def __init__(self, filename):
+    def __init__(self, filename: str):
         Observable.__init__(self)
         self._filename = filename
         self._startRect = (0, 0, 1280, 720)
@@ -57,111 +57,111 @@ class Picture(Observable):
         clone.SetTransitionDuration(self._transDur)
         return clone
 
-    def GetFilename(self):
+    def GetFilename(self) -> str:
         return self._filename
 
-    def SetStartRect(self, rect):
+    def SetStartRect(self, rect: tuple[int, int, int, int]):
         if rect == self._startRect or self._isDummy:
             return
-        self._startRect = [round(int(v)) for v in rect]
+        self._startRect = (int(rect[0]), int(rect[1]), int(rect[2]), int(rect[3]))
         self.Notify("start")
 
-    def GetStartRect(self):
+    def GetStartRect(self) -> tuple[int, int, int, int]:
         return self._startRect
 
-    def SetTargetRect(self, rect):
+    def SetTargetRect(self, rect: tuple[int, int, int, int]):
         if rect == self._targetRect or self._isDummy:
             return
-        self._targetRect = [round(int(v)) for v in rect]
+        self._targetRect = (int(rect[0]), int(rect[1]), int(rect[2]), int(rect[3]))
         self.Notify("target")
 
-    def GetTargetRect(self):
+    def GetTargetRect(self) -> tuple[int, int, int, int]:
         return self._targetRect
 
-    def SetDummy(self, isDummy):
+    def SetDummy(self, isDummy: bool):
         self._isDummy = isDummy
 
-    def IsDummy(self):
+    def IsDummy(self) -> bool:
         return self._isDummy
 
-    def SetDuration(self, duration):
+    def SetDuration(self, duration: float):
         if duration == self._duration:
             return
         self._duration = duration
         self.Notify("duration")
 
-    def GetDuration(self):
+    def GetDuration(self) -> float:
         return self._duration
 
-    def SetMovement(self, movement):
+    def SetMovement(self, movement: int):
         if movement == self._movement:
             return
         self._movement = movement
         self.Notify("movement")
 
-    def GetMovement(self):
+    def GetMovement(self) -> int:
         return self._movement
 
-    def SetComment(self, comment):
+    def SetComment(self, comment: str):
         if comment == self._comment:
             return
         self._comment = comment
-        self.Notify('comment')
+        self.Notify("comment")
 
-    def GetComment(self):
+    def GetComment(self) -> str:
         return self._comment
 
-    def SetEffect(self, effect):
+    def SetEffect(self, effect: int):
         if effect == self._effect:
             return
         self._effect = effect
-        self.Notify('effect')
+        self.Notify("effect")
         self.Notify("bitmap")
 
-    def GetEffect(self):
+    def GetEffect(self) -> int:
         return self._effect
 
-    def SetRotation(self, rotation):
+    def SetRotation(self, rotation: int):
         for __ in range(abs(rotation)):
             self.__Rotate(rotation > 0)
         self.Notify("rotation")
 
-    def GetRotation(self):
+    def GetRotation(self) -> int:
         return self._rotation
 
-    def SetWidth(self, width):
+    def SetWidth(self, width: int):
         self._width = width
 
-    def GetWidth(self):
+    def GetWidth(self) -> int:
         if self._width == -1:
-            logging.debug("width not set yet!")
+            LOGGER.debug("width not set yet!")
         return self._width
 
-    def SetHeight(self, height):
+    def SetHeight(self, height: int):
         self._height = height
 
-    def GetHeight(self):
+    def GetHeight(self) -> int:
         if self._height == -1:
-            logging.debug("height not set yet!")
+            LOGGER.debug("height not set yet!")
         return self._height
 
-    def SetTransition(self, transition):
+    def SetTransition(self, transition: int):
         if transition == self._trans:
             return
         self._trans = transition
-        self.Notify('transition')
-        self.Notify('duration')  # if set to no transition
+        self.Notify("transition")
+        self.Notify("duration")  # if set to no transition
 
-    def GetTransition(self):
+    def GetTransition(self) -> int:
         return self._trans
 
-    def SetTransitionDuration(self, transDur):
+    def SetTransitionDuration(self, transDur: float):
         if transDur == self._transDur:
             return
         self._transDur = transDur
-        self.Notify('duration')
+        self.Notify("duration")
 
-    def GetTransitionDuration(self, rawValue=False):
+    def GetTransitionDuration(self, rawValue: bool = False) -> float:
         if not rawValue and self._trans == Picture.TRANS_NONE:
             return 0.0
         return self._transDur
@@ -182,8 +182,6 @@ class Picture(Observable):
         self.__Rotate(clockwise)
         self.Notify("bitmap")
 
-    def GetKey(self):
-        key = "%s:%s:%s" % (self.GetFilename(),
-                            self.GetRotation(),
-                            self.GetEffect())
+    def GetKey(self) -> str:
+        key = f"{self.GetFilename()}:{self.GetRotation()}:{self.GetEffect()}"
         return key

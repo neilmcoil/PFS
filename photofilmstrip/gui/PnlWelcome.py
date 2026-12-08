@@ -1,29 +1,26 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2010 Jens Goepfert
 #
-
 import os
+from typing import ClassVar
+
 import wx
+import wx.adv
 import wx.html
 import wx.lib.wxpTag  # import needed to initialize html tag 'wxp'; pylint: disable=unused-import
-import wx.adv
 
 from photofilmstrip import Constants
+from photofilmstrip.core import PILBackend
+from photofilmstrip.core.ProjectFile import ProjectFile
+from photofilmstrip.gui.Art import Art
+from photofilmstrip.gui.ctrls.IconLabelLink import IconLabelLink
 from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.lib.UpdateChecker import UpdateChecker
 
-from photofilmstrip.core.ProjectFile import ProjectFile
-from photofilmstrip.core import PILBackend
-
-from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.ctrls.IconLabelLink import IconLabelLink
-
 
 class PnlWelcome(wx.Panel):
-
     def __init__(self, parent, frmMain):
         wx.Panel.__init__(self, parent)
         self.SetBackgroundStyle(wx.BG_STYLE_CUSTOM)
@@ -44,7 +41,9 @@ class PnlWelcome(wx.Panel):
         self.pnlHtmlBackground = wx.Panel(self)
         self.pnlHtmlBackground.SetBackgroundColour(Art.GetColour())
 
-        self.htmlWin = wx.html.HtmlWindow(self.pnlHtmlBackground, -1, style=wx.NO_BORDER)
+        self.htmlWin = wx.html.HtmlWindow(
+            self.pnlHtmlBackground, -1, style=wx.NO_BORDER
+        )
         self.htmlWin.SetBackgroundStyle(wx.BG_STYLE_SYSTEM)
         self.htmlWin.Bind(EVT_LINK, self.OnLinkClicked)
         self.htmlWin.Bind(wx.adv.EVT_HYPERLINK, self.OnClearHistory)
@@ -53,13 +52,17 @@ class PnlWelcome(wx.Panel):
         sizerHtmlBackground = wx.BoxSizer(wx.HORIZONTAL)
         sizerHtmlBackground.Add(self.htmlWin, 1, wx.EXPAND | wx.ALL, 8)
 
-        self.bmpFilmstrip = Art.GetBitmap('PFS_FILMSTRIP', size=(407, 493))
+        self.bmpFilmstrip = Art.GetBitmap("PFS_FILMSTRIP", size=(407, 493))
 
-        self.cmdNew = wx.BitmapButton(self, -1, Art.GetBitmap('PFS_PROJECT_NEW', size=(64, 64)))
+        self.cmdNew = wx.BitmapButton(
+            self, -1, Art.GetBitmap("PFS_PROJECT_NEW", size=(64, 64))
+        )
         self.cmdNew.SetToolTip(_("Create new slideshow"))
         self.cmdNew.Bind(wx.EVT_BUTTON, self.__frmMain.OnSlideshow)
 
-        self.cmdOpen = wx.BitmapButton(self, -1, Art.GetBitmap('PFS_PROJECT_OPEN', size=(64, 64)))
+        self.cmdOpen = wx.BitmapButton(
+            self, -1, Art.GetBitmap("PFS_PROJECT_OPEN", size=(64, 64))
+        )
         self.cmdOpen.SetToolTip(_("Open existing project"))
         self.cmdOpen.Bind(wx.EVT_BUTTON, self.__frmMain.OnProjectLoad)
 
@@ -98,11 +101,11 @@ class PnlWelcome(wx.Panel):
             fileHistory = Settings().GetFileHistory()
             for recentFile in fileHistory:
                 if ProjectFile(filename=recentFile).IsOk():
-                    htmlPart = """<td align="center" valign="bottom">
+                    htmlPart = f"""<td align="center" valign="bottom">
                         <wxp module="photofilmstrip.gui.PnlWelcome" class="LinkOpenPfs">
-                            <param name="filename" value="%s">
+                            <param name="filename" value="{recentFile}">
                         </wxp>
-                    </td>""" % recentFile
+                    </td>"""
                     htmlParts.append(htmlPart)
 
             breakAt = 4
@@ -122,11 +125,13 @@ class PnlWelcome(wx.Panel):
 
             self.htmlRecentProjects = "".join(htmlParts)
 
-        html = HTML_TEMPLATE % {'title': self.htmlTitle,
-                                 'text': self.htmlText,
-                                 'htmlRecentProjects': self.htmlRecentProjects,
-                                 'htmlHistoryAction': self.htmlHistoryAction,
-                                 'htmlUpdate': self.htmlUpdate}
+        html = HTML_TEMPLATE % {
+            "title": self.htmlTitle,
+            "text": self.htmlText,
+            "htmlRecentProjects": self.htmlRecentProjects,
+            "htmlHistoryAction": self.htmlHistoryAction,
+            "htmlUpdate": self.htmlUpdate,
+        }
 
         self.htmlWin.SetPage(html)
 
@@ -136,26 +141,27 @@ class PnlWelcome(wx.Panel):
             return
         if not self.__updateChecker.IsOk():
             return
-#        if not self.__updateChecker.IsNewer(Settings().GetLastKnownVersion()):
-#            return
+        # if not self.__updateChecker.IsNewer(Settings().GetLastKnownVersion()):
+        #     return
         if not self.__updateChecker.IsNewer(Constants.APP_VERSION):
             return
 
         Settings().SetLastKnownVersion(self.__updateChecker.GetVersion())
 
-        html = """<h3 align="center">%(title)s</h3>
+        html = """<h3 align="center">{title}</h3>
   <center>
     <wxp module="photofilmstrip.gui.PnlWelcome" class="PfsHyperlink">
-        <param name="label" value="Download %(appname)s %(version)s">
+        <param name="label" value="Download {appname} {version}">
     </wxp>
   </center>
-  <p>%(msg)s</p>
-  <pre>%(changes)s</pre>""" % {"title": _("Update available"),
-                               "appname": Constants.APP_NAME,
-                               "version": self.__updateChecker.GetVersion(),
-                               "msg": _("The following changes has been made:"),
-                               "changes": self.__updateChecker.GetChanges(),
-                               "url": Constants.APP_URL}
+  <p>{msg}</p>
+  <pre>{changes}</pre>""".format(
+            title=_("Update available"),
+            appname=Constants.APP_NAME,
+            version=self.__updateChecker.GetVersion(),
+            msg=_("The following changes has been made:"),
+            changes=self.__updateChecker.GetChanges(),
+        )
 
         self.htmlUpdate = html
         self.RefreshPage(withHistory=False)
@@ -171,17 +177,32 @@ class PnlWelcome(wx.Panel):
         dc.Clear()
 
         rect = wx.Rect(0, 180, sz[0], sz[1])
-        dc.GradientFillLinear(rect,
-                              wx.SystemSettings.GetColour(wx.SYS_COLOUR_BTNFACE),
-                              wx.Colour(52, 73, 94),
-                              wx.SOUTH)
+        dc.GradientFillLinear(
+            rect,
+            wx.SystemSettings.GetColour(wx.SYS_COLOUR_BTNFACE),
+            wx.Colour(52, 73, 94),
+            wx.SOUTH,
+        )
 
-        font = wx.Font(28, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD, False, 'Tahoma')
+        font = wx.Font(
+            28,
+            wx.FONTFAMILY_DEFAULT,
+            wx.FONTSTYLE_NORMAL,
+            wx.FONTWEIGHT_BOLD,
+            False,
+            "Tahoma",
+        )
         dc.SetFont(font)
         dc.SetTextForeground(wx.Colour(99, 102, 106))
-        dc.DrawLabel(self.title, wx.Rect(0, 10, sz[0], 75), wx.ALIGN_CENTER_HORIZONTAL | wx.ALIGN_CENTER_VERTICAL)
+        dc.DrawLabel(
+            self.title,
+            wx.Rect(0, 10, sz[0], 75),
+            wx.ALIGN_CENTER_HORIZONTAL | wx.ALIGN_CENTER_VERTICAL,
+        )
 
-        dc.DrawBitmap(self.bmpFilmstrip, 10, sz[1] - self.bmpFilmstrip.GetSize()[1] - 30)
+        dc.DrawBitmap(
+            self.bmpFilmstrip, 10, sz[1] - self.bmpFilmstrip.GetSize()[1] - 30
+        )
 
     def OnLinkClicked(self, event):
         filename = event.GetFilename()
@@ -197,8 +218,7 @@ class PnlWelcome(wx.Panel):
 
 
 class LinkOpenPfs(IconLabelLink):
-
-    BMP_MAP = {}
+    BMP_MAP: ClassVar[dict[str, tuple[wx.Bitmap, str]]] = {}
 
     def __init__(self, parent, size=wx.DefaultSize, filename=None):
         self.filename = filename
@@ -212,15 +232,19 @@ class LinkOpenPfs(IconLabelLink):
                 bmp = wxImg.ConvertToBitmap()
             else:
                 bmp = Art.GetBitmap("PFS_ICON", size=parent.FromDIP(wx.Size(48, 48)))
-            descr = "%d images" % imgCount
+            descr = _("{} images").format(imgCount)
             LinkOpenPfs.BMP_MAP[filename] = (bmp, descr)
 
         bmp, descr = LinkOpenPfs.BMP_MAP[filename]
 
-        IconLabelLink.__init__(self, parent, size,
-                               os.path.splitext(os.path.basename(filename))[0],
-                               bmp,
-                               descr)
+        IconLabelLink.__init__(
+            self,
+            parent,
+            size,
+            os.path.splitext(os.path.basename(filename))[0],
+            bmp,
+            descr,
+        )
 
     def OnClick(self):
         evt = LinkClickedEvent(self.GetParent().GetId(), self.filename)
@@ -228,11 +252,10 @@ class LinkOpenPfs(IconLabelLink):
 
 
 EVT_LINK_TYPE = wx.NewEventType()
-EVT_LINK = wx.PyEventBinder(EVT_LINK_TYPE, 1)
+EVT_LINK: wx.PyEventBinder = wx.PyEventBinder(EVT_LINK_TYPE, 1)
 
 
 class LinkClickedEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId, filename):
         wx.PyCommandEvent.__init__(self, EVT_LINK_TYPE, wxId)
         self._filename = filename
@@ -242,19 +265,20 @@ class LinkClickedEvent(wx.PyCommandEvent):
 
 
 class ClearHistoryLink(wx.adv.HyperlinkCtrl):
-
     def __init__(self, parent, size=wx.DefaultSize):
-        wx.adv.HyperlinkCtrl.__init__(self, parent, -1, _("Clear list"),
-                                     "clear-history", size=size)
+        wx.adv.HyperlinkCtrl.__init__(
+            self, parent, -1, _("Clear list"), "clear-history", size=size
+        )
         self.SetBackgroundColour(parent.GetBackgroundColour())
-        self.SetToolTip(_("Removes all entries from this list. The project files are kept."))
+        self.SetToolTip(
+            _("Removes all entries from this list. The project files are kept.")
+        )
 
     def AcceptsFocus(self):
         return False
 
 
 class PfsHyperlink(wx.adv.HyperlinkCtrl):
-
     def __init__(self, parent, size=wx.DefaultSize, label=""):
         wx.adv.HyperlinkCtrl.__init__(self, parent, -1, label, size=size)
         self.SetBackgroundColour(parent.GetBackgroundColour())

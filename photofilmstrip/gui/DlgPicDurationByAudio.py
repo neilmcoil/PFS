@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -13,23 +12,29 @@ from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
 
 
 class DlgPicDurationByAudio(wx.Dialog):
-
     def __init__(self, parent, audioFile, expectedSteps):
-        '''
+        """
         :type parent: wx.Window
         :type audioFile: str
         :type expectedSteps: int
-        '''
-        wx.Dialog.__init__(self, parent, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        """
+        wx.Dialog.__init__(
+            self, parent, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
+        )
         self.SetTitle(_("Adjust picture durations"))
 
         self.pnlHdr = PnlDlgHeader(self)
         self.pnlHdr.SetTitle(_("Adjust picture durations to audio file"))
-        self.pnlHdr.SetBitmap(Art.GetBitmapBundle('PFS_MUSIC_DURATION', wx.ART_MESSAGE_BOX))
+        self.pnlHdr.SetBitmap(
+            Art.GetBitmapBundle("PFS_MUSIC_DURATION", wx.ART_MESSAGE_BOX)
+        )
 
         szMsg = self.CreateTextSizer(
-            _("Find your picture duration by playing the audio file of your project and\n"
-              "pressing the hit button to apply the current playing time."))
+            _(
+                "Find your picture duration by playing the audio file of your project and\n"
+                "pressing the hit button to apply the current playing time."
+            )
+        )
 
         self.stAudio = wx.StaticText(self, wx.ID_ANY, style=wx.ST_NO_AUTORESIZE)
         font = self.stAudio.GetFont()
@@ -48,8 +53,8 @@ class DlgPicDurationByAudio(wx.Dialog):
         self.btnHit.Disable()
         self.btnHit.Bind(wx.EVT_BUTTON, self.__OnHit)
 
-        self.btnCancel = wx.Button(self, wx.ID_CANCEL, _('&Cancel'))
-        self.btnOk = wx.Button(self, wx.ID_OK, _('&Ok'))
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL, _("&Cancel"))
+        self.btnOk = wx.Button(self, wx.ID_OK, _("&Ok"))
 
         szButtons = wx.BoxSizer(wx.HORIZONTAL)
         szButtons.Add(self.btnPlay, flag=wx.RIGHT, border=self.FromDIP(8))
@@ -91,8 +96,7 @@ class DlgPicDurationByAudio(wx.Dialog):
             if self.__player.IsPlaying():
                 posMiliSecs = self.__player.GetPosition()
                 if posMiliSecs:
-                    self.stAudio.SetLabel(
-                        self.__CreateAudioInfoText(posMiliSecs))
+                    self.stAudio.SetLabel(self.__CreateAudioInfoText(posMiliSecs))
             else:
                 self.__ProcessStop()
 
@@ -109,7 +113,7 @@ class DlgPicDurationByAudio(wx.Dialog):
             self.__lastTime = 0
             self.__duration = self.__player.GetLength()
             self.__player.Play()
-#             self.__player.SetPosition(5000)
+            # self.__player.SetPosition(5000)
 
             self.btnHit.SetFocus()
         else:
@@ -169,18 +173,16 @@ class DlgPicDurationByAudio(wx.Dialog):
         if milliSecs is None:
             return "--:--:--,--"
         else:
-            secs = milliSecs // 1000.0
-            hours = int(secs / 3600.0)
-            minutes = int(secs / 60.0) % 60
-            seconds = int(secs) % 60
-            frac = ((milliSecs / 1000.0) % 1) * 1000
-            return "%02d:%02d:%02d,%03d" % (hours, minutes, seconds, frac)
+            secs, frac = divmod(int(milliSecs), 1000)
+            hours, secs = divmod(secs, 3600)
+            minutes, seconds = divmod(secs, 60)
+            return f"{hours:02d}:{minutes:02d}:{seconds:02d},{frac:03d}"
 
     def __CreateAudioInfoText(self, posMiliSecs):
         return "{}: {}".format(_("Playing time"), self.__TimeToStr(posMiliSecs))
 
     def __CreateDurationText(self, idx, value):
-        return "{}: {}".format(idx + 1, self.__TimeToStr(value))
+        return f"{idx + 1}: {self.__TimeToStr(value)}"
 
     def GetDurations(self):
         result = []
@@ -196,26 +198,32 @@ class DlgPicDurationByAudio(wx.Dialog):
 
     @staticmethod
     def Interact(parent, project):
-        '''
+        """
         :type parent: wx.Window
         :type project: photofilmstrip.core.Project.Project
-        '''
+        """
         pics = project.GetPictures()
         if len(pics) == 0:
             return
         if len(project.GetAudioFiles()) == 0:
-            dlg = wx.MessageDialog(parent,
-                                   _("Your project does not have an audio file configured."),
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                parent,
+                _("Your project does not have an audio file configured."),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
             return
         if len(project.GetAudioFiles()) > 1:
-            dlg = wx.MessageDialog(parent,
-                                   _("Your project uses more than one audio file. Currently the durations can be adjusted only for one audio file."),
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                parent,
+                _(
+                    "Your project uses more than one audio file. Currently the durations can be adjusted only for one audio file."
+                ),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
             return

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,22 +8,19 @@ import os
 
 import wx
 
-from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.util.ImageCache import EVT_THUMB_READY
 from photofilmstrip.gui.helper import ChopText
+from photofilmstrip.gui.util.ImageCache import EVT_THUMB_READY
 
 EVT_CHANGED_TYPE = wx.NewEventType()
-EVT_CHANGED = wx.PyEventBinder(EVT_CHANGED_TYPE, 1)
+EVT_CHANGED: wx.PyEventBinder = wx.PyEventBinder(EVT_CHANGED_TYPE, 1)
 
 
 class ChangedEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId):
         wx.PyCommandEvent.__init__(self, EVT_CHANGED_TYPE, wxId)
 
 
 class PhotoFilmStripList(wx.ScrolledWindow):
-
     GAP = 10
     BORDER = 45
     THUMB_HEIGHT = 120
@@ -34,13 +30,24 @@ class PhotoFilmStripList(wx.ScrolledWindow):
     HOLE_MARGIN = 6  # distance to thumb
     LABEL_MARGIN = 8
 
-    def __init__(self, parent, id=-1,
-                 pos=wx.DefaultPosition, size=wx.DefaultSize,
-                 style=wx.HSCROLL | wx.VSCROLL, name='PhotoFilmStripList'):
+    def __init__(
+        self,
+        parent,
+        id=-1,
+        pos=wx.DefaultPosition,
+        size=wx.DefaultSize,
+        style=wx.HSCROLL | wx.VSCROLL,
+        name="PhotoFilmStripList",
+    ):
         wx.ScrolledWindow.__init__(self, parent, id, pos, size, style, name)
         self.SetBackgroundStyle(wx.BG_STYLE_CUSTOM)
         self.SetBackgroundColour(wx.BLACK)
-        clientSize = wx.Size(-1, self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER) + wx.SystemSettings.GetMetric(wx.SYS_HSCROLL_Y))
+        clientSize = wx.Size(
+            -1,
+            self.THUMB_HEIGHT
+            + self.FromDIP(2 * self.BORDER)
+            + wx.SystemSettings.GetMetric(wx.SYS_HSCROLL_Y),
+        )
         self.SetSizeHints(clientSize, clientSize)
 
         self.__imageCache = None
@@ -70,7 +77,12 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         self.Bind(EVT_THUMB_READY, self.__OnThumbReady)
 
     def OnDpiChanged(self, event):
-        clientSize = wx.Size(-1, self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER) + wx.SystemSettings.GetMetric(wx.SYS_HSCROLL_Y))
+        clientSize = wx.Size(
+            -1,
+            self.THUMB_HEIGHT
+            + self.FromDIP(2 * self.BORDER)
+            + wx.SystemSettings.GetMetric(wx.SYS_HSCROLL_Y),
+        )
         self.SetSizeHints(clientSize, clientSize)
 
         self.Layout()
@@ -96,7 +108,7 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         pdc = wx.BufferedPaintDC(self)
         try:
             dc = wx.GCDC(pdc)
-        except Exception:
+        except:
             dc = pdc
 
         dc.SetBackground(wx.BLACK_BRUSH)
@@ -129,7 +141,16 @@ class PhotoFilmStripList(wx.ScrolledWindow):
                     if idx <= self.__dropIdx and idx > self.__dragIdx:
                         diaNo -= 1
 
-                    self.__DrawDia(dc, diaRect, diaRect.x + vx, bmp, str(diaNo), label, idx in self.__selIdxs, idx == self.__hvrIdx)
+                    self.__DrawDia(
+                        dc,
+                        diaRect,
+                        diaRect.x + vx,
+                        bmp,
+                        str(diaNo),
+                        label,
+                        idx in self.__selIdxs,
+                        idx == self.__hvrIdx,
+                    )
                 else:
                     break
 
@@ -152,11 +173,11 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         diaNo = str(picIdx + 1)
         label = os.path.splitext(os.path.basename(pic.GetFilename()))[0]
 
-        dc = wx.MemoryDC(bmp)
+        mdc = wx.MemoryDC(bmp)
         try:
-            dc = wx.GCDC(dc)
-        except Exception:
-            pass
+            dc = wx.GCDC(mdc)
+        except:
+            dc = mdc
 
         if dropIdx is not None:
             diaNo = str(dropIdx + 1)
@@ -166,10 +187,22 @@ class PhotoFilmStripList(wx.ScrolledWindow):
                 holeOffset = dropRect.right + 1 - diaRect.width
 
         diaRect.SetX(0)
-        self.__DrawDia(dc, diaRect, holeOffset, thumbBmp, diaNo, label, selected, highlighted)
+        self.__DrawDia(
+            dc, diaRect, holeOffset, thumbBmp, diaNo, label, selected, highlighted
+        )
         return bmp
 
-    def __DrawDia(self, dc, rect, holeOffset, thumbBmp, diaNo, label, selected=False, highlighted=False):
+    def __DrawDia(
+        self,
+        dc,
+        rect,
+        holeOffset,
+        thumbBmp,
+        diaNo,
+        label,
+        selected=False,
+        highlighted=False,
+    ):
         font = wx.SystemSettings.GetFont(wx.SYS_ANSI_FIXED_FONT)
         font.SetPointSize(9)
         dc.SetFont(font)
@@ -179,9 +212,15 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         bmpX = rect.x + self.FromDIP(self.GAP // 2)
         bmpY = (rect.height - thumbBmp.GetHeight()) // 2
 
-        holeX = rect.x + self.FromDIP(self.GAP // 2) - (holeOffset % self.FromDIP(self.HOLE_WIDTH + self.HOLE_PADDING))
+        holeX = (
+            rect.x
+            + self.FromDIP(self.GAP // 2)
+            - (holeOffset % self.FromDIP(self.HOLE_WIDTH + self.HOLE_PADDING))
+        )
 
-        dc.SetClippingRegion(rect.GetX(), rect.GetY(), rect.GetWidth(), rect.GetHeight())
+        dc.SetClippingRegion(
+            rect.GetX(), rect.GetY(), rect.GetWidth(), rect.GetHeight()
+        )
 
         if selected:
             dc.SetBackground(wx.Brush(wx.Colour(38, 54, 70)))
@@ -189,7 +228,12 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             dc.SetPen(wx.Pen(wx.Colour(237, 156, 0)))
             dc.SetBrush(wx.Brush(wx.Colour(237, 156, 0)))
             dc.DrawRectangle(rect.x, 0, rect.right + self.FromDIP(1), self.FromDIP(3))
-            dc.DrawRectangle(rect.x, rect.bottom - self.FromDIP(2), rect.right + self.FromDIP(1), rect.bottom)
+            dc.DrawRectangle(
+                rect.x,
+                rect.bottom - self.FromDIP(2),
+                rect.right + self.FromDIP(1),
+                rect.bottom,
+            )
         else:
             dc.SetBackground(wx.BLACK_BRUSH)
             dc.Clear()
@@ -202,12 +246,32 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         label, labelWidth = ChopText(dc, label, thumbBmp.GetWidth())
 
         dc.DrawBitmap(thumbBmp, bmpX, bmpY, True)
-        dc.DrawText(diaNo, rect.x + (rect.width - diaNoWidth) // 2, self.FromDIP(self.LABEL_MARGIN - 3))
-        dc.DrawText(label, rect.x + (rect.width - labelWidth) // 2, rect.height - self.FromDIP(self.LABEL_MARGIN) - textHeight)
+        dc.DrawText(
+            diaNo,
+            rect.x + (rect.width - diaNoWidth) // 2,
+            self.FromDIP(self.LABEL_MARGIN - 3),
+        )
+        dc.DrawText(
+            label,
+            rect.x + (rect.width - labelWidth) // 2,
+            rect.height - self.FromDIP(self.LABEL_MARGIN) - textHeight,
+        )
 
         while holeX <= rect.right + 1:
-            dc.DrawRoundedRectangle(holeX, self.FromDIP(self.BORDER - self.HOLE_MARGIN - self.HOLE_HEIGHT), self.FromDIP(self.HOLE_WIDTH), self.FromDIP(self.HOLE_HEIGHT), self.FromDIP(2))
-            dc.DrawRoundedRectangle(holeX, self.FromDIP(self.BORDER + self.HOLE_MARGIN) + self.THUMB_HEIGHT, self.FromDIP(self.HOLE_WIDTH), self.FromDIP(self.HOLE_HEIGHT), self.FromDIP(2))
+            dc.DrawRoundedRectangle(
+                holeX,
+                self.FromDIP(self.BORDER - self.HOLE_MARGIN - self.HOLE_HEIGHT),
+                self.FromDIP(self.HOLE_WIDTH),
+                self.FromDIP(self.HOLE_HEIGHT),
+                self.FromDIP(2),
+            )
+            dc.DrawRoundedRectangle(
+                holeX,
+                self.FromDIP(self.BORDER + self.HOLE_MARGIN) + self.THUMB_HEIGHT,
+                self.FromDIP(self.HOLE_WIDTH),
+                self.FromDIP(self.HOLE_HEIGHT),
+                self.FromDIP(2),
+            )
             holeX += self.FromDIP(self.HOLE_WIDTH + self.HOLE_PADDING)
 
         if highlighted:
@@ -238,10 +302,9 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         mPos = event.GetPosition()
         unscrolledPos = self.CalcUnscrolledPosition(mPos)
         idx = self.HitTest(mPos)
-        if event.Moving():
-            if idx != self.__hvrIdx:
-                self.__hvrIdx = idx
-                self.Refresh()
+        if event.Moving() and idx != self.__hvrIdx:
+            self.__hvrIdx = idx
+            self.Refresh()
 
         if event.Dragging():
             if idx != -1:
@@ -264,7 +327,9 @@ class PhotoFilmStripList(wx.ScrolledWindow):
 
             elif self.__dragBmpIdx != self.__dropIdx:
                 self.__dragBmpIdx = self.__dropIdx
-                self.__dragBmp = self.__CreateDiaBmp(self.__dragIdx, True, True, self.__dropIdx)
+                self.__dragBmp = self.__CreateDiaBmp(
+                    self.__dragIdx, True, True, self.__dropIdx
+                )
 
             self.Refresh()
 
@@ -272,22 +337,21 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             self.__hvrIdx = -1
             self.Refresh()
 
-        if event.LeftDown() and not event.Dragging():
-            if idx != -1:
-                if event.ControlDown():
-                    self.Select(idx, idx not in self.__selIdxs, False)
-                elif event.ShiftDown():
-                    if not self.__selIdxs:
-                        # nothing selected
-                        self.Select(idx)
-                    else:
-                        step = 1 if idx > self.__selIdxs[0] else -1
-                        for ct, _idx in enumerate(range(self.__selIdxs[0],
-                                                        idx + step,
-                                                        step)):
-                            self.Select(_idx, deselectOthers=ct == 0)
-                else:
+        if event.LeftDown() and not event.Dragging() and idx != -1:
+            if event.ControlDown():
+                self.Select(idx, idx not in self.__selIdxs, False)
+            elif event.ShiftDown():
+                if not self.__selIdxs:
+                    # nothing selected
                     self.Select(idx)
+                else:
+                    step = 1 if idx > self.__selIdxs[0] else -1
+                    for ct, _idx in enumerate(
+                        range(self.__selIdxs[0], idx + step, step)
+                    ):
+                        self.Select(_idx, deselectOthers=ct == 0)
+            else:
+                self.Select(idx)
 
         if event.LeftUp() and self.__dragIdx != -1:
             self.__FinishDnD()
@@ -316,14 +380,12 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             sel = -1
         if key == wx.WXK_LEFT:
             if sel > 0:
-                self.Select(sel - 1,
-                            deselectOthers=not event.ShiftDown())
+                self.Select(sel - 1, deselectOthers=not event.ShiftDown())
                 self.EnsureVisible(sel - 1)
 
         elif key == wx.WXK_RIGHT:
             if sel < self.GetItemCount() - 1:
-                self.Select(sel + 1,
-                            deselectOthers=not event.ShiftDown())
+                self.Select(sel + 1, deselectOthers=not event.ShiftDown())
                 self.EnsureVisible(sel + 1)
 
         elif key == wx.WXK_END:
@@ -381,7 +443,7 @@ class PhotoFilmStripList(wx.ScrolledWindow):
     def GetThumbSize(self, pic):
         aspect = pic.GetWidth() / pic.GetHeight()
         thumbHeight = self.THUMB_HEIGHT
-        thumbWidth = int(round(thumbHeight * aspect))
+        thumbWidth = round(thumbHeight * aspect)
         return thumbWidth, thumbHeight
 
     def GetDiaRect(self, idx):
@@ -390,7 +452,12 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             thumbWidth = self.__imageCache.GetThumbBmp(pic).GetWidth()
 
             if idx == picIdx:
-                rect = wx.Rect(sx, 0, thumbWidth + self.FromDIP(self.GAP), self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER))
+                rect = wx.Rect(
+                    sx,
+                    0,
+                    thumbWidth + self.FromDIP(self.GAP),
+                    self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER),
+                )
                 return rect
 
             sx += thumbWidth + self.FromDIP(self.GAP)
@@ -401,24 +468,28 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         for idx, pic in enumerate(self.__pictures):
             thumbWidth = self.__imageCache.GetThumbBmp(pic).GetWidth()
 
-            rect = wx.Rect(sx, 0, thumbWidth + self.FromDIP(self.GAP), self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER))
+            rect = wx.Rect(
+                sx,
+                0,
+                thumbWidth + self.FromDIP(self.GAP),
+                self.THUMB_HEIGHT + self.FromDIP(2 * self.BORDER),
+            )
             if rect.Contains(pos):
                 return idx
 
             sx += thumbWidth + self.FromDIP(self.GAP)
         return -1
 
-#    def AddPicture(self, pic):
-#        self.__pictures.append(pic)
-#        self.__UpdateVirtualSize()
-#        self._SendChangedEvent()
+    # def AddPicture(self, pic):
+    #     self.__pictures.append(pic)
+    #     self.__UpdateVirtualSize()
+    #     self._SendChangedEvent()
 
     def InsertPicture(self, idx, pic):
         self.__pictures.insert(idx, pic)
 
         for i in range(len(self.__selIdxs)):
-            if self.__selIdxs[i] >= idx \
-            and self.__selIdxs[i] + 1 not in self.__selIdxs:
+            if self.__selIdxs[i] >= idx and self.__selIdxs[i] + 1 not in self.__selIdxs:
                 self.__selIdxs[i] += 1
 
         if not self.IsFrozen():
@@ -437,16 +508,14 @@ class PhotoFilmStripList(wx.ScrolledWindow):
         if idx in self.__selIdxs:
             self.__selIdxs.remove(idx)
 
-        if firstSel != idx \
-        and firstSel not in self.__selIdxs:
+        if firstSel != idx and firstSel not in self.__selIdxs:
             self.__selIdxs.insert(0, firstSel)
 
         if len(self.__selIdxs) == 0:
             self.__selIdxs.append(firstSel)
 
         for i in range(len(self.__selIdxs)):
-            if self.__selIdxs[i] > idx \
-            and self.__selIdxs[i] - 1 not in self.__selIdxs:
+            if self.__selIdxs[i] > idx and self.__selIdxs[i] - 1 not in self.__selIdxs:
                 self.__selIdxs[i] -= 1
 
         if len(self.__pictures) == 0:
@@ -511,8 +580,8 @@ class PhotoFilmStripList(wx.ScrolledWindow):
             evt = None
             if newSel != self.__selIdxs:
                 evt = wx.ListEvent(wx.EVT_LIST_ITEM_SELECTED.typeId, self.GetId())
-#                evt.m_itemIndex = newSelIdx
-#                evt.m_oldItemIndex = self.__selIdx
+                # evt.m_itemIndex = newSelIdx
+                # evt.m_oldItemIndex = self.__selIdx
 
             self.__selIdxs = newSel
             self.Refresh()

@@ -1,32 +1,34 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2010 Jens Goepfert
 #
+from __future__ import annotations
 
-import codecs
 import os
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .Picture import Picture
 
 
-class SubtitleSrt(object):
-
-    def __init__(self, outFile, factor=1.0):
+class SubtitleSrt:
+    def __init__(self, outFile: str, factor: float = 1.0):
         self.__outFile = outFile
         self.__curTime = 0.0
         self.__factor = factor
 
-    def __FormatTime(self, totalSecs):
+    def __FormatTime(self, totalSecs: float) -> str:
         hours = int(totalSecs / 3600.0)
         minutes = int(totalSecs / 60.0) % 60
         seconds = int(totalSecs) % 60
         frac = int((totalSecs - int(totalSecs)) * 1000.0)
-        return "%02d:%02d:%02d,%03d" % (hours, minutes, seconds, frac)
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d},{frac:03d}"
 
-    def __GetPicDuration(self, pic):
+    def __GetPicDuration(self, pic: Picture) -> float:
         return pic.GetDuration() * self.__factor
 
-    def __ProcessPic(self, idx, pic):
+    def __ProcessPic(self, idx: int, pic: Picture) -> str | None:
         text = pic.GetComment().strip()
         if not text:
             return None
@@ -34,54 +36,54 @@ class SubtitleSrt(object):
         start = self.__FormatTime(self.__curTime)
         end = self.__FormatTime(self.__curTime + self.__GetPicDuration(pic))
 
-        result = "%(idx)d\n" \
-                 "%(start)s --> %(end)s\n" \
-                 "%(text)s\n" \
-                 "\n" % {'idx': idx,
-                         'start': start,
-                         'end': end,
-                         'text': text}
+        result = f"{idx:d}\n{start} --> {end}\n{text}\n\n"
 
         return result
 
-    def Start(self, pics):
+    def Start(self, pics: list[Picture]) -> None:
         if self.__outFile is None:
             return
         idx = 1
-        fd = codecs.open(self.__outFile + ".srt", 'w', "utf-8", "replace")
-        fd.write(codecs.BOM_UTF8.decode("utf-8"))
-        for pic in pics:
-            data = self.__ProcessPic(idx, pic)
-            if data is not None:
-                idx += 1
-                fd.write(data)
+        with open(
+            self.__outFile + ".srt",
+            "w",
+            encoding="utf-8-sig",
+            errors="replace",
+            newline="",
+        ) as fd:
+            for pic in pics:
+                data = self.__ProcessPic(idx, pic)
+                if data is not None:
+                    idx += 1
+                    fd.write(data)
 
-            self.__curTime += self.__GetPicDuration(pic) + \
-                              (pic.GetTransitionDuration() * self.__factor)
+                self.__curTime += self.__GetPicDuration(pic) + (
+                    pic.GetTransitionDuration() * self.__factor
+                )
 
-        fd.close()
 
-
-class SrtParser(object):
-
-    def __init__(self, path, framerate):
+class SrtParser:
+    def __init__(self, path: str, framerate: int) -> None:
         self.__path = path
         self.__framerate = framerate
 
-        self.__data = []
+        self.__data: list[tuple[float, float, str]] = []
 
         if os.path.exists(self.__path):
             self.Parse()
 
-    def Parse(self):
+    def Parse(self) -> None:
         self.__data = []
-        fd = codecs.open(self.__path, 'r', "utf-8")
-        fd.read(len(codecs.BOM_UTF8.decode("utf-8")))
-        try:
+        with open(self.__path, "r", encoding="utf-8-sig") as fd:
             while 1:
                 lineIdx = fd.readline()
+                if not lineIdx:
+                    break
+                lineIdx = lineIdx.strip()
+                if not lineIdx:
+                    continue
                 try:
-                    _idx = int(lineIdx.strip())
+                    _idx = int(lineIdx)
                 except:
                     break
 
@@ -97,10 +99,8 @@ class SrtParser(object):
                         break
 
                 self.__data.append((start, end, "\n".join(lineTxt)))
-        finally:
-            fd.close()
 
-    def __ParseTime(self, text):
+    def __ParseTime(self, text: str) -> float:
         hours = int(text[:2])
         minutes = int(text[3:5])
         seconds = float(text[6:].replace(",", "."))
@@ -109,64 +109,32 @@ class SrtParser(object):
 
         return millis
 
-    def Get(self, pic):
-        '''
+    def Get(self, pic: int) -> str:
+        """
         Returns the subtitle for the given frame number considering the frame
         rate.
         :param pic: the frame number
         :type pic: int
         :rtype: int
-        '''
+        """
         msec = pic * (1.0 / self.__framerate) * 1000.0
         for start, end, text in self.__data:
             if msec >= start and msec <= end:
                 return text
         return ""
 
-    def GetByIndex(self, idx):
-        '''
+    def GetByIndex(
+        self, idx: int
+    ) -> tuple[str, float, float] | tuple[None, None, None]:
+        """
         Returns a result tuple with the text, start time and end time for the
         given index. time stamps are in milliseconds
         :param idx: the index in the srt file
         :type idx: int
         :rtype: tuple
         :return: (text, start, end)
-        '''
+        """
         for dIdx, (start, end, text) in enumerate(self.__data):
             if dIdx == idx:
                 return text, start, end - start
         return None, None, None
-
-
-def testWrite():
-    from photofilmstrip.core.Picture import Picture
-    p1 = Picture(None)
-    p1.SetComment("this is my first picture")
-    p1.SetDuration(25)
-
-    p2 = Picture(None)
-    p2.SetComment("this is my second picture")
-    p2.SetDuration(10)
-
-    p3 = Picture(None)
-    p3.SetComment("this is my third picture")
-    p3.SetDuration(20)
-
-    p4 = Picture(None)
-    p4.SetComment("this is my third picture")
-    p4.SetDuration(3740)
-
-    s = SubtitleSrt("output")
-    s.Start([p1, p2, p3, p4])
-
-
-def testRead():
-    stp = SrtParser('output.srt', 25.0)
-
-    for f in range(800):
-        print(f, stp.Get(f))
-
-
-if __name__ == "__main__":
-    testWrite()
-    testRead()

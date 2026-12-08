@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,15 +7,12 @@
 import gettext
 import os
 
-from photofilmstrip.action.IAction import IAction
-
 from photofilmstrip import Constants
-
+from photofilmstrip.action.IAction import IAction
 from photofilmstrip.lib.Settings import Settings
 
 
 class ActionI18N(IAction):
-
     def __init__(self, lang=None):
         self.__lang = lang
 
@@ -27,8 +23,10 @@ class ActionI18N(IAction):
         curLang = Settings().GetLanguage()
 
         localeDir = None
-        for localeDir in (os.path.join(Constants.APP_DIR, "share", "locale"),
-                          os.path.join(Constants.APP_DIR, "locale"),):
+        for localeDir in (
+            os.path.join(Constants.APP_DIR, "share", "locale"),
+            os.path.join(Constants.APP_DIR, "locale"),
+        ):
             if os.path.isdir(localeDir):
                 break
 
@@ -37,9 +35,9 @@ class ActionI18N(IAction):
             return
 
         try:
-            lang = gettext.translation(Constants.APP_NAME,
-                                       localeDir,
-                                       languages=[curLang, "en"])
+            lang = gettext.translation(
+                Constants.APP_NAME, localeDir, languages=[curLang, "en"]
+            )
             lang.install()
-        except IOError:
+        except OSError:
             gettext.install(Constants.APP_NAME)

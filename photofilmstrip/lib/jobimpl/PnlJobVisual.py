@@ -1,56 +1,76 @@
 # Boa:FramePanel:PnlJobVisual
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 
 from photofilmstrip.action.WxAction import WxAction
-from photofilmstrip.lib.jobimpl.WxVisualJobHandler import (
-    WxVisualJobHandler, EVT_JOB_UPDATE)
-
 from photofilmstrip.gui.Art import Art
+from photofilmstrip.lib.jobimpl.WxVisualJobHandler import (
+    EVT_JOB_UPDATE,
+    WxVisualJobHandler,
+)
 
-[wxID_PNLJOBVISUAL, wxID_PNLJOBVISUALBMPJOB, wxID_PNLJOBVISUALCMDACTION,
- wxID_PNLJOBVISUALCMDMENU, wxID_PNLJOBVISUALGAUGEPROGRESS,
- wxID_PNLJOBVISUALSTATICLINE, wxID_PNLJOBVISUALSTJOBINFO,
- wxID_PNLJOBVISUALSTJOBNAME,
+if TYPE_CHECKING:
+    from .PnlJobManager import PnlJobManager
+    from .VisualJob import VisualJob
+    from .WxVisualJobHandler import UpdateEvent
+
+[
+    wxID_PNLJOBVISUAL,
+    wxID_PNLJOBVISUALBMPJOB,
+    wxID_PNLJOBVISUALCMDACTION,
+    wxID_PNLJOBVISUALCMDMENU,
+    wxID_PNLJOBVISUALGAUGEPROGRESS,
+    wxID_PNLJOBVISUALSTATICLINE,
+    wxID_PNLJOBVISUALSTJOBINFO,
+    wxID_PNLJOBVISUALSTJOBNAME,
 ] = [wx.NewIdRef() for _init_ctrls in range(8)]
 
 
 class PnlJobVisual(wx.Panel, WxVisualJobHandler):
-
-    def _init_coll_szMain_Items(self, parent):
+    def _init_coll_szMain_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
-        parent.Add(self.szTop, 0, border=self.FromDIP(4),
-              flag=wx.EXPAND | wx.RIGHT | wx.LEFT)
+        parent.Add(
+            self.szTop, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.RIGHT | wx.LEFT
+        )
         parent.Add(self.staticLine, 0, border=0, flag=wx.EXPAND)
 
-    def _init_coll_szMiddle_Items(self, parent):
+    def _init_coll_szMiddle_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
-        parent.Add(self.stJobName, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM)
+        parent.Add(
+            self.stJobName,
+            0,
+            border=self.FromDIP(4),
+            flag=wx.EXPAND | wx.TOP | wx.BOTTOM,
+        )
         parent.Add(self.gaugeProgress, 0, border=0, flag=wx.EXPAND)
-        parent.Add(self.stJobInfo, 0, border=self.FromDIP(4), flag=wx.EXPAND | wx.TOP | wx.BOTTOM)
+        parent.Add(
+            self.stJobInfo,
+            0,
+            border=self.FromDIP(4),
+            flag=wx.EXPAND | wx.TOP | wx.BOTTOM,
+        )
 
-    def _init_coll_szTop_Items(self, parent):
+    def _init_coll_szTop_Items(self, parent: wx.Sizer) -> None:
         # generated method, don't edit
 
-        parent.Add(self.bmpJob, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.bmpJob, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.AddSpacer(self.FromDIP(4))
         parent.Add(self.szMiddle, 1, border=0, flag=0)
         parent.AddSpacer(self.FromDIP(4))
-        parent.Add(self.cmdAction, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.cmdAction, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.AddSpacer(self.FromDIP(4))
-        parent.Add(self.cmdMenu, 0, border=0,
-              flag=wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(self.cmdMenu, 0, border=0, flag=wx.ALIGN_CENTER_VERTICAL)
         parent.AddSpacer(self.FromDIP(4))
 
-    def _init_sizers(self):
+    def _init_sizers(self) -> None:
         # generated method, don't edit
         self.szMain = wx.BoxSizer(orient=wx.VERTICAL)
 
@@ -64,53 +84,95 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.SetSizer(self.szMain)
 
-    def _init_ctrls(self, prnt):
+    def _init_ctrls(self, prnt: wx.Window) -> None:
         # generated method, don't edit
-        wx.Panel.__init__(self, id=wxID_PNLJOBVISUAL, name="PnlJobVisual",
-              parent=prnt, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.TAB_TRAVERSAL)
+        wx.Panel.__init__(
+            self,
+            id=wxID_PNLJOBVISUAL,
+            name="PnlJobVisual",
+            parent=prnt,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
         self.SetBackgroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_LISTBOX))
 
         self.bmpJob = wx.StaticBitmap(
-              bitmap=Art.GetBitmapBundle('PFS_RENDER', wx.ART_TOOLBAR),
-              id=wxID_PNLJOBVISUALBMPJOB,
-              name="bmpJob", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+            bitmap=Art.GetBitmapBundle("PFS_RENDER", wx.ART_TOOLBAR),
+            id=wxID_PNLJOBVISUALBMPJOB,
+            name="bmpJob",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stJobName = wx.StaticText(id=wxID_PNLJOBVISUALSTJOBNAME,
-              label="job name", name="stJobName", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.ST_NO_AUTORESIZE | wx.ST_ELLIPSIZE_START)
+        self.stJobName = wx.StaticText(
+            id=wxID_PNLJOBVISUALSTJOBNAME,
+            label="job name",
+            name="stJobName",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.ST_NO_AUTORESIZE | wx.ST_ELLIPSIZE_START,
+        )
 
-        self.gaugeProgress = wx.Gauge(id=wxID_PNLJOBVISUALGAUGEPROGRESS,
-              name="gaugeProgress", parent=self, pos=wx.Point(-1, -1),
-              range=100, size=wx.Size(-1, -1), style=wx.GA_HORIZONTAL)
+        self.gaugeProgress = wx.Gauge(
+            id=wxID_PNLJOBVISUALGAUGEPROGRESS,
+            name="gaugeProgress",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            range=100,
+            size=wx.Size(-1, -1),
+            style=wx.GA_HORIZONTAL,
+        )
 
-        self.stJobInfo = wx.StaticText(id=wxID_PNLJOBVISUALSTJOBINFO,
-              label="job info", name="stJobInfo", parent=self,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stJobInfo = wx.StaticText(
+            id=wxID_PNLJOBVISUALSTJOBINFO,
+            label="job info",
+            name="stJobInfo",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
         self.cmdAction = wx.StaticBitmap(
-              bitmap=Art.GetBitmapBundle('PFS_FOLDER_OPEN', wx.ART_TOOLBAR),
-              id=wxID_PNLJOBVISUALCMDACTION,
-              name="cmdAction", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+            bitmap=Art.GetBitmapBundle("PFS_FOLDER_OPEN", wx.ART_TOOLBAR),
+            id=wxID_PNLJOBVISUALCMDACTION,
+            name="cmdAction",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
         self.cmdAction.Bind(wx.EVT_LEFT_DOWN, self.OnCmdActionLeftDown)
 
         self.cmdMenu = wx.StaticBitmap(
-              bitmap=Art.GetBitmapBundle('PFS_MENU', wx.ART_TOOLBAR),
-              id=wxID_PNLJOBVISUALCMDMENU,
-              name="cmdMenu", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+            bitmap=Art.GetBitmapBundle("PFS_MENU", wx.ART_TOOLBAR),
+            id=wxID_PNLJOBVISUALCMDMENU,
+            name="cmdMenu",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
         self.cmdMenu.Bind(wx.EVT_LEFT_DOWN, self.OnCmdMenuLeftDown)
 
-        self.staticLine = wx.StaticLine(id=wxID_PNLJOBVISUALSTATICLINE,
-              name="staticLine", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.staticLine = wx.StaticLine(
+            id=wxID_PNLJOBVISUALSTATICLINE,
+            name="staticLine",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
         self._init_sizers()
 
-    def __init__(self, parent, pnlJobManager, jobContext):
+    def __init__(
+        self, parent: wx.Window, pnlJobManager: PnlJobManager, jobContext: VisualJob
+    ) -> None:
         self._init_ctrls(parent)
         WxVisualJobHandler.__init__(self)
         self.pnlJobManager = pnlJobManager
@@ -127,24 +189,28 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
         self.jobContext = jobContext
 
         self._actAbort = WxAction(
-                 _("Abort"),
-                self._Abort,
-                bmp={wx.ART_MENU: Art.GetBitmapBundle('PFS_ABORT', wx.ART_MENU),
-                     wx.ART_TOOLBAR: Art.GetBitmapBundle('PFS_ABORT', wx.ART_TOOLBAR)}
+            _("Abort"),
+            self._Abort,
+            bmp={
+                wx.ART_MENU: Art.GetBitmapBundle("PFS_ABORT", wx.ART_MENU),
+                wx.ART_TOOLBAR: Art.GetBitmapBundle("PFS_ABORT", wx.ART_TOOLBAR),
+            },
         )
         self._actRemove = WxAction(
-                _("Remove from list"),
-                self._Remove,
-                bmp={wx.ART_MENU: Art.GetBitmapBundle('PFS_LIST_REMOVE', wx.ART_MENU),
-                     wx.ART_TOOLBAR: Art.GetBitmapBundle('PFS_LIST_REMOVE', wx.ART_TOOLBAR)}
+            _("Remove from list"),
+            self._Remove,
+            bmp={
+                wx.ART_MENU: Art.GetBitmapBundle("PFS_LIST_REMOVE", wx.ART_MENU),
+                wx.ART_TOOLBAR: Art.GetBitmapBundle("PFS_LIST_REMOVE", wx.ART_TOOLBAR),
+            },
         )
 
-        self.curAction = None
+        self.curAction: WxAction | None = None
         self.jobContext.AddVisualJobHandler(self)
 
         self.Bind(EVT_JOB_UPDATE, self.OnJobUpdate)
 
-    def OnJobUpdate(self, event):
+    def OnJobUpdate(self, event: UpdateEvent) -> None:
         fields = event.GetFields()
         if "progress" in fields:
             self.gaugeProgress.SetValue(self.jobContext.GetProgress())
@@ -156,12 +222,12 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
             self.stJobName.SetLabel(self.jobContext.GetName())
         self._SetupAction()
 
-    def __OnLeftDown(self, event):
+    def __OnLeftDown(self, event: wx.MouseEvent) -> None:
         evt = wx.ListEvent(wx.EVT_LIST_ITEM_SELECTED.typeId, self.GetId())
         evt.SetEventObject(self)
         self.GetEventHandler().ProcessEvent(evt)
 
-    def Select(self, value):
+    def Select(self, value) -> None:
         if value:
             if self.IsShownOnScreen():
                 self.SetFocus()
@@ -176,20 +242,21 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.Refresh()
 
-    def OnCmdActionLeftDown(self, event):
-        self.curAction.Execute()
+    def OnCmdActionLeftDown(self, event: wx.MouseEvent) -> None:
+        if self.curAction is not None:
+            self.curAction.Execute()
         event.Skip()
 
-    def OnCmdMenuLeftDown(self, event):
+    def OnCmdMenuLeftDown(self, event: wx.MouseEvent) -> None:
         menu = wx.Menu()
 
         mitm = self._actAbort.ToMenu(self, menu)
-        menu.Enable(mitm.GetId(),
-                    self.jobContext.IsIdle() or not self.jobContext.IsDone())
+        menu.Enable(
+            mitm.GetId(), self.jobContext.IsIdle() or not self.jobContext.IsDone()
+        )
 
         mitm = self._actRemove.ToMenu(self, menu)
-        menu.Enable(mitm.GetId(),
-                    self.jobContext.IsDone())
+        menu.Enable(mitm.GetId(), self.jobContext.IsDone())
 
         menu.AppendSeparator()
 
@@ -197,10 +264,10 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self.cmdMenu.PopupMenu(menu)
 
-    def _OnMenuActions(self, menu):
+    def _OnMenuActions(self, menu: wx.Menu) -> None:
         pass
 
-    def _SetupAction(self):
+    def _SetupAction(self) -> None:
         if self.jobContext.IsIdle() or not self.jobContext.IsDone():
             self.curAction = self._actAbort
         elif self.jobContext.IsAborted() or self.jobContext.IsDone():
@@ -210,28 +277,29 @@ class PnlJobVisual(wx.Panel, WxVisualJobHandler):
 
         self._OnSetupAction()
 
-        curTip = self.cmdAction.GetToolTip()
-        if curTip:
-            curTip = curTip.GetTip()
+        toolTip = self.cmdAction.GetToolTip()
+        curTip = toolTip.GetTip() if toolTip else None
 
         if self.curAction and curTip != self.curAction.GetName():
             self.cmdAction.SetBitmap(self.curAction.GetBitmap(wx.ART_TOOLBAR))
             self.cmdAction.SetToolTip(self.curAction.GetName())
 
-    def _OnSetupAction(self):
+    def _OnSetupAction(self) -> None:
         pass
 
-    def _Abort(self):
-        dlg = wx.MessageDialog(self,
-                               _("Abort selected process?"),
-                               _("Question"),
-                               wx.YES_NO | wx.ICON_EXCLAMATION)
+    def _Abort(self) -> None:
+        dlg = wx.MessageDialog(
+            self,
+            _("Abort selected process?"),
+            _("Question"),
+            wx.YES_NO | wx.ICON_EXCLAMATION,
+        )
         try:
             if dlg.ShowModal() == wx.ID_YES:
                 self.jobContext.Abort()
         finally:
             dlg.Destroy()
 
-    def _Remove(self):
+    def _Remove(self) -> None:
         wx.CallAfter(self.pnlJobManager.RemovePnlJobVisual, self, True)
-#        self.pnlJobManager.RemovePnlJobVisual(self, True)
+        # self.pnlJobManager.RemovePnlJobVisual(self, True)

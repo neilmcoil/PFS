@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,7 +9,6 @@ import wx.html
 
 
 class PnlStoryGuide(wx.html.HtmlWindow):
-
     def __init__(self, parent):
         wx.html.HtmlWindow.__init__(self, parent, wx.ID_ANY, style=wx.NO_BORDER)
 

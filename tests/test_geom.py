@@ -1,58 +1,71 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2018 Jens Goepfert
 #
 
-import unittest
+import pytest
 
 from photofilmstrip.core.geom import Point, Rect
 
 
-class TestGeom(unittest.TestCase):
-
-    def setUp(self):
-        self.tgt = Rect(1280, 720)
-        self.point = Point(10, 20)
-        self.src = Rect(1080, 1920)
-
-    def testRectIter(self):
-        w, h = self.tgt
-        self.assertEqual(w, self.tgt.width)
-        self.assertEqual(h, self.tgt.height)
-
-    def testRectInvert(self):
-        inv = self.tgt.Invert()
-        self.assertEqual(inv.width, self.tgt.height)
-        self.assertEqual(inv.height, self.tgt.width)
-
-    def testPointIter(self):
-        x, y = self.point
-        self.assertEqual(x, self.point.x)
-        self.assertEqual(y, self.point.y)
-
-    def testRectApplyWidth(self):
-        src_scale = self.src.ApplyWidth(self.tgt)
-        self.assertEqual(src_scale.width, self.tgt.width)
-        self.assertEqual(int(src_scale.height), 2275)
-
-    def testRectApplyHeight(self):
-        src_scale = self.src.ApplyHeight(self.tgt)
-        self.assertEqual(src_scale.height, self.tgt.height)
-        self.assertEqual(int(src_scale.width), 405)
-
-    def testRectAlignCenter(self):
-        r = Rect(1024, 768)
-        src_pos = r.AlignCenter(self.tgt)
-        self.assertEqual(src_pos.x, 128)
-        self.assertEqual(int(src_pos.y), -24)
-
-    def testRectFitInside(self):
-        src_fit = self.src.FitInside(self.tgt)
-        self.assertEqual(src_fit.width, 405)
-        self.assertEqual(src_fit.height, 720)
+@pytest.fixture
+def geom_setup():
+    return {
+        "tgt": Rect(1280, 720),
+        "point": Point(10, 20),
+        "src": Rect(1080, 1920),
+    }
 
 
-if __name__ == "__main__":
-    unittest.main()
+def testRectIter(geom_setup):
+    tgt = geom_setup["tgt"]
+    w, h = tgt
+    assert w == tgt.width
+    assert h == tgt.height
+
+
+def testRectInvert(geom_setup):
+    tgt = geom_setup["tgt"]
+    inv = tgt.Invert()
+    assert inv.width == tgt.height
+    assert inv.height == tgt.width
+
+
+def testPointIter(geom_setup):
+    point = geom_setup["point"]
+    x, y = point
+    assert x == point.x
+    assert y == point.y
+
+
+def testRectApplyWidth(geom_setup):
+    tgt = geom_setup["tgt"]
+    src = geom_setup["src"]
+    src_scale = src.ApplyWidth(tgt)
+    assert src_scale.width == tgt.width
+    assert int(src_scale.height) == 2275
+
+
+def testRectApplyHeight(geom_setup):
+    tgt = geom_setup["tgt"]
+    src = geom_setup["src"]
+    src_scale = src.ApplyHeight(tgt)
+    assert src_scale.height == tgt.height
+    assert int(src_scale.width) == 405
+
+
+def testRectAlignCenter(geom_setup):
+    tgt = geom_setup["tgt"]
+    r = Rect(1024, 768)
+    src_pos = r.AlignCenter(tgt)
+    assert src_pos.x == 128
+    assert int(src_pos.y) == -24
+
+
+def testRectFitInside(geom_setup):
+    tgt = geom_setup["tgt"]
+    src = geom_setup["src"]
+    src_fit = src.FitInside(tgt)
+    assert src_fit.width == 405
+    assert src_fit.height == 720

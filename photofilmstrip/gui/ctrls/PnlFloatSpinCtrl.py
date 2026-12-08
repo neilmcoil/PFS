@@ -1,5 +1,4 @@
 # Boa:FramePanel:PnlFloatSpinCtrl
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,13 +9,14 @@ import wx
 
 from photofilmstrip.gui.util.FloatValidator import FloatValidator
 
-[wxID_PNLFLOATSPINCTRL, wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE,
- wxID_PNLFLOATSPINCTRLTCVALUE,
+[
+    wxID_PNLFLOATSPINCTRL,
+    wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE,
+    wxID_PNLFLOATSPINCTRLTCVALUE,
 ] = [wx.NewIdRef() for _init_ctrls in range(3)]
 
 
 class PnlFloatSpinCtrl(wx.Panel):
-
     def _init_coll_szMain_Items(self, parent):
         # generated method, don't edit
 
@@ -33,23 +33,47 @@ class PnlFloatSpinCtrl(wx.Panel):
 
     def _init_ctrls(self, prnt):
         # generated method, don't edit
-        wx.Panel.__init__(self, id=wxID_PNLFLOATSPINCTRL,
-              name="PnlFloatSpinCtrl", parent=prnt, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        wx.Panel.__init__(
+            self,
+            id=wxID_PNLFLOATSPINCTRL,
+            name="PnlFloatSpinCtrl",
+            parent=prnt,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.tcValue = wx.TextCtrl(id=wxID_PNLFLOATSPINCTRLTCVALUE,
-              name="tcValue", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0, value="5.0")
-        self.tcValue.Bind(wx.EVT_KILL_FOCUS, self.OnTextCtrlValueKillFocus,
-              id=wxID_PNLFLOATSPINCTRLTCVALUE)
-        self.tcValue.Bind(wx.EVT_TEXT, self.OnTextCtrlValueText,
-              id=wxID_PNLFLOATSPINCTRLTCVALUE)
+        self.tcValue = wx.TextCtrl(
+            id=wxID_PNLFLOATSPINCTRLTCVALUE,
+            name="tcValue",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+            value="5.0",
+        )
+        self.tcValue.Bind(
+            wx.EVT_KILL_FOCUS,
+            self.OnTextCtrlValueKillFocus,
+            id=wxID_PNLFLOATSPINCTRLTCVALUE,
+        )
+        self.tcValue.Bind(
+            wx.EVT_TEXT, self.OnTextCtrlValueText, id=wxID_PNLFLOATSPINCTRLTCVALUE
+        )
 
-        self.spinButtonValue = wx.SpinButton(id=wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE,
-              name="spinButtonValue", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.SP_VERTICAL)
-        self.spinButtonValue.Bind(wx.EVT_SPIN, self.OnSpinButtonValueSpin,
-              id=wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE)
+        self.spinButtonValue = wx.SpinButton(
+            id=wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE,
+            name="spinButtonValue",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.SP_VERTICAL,
+        )
+        self.spinButtonValue.Bind(
+            wx.EVT_SPIN,
+            self.OnSpinButtonValueSpin,
+            id=wxID_PNLFLOATSPINCTRLSPINBUTTONVALUE,
+        )
 
         self._init_sizers()
 
@@ -68,7 +92,7 @@ class PnlFloatSpinCtrl(wx.Panel):
 
     def OnSpinButtonValueSpin(self, event):
         value = event.GetPosition() / 10.0
-        self.tcValue.ChangeValue("%.1f" % value)
+        self.tcValue.ChangeValue(f"{value:.1f}")
         self.__SendValueChangedEvent(value)
         event.Skip()
 
@@ -81,13 +105,13 @@ class PnlFloatSpinCtrl(wx.Panel):
         return min(floatVal, 600.0)
 
     def SetValue(self, value):
-        self.tcValue.ChangeValue("%.1f" % value)
+        self.tcValue.ChangeValue(f"{value:.1f}")
         self.spinButtonValue.SetValue(int(value * 10))
 
     def OnTextCtrlValueKillFocus(self, event):
         value = self.__GetValue()
         self.spinButtonValue.SetValue(int(value * 10))
-        self.tcValue.ChangeValue("%.1f" % value)
+        self.tcValue.ChangeValue(f"{value:.1f}")
         self.__SendValueChangedEvent(value)
         event.Skip()
 
@@ -98,11 +122,10 @@ class PnlFloatSpinCtrl(wx.Panel):
 
 
 _EVT_VALUE_CHANGED_TYPE = wx.NewEventType()
-EVT_VALUE_CHANGED = wx.PyEventBinder(_EVT_VALUE_CHANGED_TYPE, 1)
+EVT_VALUE_CHANGED: wx.PyEventBinder = wx.PyEventBinder(_EVT_VALUE_CHANGED_TYPE, 1)
 
 
 class ValueChangedEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId, value):
         wx.PyCommandEvent.__init__(self, _EVT_VALUE_CHANGED_TYPE, wxId)
         self.__value = value

@@ -1,16 +1,15 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2008 Jens Goepfert
 #
 
-import wx
 import string
+
+import wx
 
 
 class FloatValidator(wx.Validator):
-
     def __init__(self):
         wx.Validator.__init__(self)
         self.Bind(wx.EVT_CHAR, self.OnChar)
@@ -37,13 +36,13 @@ class FloatValidator(wx.Validator):
             event.Skip()
             return
 
-        if chr(key) == '-' and '-' not in self.GetWindow().GetValue():
+        if chr(key) == "-" and "-" not in self.GetWindow().GetValue():
             self.GetWindow().SetInsertionPoint(0)
             self.GetWindow().WriteText("-")
             self.GetWindow().SetInsertionPointEnd()
             return
 
-        if chr(key) in [',', '.'] and "." not in self.GetWindow().GetValue():
+        if chr(key) in [",", "."] and "." not in self.GetWindow().GetValue():
             self.GetWindow().WriteText(".")
             return
 

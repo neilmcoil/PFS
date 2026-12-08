@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -17,13 +16,11 @@ from wx.lib.wordwrap import wordwrap
 from photofilmstrip import Constants
 from photofilmstrip.gui.Art import Art
 
-
 EVT_PYTHON_TRACEBACK_TYPE = wx.NewEventType()
-EVT_PYTHON_TRACEBACK = wx.PyEventBinder(EVT_PYTHON_TRACEBACK_TYPE, 1)
+EVT_PYTHON_TRACEBACK: wx.PyEventBinder = wx.PyEventBinder(EVT_PYTHON_TRACEBACK_TYPE, 1)
 
 
 class DlgBugReport(wx.Dialog):
-
     PARENT = None
 
     @classmethod
@@ -31,7 +28,7 @@ class DlgBugReport(wx.Dialog):
         cls.PARENT = parent
 
         def excepthook(etype, value, tb):
-            if not getattr(sys, 'frozen', False):
+            if not getattr(sys, "frozen", False):
                 traceback.print_exception(etype, value, tb)
             output = io.StringIO()
             traceback.print_exception(etype, value, tb, file=output)
@@ -50,24 +47,31 @@ class DlgBugReport(wx.Dialog):
         dlg.Show()
 
     def __init__(self, parent, msg):
-        wx.Dialog.__init__(self, parent, -1,
-                           _("An unexpected error occured"),
-                           name="DlgBugReport")
+        wx.Dialog.__init__(
+            self, parent, -1, _("An unexpected error occured"), name="DlgBugReport"
+        )
 
-        text = _("An unexpected error occured. Do you want to send this bug report to the developers of %s?") % Constants.APP_NAME
+        text = (
+            _(
+                "An unexpected error occured. Do you want to send this bug report to the developers of %s?"
+            )
+            % Constants.APP_NAME
+        )
 
         stBmp = wx.StaticBitmap(
-            self, -1,
-            Art.GetBitmapBundle(wx.ART_ERROR, wx.ART_MESSAGE_BOX))
-        stMsg = wx.StaticText(self, -1, wordwrap(text, self.FromDIP(300), wx.ClientDC(self)))
+            self, -1, Art.GetBitmapBundle(wx.ART_ERROR, wx.ART_MESSAGE_BOX)
+        )
+        stMsg = wx.StaticText(
+            self, -1, wordwrap(text, self.FromDIP(300), wx.ClientDC(self))
+        )
 
         szTop = wx.BoxSizer(wx.HORIZONTAL)
         szTop.Add(stBmp, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 8)
         szTop.Add(stMsg, 0, wx.ALL, 8)
 
         self.tcMsg = wx.TextCtrl(
-            self, -1, msg,
-            style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_DONTWRAP)
+            self, -1, msg, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_DONTWRAP
+        )
 
         szCmd = self.CreateSeparatedButtonSizer(wx.YES | wx.NO)
 
@@ -88,22 +92,27 @@ class DlgBugReport(wx.Dialog):
         self.SetFocus()
 
     def OnYes(self, event):  # pylint: disable=unused-argument
-        info = "\n".join([sys.platform,
-                          sys.getdefaultencoding(),
-                          sys.getfilesystemencoding(),
-                          str(getattr(sys, 'frozen', False))])
+        info = "\n".join(
+            [
+                sys.platform,
+                sys.getdefaultencoding(),
+                sys.getfilesystemencoding(),
+                str(getattr(sys, "frozen", False)),
+            ]
+        )
         params = urllib.parse.urlencode(
-            {'bugreport': "%s-%s\n\n%s\n%s\n" % (Constants.APP_NAME,
-                                                 Constants.APP_VERSION_FULL,
-                                                 self.tcMsg.GetValue(),
-                                                 info)})
-        params = params.encode('utf_8')
+            {
+                "bugreport": f"{Constants.APP_NAME}-{Constants.APP_VERSION_FULL}\n\n{self.tcMsg.GetValue()}\n{info}\n"
+            }
+        )
+        params = params.encode("utf_8")
         try:
             fd = urllib.request.urlopen(
-                "http://www.photofilmstrip.org/bugreport.php", params)
+                "http://www.photofilmstrip.org/bugreport.php", params
+            )
             result = fd.read()
             result = result.decode("utf-8")
-        except IOError:
+        except OSError:
             result = None
 
         if result and result.find("Result 1") != -1:
@@ -111,14 +120,17 @@ class DlgBugReport(wx.Dialog):
                 self,
                 _("Bug-Report send. Thank you for your support."),
                 _("Information"),
-                wx.OK | wx.ICON_INFORMATION)
+                wx.OK | wx.ICON_INFORMATION,
+            )
             dlg.ShowModal()
             dlg.Destroy()
         else:
-            dlg = wx.MessageDialog(self,
-                                   _("Sorry, this function is temporary not available.."),
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self,
+                _("Sorry, this function is temporary not available.."),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
 
@@ -129,7 +141,6 @@ class DlgBugReport(wx.Dialog):
 
 
 class PythonTracebackEvent(wx.PyCommandEvent):
-
     def __init__(self, wxId, value):
         wx.PyCommandEvent.__init__(self, EVT_PYTHON_TRACEBACK_TYPE, wxId)
         self._value = value

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -12,23 +11,29 @@ from photofilmstrip.gui.helper import ChopText
 
 
 class IconLabelLink(wx.Panel):
-
-    def __init__(self,
-                 parent,
-                 size=wx.DefaultSize,
-                 label="label",
-                 bmp=None,
-                 descr="descr"):
-        wx.Panel.__init__(self, parent, -1, wx.DefaultPosition, parent.FromDIP((150, 150)), 0, "IconLabelLink")
+    def __init__(
+        self, parent, size=wx.DefaultSize, label="label", bmp=None, descr="descr"
+    ):
+        wx.Panel.__init__(
+            self,
+            parent,
+            -1,
+            wx.DefaultPosition,
+            parent.FromDIP((150, 150)),
+            0,
+            "IconLabelLink",
+        )
         self.SetBackgroundStyle(wx.BG_STYLE_CUSTOM)
 
-        self.bmpDia = Art.GetBitmap('PFS_DIA', size=parent.FromDIP(wx.Size(150, 138)))
-        self.bmpDiaSelected = Art.GetBitmap('PFS_DIA_S', size=parent.FromDIP(wx.Size(150, 138)))
+        self.bmpDia = Art.GetBitmap("PFS_DIA", size=parent.FromDIP(wx.Size(150, 138)))
+        self.bmpDiaSelected = Art.GetBitmap(
+            "PFS_DIA_S", size=parent.FromDIP(wx.Size(150, 138))
+        )
         self.bmpThumb = bmp
         self.label = label
         self.mouseOver = False
 
-        self.SetToolTip("{0}\n{1}".format(label, descr))
+        self.SetToolTip(f"{label}\n{descr}")
 
         self.Bind(wx.EVT_PAINT, self.OnPaint)
         self.Bind(wx.EVT_MOUSE_EVENTS, self.OnMouseEvents)
@@ -61,10 +66,12 @@ class IconLabelLink(wx.Panel):
             dc.DrawBitmap(self.bmpDia, 0, 0)
 
         thumbSz = self.bmpThumb.GetSize()
-        thumbRect = wx.Rect(sz[0] // 2 - thumbSz[0] // 2,
-                            sz[1] // 2 - thumbSz[1] // 2 - dc.FromDIP(15),
-                            thumbSz[0],
-                            thumbSz[1])
+        thumbRect = wx.Rect(
+            sz[0] // 2 - thumbSz[0] // 2,
+            sz[1] // 2 - thumbSz[1] // 2 - dc.FromDIP(15),
+            thumbSz[0],
+            thumbSz[1],
+        )
 
         dc.DrawBitmap(self.bmpThumb, thumbRect.GetTopLeft())
         thumbRect.Inflate(dc.FromDIP(1), dc.FromDIP(1))

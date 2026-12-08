@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -13,9 +12,10 @@ import wx.svg
 
 import photofilmstrip.res.images
 
+LOGGER = logging.getLogger(__name__)
+
 
 class Art:
-
     artIdPrefix = "PFS_"
     isDark = False
 
@@ -27,13 +27,13 @@ class Art:
     @classmethod
     def UpdateFromSystem(cls, which=None):
         osDescr = wx.GetOsDescription()
-        logging.debug("UpdateFromSystem: %s", osDescr)
+        LOGGER.debug("UpdateFromSystem: %s", osDescr)
         if not osDescr.lower().startswith("windows"):
             cls.isDark = wx.SystemSettings.GetAppearance().IsDark()
 
     @classmethod
     def GetBitmap(cls, artId, artClient=wx.ART_OTHER, size=(-1, -1)):
-        logging.debug("Art.GetBitmap(%s, %s, %s)", artId, artClient, size)
+        LOGGER.debug("Art.GetBitmap(%s, %s, %s)", artId, artClient, size)
         artClient = cls.PrepareArtClient(artClient)
         data = cls.GetData(artId)
 
@@ -43,7 +43,7 @@ class Art:
         result = wx.NullBitmap
         if cls.IsSvg(data):
             data = cls.PrepareSvg(data)
-            svgImg = wx.svg.SVGimage.CreateFromBytes(data, units='px', dpi=96)
+            svgImg = wx.svg.SVGimage.CreateFromBytes(data, units="px", dpi=96)
             result = svgImg.ConvertToScaledBitmap(size)
         elif data:
             stream = io.BytesIO(data)
@@ -53,14 +53,14 @@ class Art:
         else:
             result = wx.ArtProvider.GetBitmap(artId, artClient, size)
 
-#        if result.IsOk():
-#            scale = wx.Display(0).GetScaleFactor()
-#            result.SetScaleFactor(scale)
+        # if result.IsOk():
+        #     scale = wx.Display(0).GetScaleFactor()
+        #     result.SetScaleFactor(scale)
         return result
 
     @classmethod
     def GetBitmapBundle(cls, artId, artClient=wx.ART_OTHER, size=(-1, -1)):
-        logging.debug("Art.GetBitmapBundle(%s, %s, %s)", artId, artClient, size)
+        LOGGER.debug("Art.GetBitmapBundle(%s, %s, %s)", artId, artClient, size)
         artClient = cls.PrepareArtClient(artClient)
         data = cls.GetData(artId)
 
@@ -102,7 +102,7 @@ class Art:
             artId = artId.decode()
         result = None
         if artId.startswith(cls.artIdPrefix):
-            name = artId[len(cls.artIdPrefix):]
+            name = artId[len(cls.artIdPrefix) :]
             if name in cls.catalog:
                 result = base64.b64decode(cls.catalog[name])
         return result
@@ -112,36 +112,36 @@ class Art:
         if isinstance(artClient, bytes):
             artClient = artClient.decode()
         if artClient == wx.ART_TOOLBAR.decode():
-            logging.debug("Art.PrepareArtClient(%s) -> wx.ART_MENU", artClient)
-#            artClient = wx.ART_MENU
+            LOGGER.debug("Art.PrepareArtClient(%s) -> wx.ART_MENU", artClient)
+        # artClient = wx.ART_MENU
         return artClient
 
     @staticmethod
     def IsSvg(data):
-        return data and (data.startswith(b"<?xml") or data.startswith(b"<svg"))
+        return data and (data.startswith((b"<?xml", b"<svg")))
 
     @classmethod
     def PrepareSvg(cls, data):
         result = data
         if cls.isDark:
             result = result.replace(b"#34495e", b"#ffffff")
-            result = result.replace(b"#34495f", b"#34495e") # accent color is slighty different
+            result = result.replace(
+                b"#34495f", b"#34495e"
+            )  # accent color is slighty different
         return result
 
     @classmethod
     def ThemeColor(cls, color):
-        if ((255 - color.Red()) +
-            (255 - color.Green()) +
-            (255 - color.Blue()) < 60):
+        if (255 - color.Red()) + (255 - color.Green()) + (255 - color.Blue()) < 60:
             color = color.ChangeLightness(92)
         if cls.isDark:
-            gradient = color.ChangeLightness(70);
+            gradient = color.ChangeLightness(70)
             return gradient
         return color
 
     @classmethod
-    def GetColour(cls, client='wx'):
-        if client == 'wx':
-            return wx.Colour(52, 73, 94) # #34495e
-        elif client == 'html':
+    def GetColour(cls, client="wx"):
+        if client == "wx":
+            return wx.Colour(52, 73, 94)  # #34495e
+        elif client == "html":
             return "#34495e"

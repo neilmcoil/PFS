@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,11 +6,10 @@
 
 import os
 
-from photofilmstrip.lib.util import StartFile, GetDocDir
+from photofilmstrip.lib.util import GetDocDir, StartFile
 
 
 class HelpViewer:
-
     ID_INDEX = "index.html"
     ID_CREATE_PFS = "createpfs.html"
     ID_RENDER = "renderpfs.html"

@@ -1,19 +1,18 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2017 Jens Goepfert
 #
+from typing import ClassVar
 
 import wx
 
-from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.gui.Art import Art
 from photofilmstrip.gui.helper import CreateMenuItem
+from photofilmstrip.lib.Settings import Settings
 
 
 class ActionManager:
-
     ID_JOB_QUEUE = wx.NewIdRef()
     ID_PROJECT_CLOSE = wx.NewIdRef()
     ID_SLIDESHOW = wx.NewIdRef()
@@ -37,7 +36,7 @@ class ActionManager:
     ID_LANG_KA = wx.NewIdRef()
     ID_LANG_TR = wx.NewIdRef()
 
-    LANG_MAP = {
+    LANG_MAP: ClassVar[dict[wx.WindowIDRef, str]] = {
         ID_LANG_EN: "en",
         ID_LANG_FR: "fr",
         ID_LANG_DE: "de",
@@ -53,7 +52,7 @@ class ActionManager:
         ID_LANG_ES: "es",
         ID_LANG_FI: "fi",
         ID_LANG_KA: "ka",
-        ID_LANG_TR: "tr"
+        ID_LANG_TR: "tr",
     }
 
     def __init__(self, frame, menuBar, toolBar):
@@ -80,31 +79,44 @@ class ActionManager:
                 self._menuBar.Check(ident, True)
 
     def __MakeToolBar(self, toolBar):
-        toolBar.AddTool(ActionManager.ID_SLIDESHOW, "",
-                        Art.GetBitmapBundle('PFS_PROJECT_NEW', wx.ART_TOOLBAR),
-                        kind=wx.ITEM_DROPDOWN,
-                        shortHelp=_("New Slideshow"))
+        toolBar.AddTool(
+            ActionManager.ID_SLIDESHOW,
+            "",
+            Art.GetBitmapBundle("PFS_PROJECT_NEW", wx.ART_TOOLBAR),
+            kind=wx.ITEM_DROPDOWN,
+            shortHelp=_("New Slideshow"),
+        )
         toolBar.Bind(wx.EVT_TOOL_DROPDOWN, self.OnDropDownNew)
 
-        toolBar.AddTool(wx.ID_OPEN, "",
-                        Art.GetBitmapBundle('PFS_PROJECT_OPEN', wx.ART_TOOLBAR),
-                        _("Open"))
+        toolBar.AddTool(
+            wx.ID_OPEN,
+            "",
+            Art.GetBitmapBundle("PFS_PROJECT_OPEN", wx.ART_TOOLBAR),
+            _("Open"),
+        )
 
-        toolBar.AddTool(wx.ID_SAVE, "",
-                        Art.GetBitmapBundle('PFS_PROJECT_SAVE', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_PROJECT_SAVE_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        shortHelp=_("Save"))
-#        toolBar.AddSimpleTool(wx.ID_SAVEAS,
-#                              Art.GetBitmapBundle('PFS_PROJECT_SAVEAS', wx.ART_MENU),
-#                              _("Save Project as"), _("Save Project as"))
+        toolBar.AddTool(
+            wx.ID_SAVE,
+            "",
+            Art.GetBitmapBundle("PFS_PROJECT_SAVE", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_PROJECT_SAVE_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            shortHelp=_("Save"),
+        )
+        # toolBar.AddSimpleTool(wx.ID_SAVEAS,
+        #     Art.GetBitmapBundle('PFS_PROJECT_SAVEAS', wx.ART_MENU),
+        #     _("Save Project as"), _("Save Project as")
+        # )
         toolBar.AddSeparator()
 
-        toolBar.AddTool(self.ID_JOB_QUEUE, "",
-                        Art.GetBitmapBundle('PFS_JOB_QUEUE', wx.ART_TOOLBAR),
-                        Art.GetBitmapBundle('PFS_JOB_QUEUE_D', wx.ART_TOOLBAR),
-                        wx.ITEM_NORMAL,
-                        shortHelp=_("Show job queue"))
+        toolBar.AddTool(
+            self.ID_JOB_QUEUE,
+            "",
+            Art.GetBitmapBundle("PFS_JOB_QUEUE", wx.ART_TOOLBAR),
+            Art.GetBitmapBundle("PFS_JOB_QUEUE_D", wx.ART_TOOLBAR),
+            wx.ITEM_NORMAL,
+            shortHelp=_("Show job queue"),
+        )
 
         toolBar.AddSeparator()
         self._toolFix = toolBar.GetToolsCount()
@@ -113,10 +125,18 @@ class ActionManager:
 
     def __CreateMenuNew(self):
         menu = wx.Menu()
-        CreateMenuItem(menu, ActionManager.ID_SLIDESHOW, _("Slideshow") + "\tCtrl+N",
-                       Art.GetBitmapBundle('PFS_PROJECT_NEW', wx.ART_MENU))
-        CreateMenuItem(menu, ActionManager.ID_TIMELAPSE, _("Timelapse"),
-                       Art.GetBitmapBundle('PFS_PROJECT_NEW', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ActionManager.ID_SLIDESHOW,
+            _("Slideshow") + "\tCtrl+N",
+            Art.GetBitmapBundle("PFS_PROJECT_NEW", wx.ART_MENU),
+        )
+        CreateMenuItem(
+            menu,
+            ActionManager.ID_TIMELAPSE,
+            _("Timelapse"),
+            Art.GetBitmapBundle("PFS_PROJECT_NEW", wx.ART_MENU),
+        )
         bmp = Art.GetBitmapBundle(wx.ART_LIST_VIEW, wx.ART_MENU)
         CreateMenuItem(menu, ActionManager.ID_STORY, _("Story"), bmp)
         return menu
@@ -124,32 +144,44 @@ class ActionManager:
     def __CreateMenuFile(self, editor=None):
         menu = wx.Menu()
         menu.AppendSubMenu(self.__CreateMenuNew(), _("New"))
-        CreateMenuItem(menu, wx.ID_OPEN,
-                       _("&Open") + "\tCtrl+O",
-                       Art.GetBitmapBundle('PFS_PROJECT_OPEN', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            wx.ID_OPEN,
+            _("&Open") + "\tCtrl+O",
+            Art.GetBitmapBundle("PFS_PROJECT_OPEN", wx.ART_MENU),
+        )
 
         menu.AppendSeparator()
-        CreateMenuItem(menu, wx.ID_SAVE,
-                       _("&Save") + "\tCtrl+S",
-                       Art.GetBitmapBundle('PFS_PROJECT_SAVE', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_PROJECT_SAVE_D', wx.ART_MENU))
-#        CreateMenuItem(menu, wx.ID_SAVEAS,
-#                       _("Save Project &as"),
-#                       Art.GetBitmapBundle('PFS_PROJECT_SAVEAS', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            wx.ID_SAVE,
+            _("&Save") + "\tCtrl+S",
+            Art.GetBitmapBundle("PFS_PROJECT_SAVE", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_PROJECT_SAVE_D", wx.ART_MENU),
+        )
+        # CreateMenuItem(menu, wx.ID_SAVEAS,
+        #     _("Save Project &as"),
+        #     Art.GetBitmapBundle('PFS_PROJECT_SAVEAS', wx.ART_MENU)
+        # )
         menu.AppendSeparator()
 
-        if editor:
-            if editor.AddMenuFileActions(menu):
-                menu.AppendSeparator()
+        if editor and editor.AddMenuFileActions(menu):
+            menu.AppendSeparator()
 
-        CreateMenuItem(menu, ActionManager.ID_PROJECT_CLOSE,
-                       _("&Close") + "\tCtrl+W",
-                       Art.GetBitmapBundle('PFS_PROJECT_CLOSE', wx.ART_MENU),
-                       Art.GetBitmapBundle('PFS_PROJECT_CLOSE_D', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            ActionManager.ID_PROJECT_CLOSE,
+            _("&Close") + "\tCtrl+W",
+            Art.GetBitmapBundle("PFS_PROJECT_CLOSE", wx.ART_MENU),
+            Art.GetBitmapBundle("PFS_PROJECT_CLOSE_D", wx.ART_MENU),
+        )
         menu.AppendSeparator()
-        CreateMenuItem(menu, wx.ID_EXIT,
-                       _("E&xit") + "\tCtrl+Q",
-                       Art.GetBitmapBundle('PFS_EXIT', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            wx.ID_EXIT,
+            _("E&xit") + "\tCtrl+Q",
+            Art.GetBitmapBundle("PFS_EXIT", wx.ART_MENU),
+        )
         return menu
 
     def __CreateMenuEdit(self, editor=None):
@@ -160,9 +192,12 @@ class ActionManager:
 
     def __CreateMenuHelp(self):
         menu = wx.Menu()
-        CreateMenuItem(menu, wx.ID_HELP,
-                       _("&Help") + "\tF1",
-                       Art.GetBitmapBundle('PFS_HELP', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            wx.ID_HELP,
+            _("&Help") + "\tF1",
+            Art.GetBitmapBundle("PFS_HELP", wx.ART_MENU),
+        )
         menu.AppendSeparator()
         langMenu = wx.Menu()
         langMenu.AppendRadioItem(self.ID_LANG_EN, "English")
@@ -183,9 +218,12 @@ class ActionManager:
         langMenu.AppendRadioItem(self.ID_LANG_TR, "Türkçe")
         menu.AppendSubMenu(langMenu, _("Language"))
         menu.AppendSeparator()
-        CreateMenuItem(menu, wx.ID_ABOUT,
-                       _("&About"),
-                       Art.GetBitmapBundle('PFS_ABOUT', wx.ART_MENU))
+        CreateMenuItem(
+            menu,
+            wx.ID_ABOUT,
+            _("&About"),
+            Art.GetBitmapBundle("PFS_ABOUT", wx.ART_MENU),
+        )
         return menu
 
     def OnDropDownNew(self, event):  # pylint: disable=unused-argument

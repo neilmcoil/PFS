@@ -1,21 +1,21 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2008 Jens Goepfert
 #
 
-import os
 import logging
+import os
 import threading
 
 from gi.repository import GObject
 
 from photofilmstrip.lib.DestructionManager import Destroyable
 
+LOGGER = logging.getLogger(__name__)
+
 
 class GMainLoop(threading.Thread, Destroyable):
-
     __instance = None
 
     def __init__(self):
@@ -25,29 +25,26 @@ class GMainLoop(threading.Thread, Destroyable):
         self.__gMainloop = None
 
         if os.name == "nt":
-            self._Log(logging.DEBUG, "creating GObject MainLoop")
+            LOGGER.debug("creating GObject MainLoop")
             self.start()
 
     def run(self):
-        self._Log(logging.DEBUG, "GObject MainLoop starting...")
+        LOGGER.debug("GObject MainLoop starting...")
 
         GObject.threads_init()
         self.__gMainloop = GObject.MainLoop()
         self.__gMainloop.run()
 
-        self._Log(logging.DEBUG, "GObject MainLoop finished")
-
-    def _Log(self, level, msg):
-        return logging.getLogger('GMainLoop').log(level, msg)
+        LOGGER.debug("GObject MainLoop finished")
 
     def Destroy(self):
         if self.__gMainloop is not None:
-            self._Log(logging.DEBUG, "destroying GObject MainLoop thread...")
+            LOGGER.debug("destroying GObject MainLoop thread...")
 
             self.__gMainloop.quit()
             self.join(1.0)
 
-            self._Log(logging.DEBUG, "GObject MainLoop thread is dead")
+            LOGGER.debug("GObject MainLoop thread is dead")
 
             self.__gMainloop = None
         GMainLoop.__instance = None

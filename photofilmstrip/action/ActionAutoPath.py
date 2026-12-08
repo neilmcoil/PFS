@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -8,13 +7,11 @@
 import random
 
 from photofilmstrip.action.IAction import IAction
-
-from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core import PILBackend
+from photofilmstrip.core.Aspect import Aspect
 
 
 class ActionAutoPath(IAction):
-
     def __init__(self, picture, aspect):
         self.__picture = picture
         self.__aspect = aspect
@@ -24,8 +21,7 @@ class ActionAutoPath(IAction):
 
     def Execute(self):
         try:
-            width, height = PILBackend.GetImageSize(
-                self.__picture.GetFilename())
+            width, height = PILBackend.GetImageSize(self.__picture.GetFilename())
         except:
             return
 
@@ -46,15 +42,21 @@ class ActionAutoPath(IAction):
             if d == 0:
                 targetRect = (0, 0, scaledWidth, scaledWidth / ratio)
             elif d == 1:
-                targetRect = (0, height - (scaledWidth / ratio),
-                              scaledWidth, scaledWidth / ratio)
+                targetRect = (
+                    0,
+                    height - (scaledWidth / ratio),
+                    scaledWidth,
+                    scaledWidth / ratio,
+                )
             elif d == 2:
-                targetRect = (width - scaledWidth, 0,
-                              scaledWidth, scaledWidth / ratio)
+                targetRect = (width - scaledWidth, 0, scaledWidth, scaledWidth / ratio)
             elif d == 3:
-                targetRect = (width - scaledWidth,
-                              height - (scaledWidth / ratio),
-                              scaledWidth, scaledWidth / ratio)
+                targetRect = (
+                    width - scaledWidth,
+                    height - (scaledWidth / ratio),
+                    scaledWidth,
+                    scaledWidth / ratio,
+                )
 
         if random.randint(0, 1):
             targetRect, startRect = startRect, targetRect

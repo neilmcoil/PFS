@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,12 +8,14 @@ import enum
 import os
 
 from photofilmstrip.lib.common.ObserverPattern import Observable
-from photofilmstrip.lib.util import CheckFile, FILE_EXTENSIONS_AUDIO, \
-    FILE_EXTENSIONS_VIDEO
+from photofilmstrip.lib.util import (
+    FILE_EXTENSIONS_AUDIO,
+    FILE_EXTENSIONS_VIDEO,
+    CheckFile,
+)
 
 
 class Media(Observable):
-
     def __init__(self, filename):
         Observable.__init__(self)
         self._filename = filename
@@ -42,7 +43,7 @@ class Media(Observable):
     def SetProperty(self, name, value):
         assert isinstance(value, str)
         self._properties[name] = value
-        self.Notify("property_{}".format(name))
+        self.Notify(f"property_{name}")
 
     def GetProperty(self, name):
         value = self._properties.get(name)
@@ -59,7 +60,7 @@ class Media(Observable):
     def GetAllProperties(self):
         return {
             MediaOrientation.KEY(): self.GetProperty(MediaOrientation.KEY()),
-            MediaAudioLevel.KEY(): self.GetProperty(MediaAudioLevel.KEY())
+            MediaAudioLevel.KEY(): self.GetProperty(MediaAudioLevel.KEY()),
         }
 
     def GetProperties(self):
@@ -102,13 +103,11 @@ class Media(Observable):
 
 
 class MediaType(enum.Enum):
-
     VIDEO = 1
     AUDIO = 2
 
 
 class MediaOrientation(enum.Enum):
-
     AUTO_DETECT = "auto-detect"
     ROTATE_LEFT = "rotate-left"
     ROTATE_RIGHT = "rotate-right"
@@ -119,7 +118,7 @@ class MediaOrientation(enum.Enum):
             MediaOrientation.AUTO_DETECT: _("Auto detect"),
             MediaOrientation.ROTATE_LEFT: _("Rotate left"),
             MediaOrientation.ROTATE_RIGHT: _("Rotate right"),
-            MediaOrientation.UPSIDE_DOWN: _("Upside down")
+            MediaOrientation.UPSIDE_DOWN: _("Upside down"),
         }
         return i18nDict[self]
 
@@ -135,7 +134,6 @@ class MediaOrientation(enum.Enum):
 
 
 class MediaAudioLevel(enum.Enum):
-
     PERCENT_00 = "mute"
     PERCENT_25 = "25"
     PERCENT_50 = "50"
@@ -148,7 +146,7 @@ class MediaAudioLevel(enum.Enum):
             MediaAudioLevel.PERCENT_25: _("Silent"),
             MediaAudioLevel.PERCENT_50: _("Medium"),
             MediaAudioLevel.PERCENT_75: _("Loud"),
-            MediaAudioLevel.PERCENT_100: _("Full")
+            MediaAudioLevel.PERCENT_100: _("Full"),
         }
         return i18nDict[self]
 
@@ -158,7 +156,7 @@ class MediaAudioLevel(enum.Enum):
             MediaAudioLevel.PERCENT_25: 0.25,
             MediaAudioLevel.PERCENT_50: 0.5,
             MediaAudioLevel.PERCENT_75: 0.75,
-            MediaAudioLevel.PERCENT_100: 1.0
+            MediaAudioLevel.PERCENT_100: 1.0,
         }
         return valueDict[self]
 

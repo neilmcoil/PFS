@@ -1,26 +1,27 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2011 Jens Goepfert
 #
+from __future__ import annotations
 
 import locale
 import logging
 import os
 import tempfile
-
 from configparser import ConfigParser
+from typing import Any
+
+from photofilmstrip import Constants
 from photofilmstrip.lib.common.Singleton import Singleton
 from photofilmstrip.lib.util import IsPathWritable
 
-from photofilmstrip import Constants
+LOGGER = logging.getLogger(__name__)
 
 
 class Settings(Singleton):
-
-    def __init__(self):
-        self.cp = None
+    def __init__(self) -> None:
+        self.cp = ConfigParser()
 
         if IsPathWritable(Constants.APP_DIR):
             setPath = Constants.APP_DIR
@@ -30,16 +31,13 @@ class Settings(Singleton):
                 userpath = tempfile.gettempdir()
             setPath = userpath
 
-        self.filename = os.path.join(setPath, '.%s' % Constants.APP_NAME)
+        self.filename = os.path.join(setPath, f".{Constants.APP_NAME}")
 
-        logging.debug("settings file: %s", self.filename)
+        LOGGER.debug("settings file: %s", self.filename)
 
         self.Load()
 
-    def Load(self):
-        if self.cp is None:
-            self.cp = ConfigParser()
-
+    def Load(self) -> None:
         if os.path.isfile(self.filename):
             self.cp.read(self.filename, "utf-8")
 
@@ -52,20 +50,19 @@ class Settings(Singleton):
         if not self.cp.has_section("Profiles"):
             self.cp.add_section("Profiles")
 
-    def Save(self):
+    def Save(self) -> None:
         try:
-            fd = open(self.filename, 'w', encoding='utf-8')
-            self.cp.write(fd)
-            fd.close()
-        except IOError:
+            with open(self.filename, "w", encoding="utf-8") as fd:
+                self.cp.write(fd)
+        except OSError:
             pass
 
-    def SetLanguage(self, lang):
+    def SetLanguage(self, lang: str) -> None:
         self.Load()
         self.cp.set("General", "Language", lang)
         self.Save()
 
-    def GetLanguage(self):
+    def GetLanguage(self) -> str:
         self.Load()
         if self.cp.has_option("General", "Language"):
             return self.cp.get("General", "Language")
@@ -74,16 +71,16 @@ class Settings(Singleton):
             defLang = ""
         return defLang
 
-    def SetFileHistory(self, fileList):
+    def SetFileHistory(self, fileList: list[str]) -> None:
         self.Load()
         self.cp.remove_section("History")
         self.cp.add_section("History")
         for idx, filename in enumerate(fileList):
             if idx < 10 and os.path.exists(filename):
-                self.cp.set("History", "%d" % idx, os.path.abspath(filename))
+                self.cp.set("History", str(idx), os.path.abspath(filename))
         self.Save()
 
-    def GetFileHistory(self):
+    def GetFileHistory(self) -> list[str]:
         self.Load()
         fileList = []
         for idx in range(10):
@@ -94,85 +91,85 @@ class Settings(Singleton):
 
         return fileList
 
-    def ClearFileHistory(self):
+    def ClearFileHistory(self) -> None:
         self.Load()
         self.cp.remove_section("History")
         self.cp.add_section("History")
         self.Save()
 
-    def SetProjectPath(self, path):
+    def SetProjectPath(self, path: str) -> None:
         self.Load()
         self.cp.set("General", "ProjectPath", path)
         self.Save()
 
-    def GetProjectPath(self):
+    def GetProjectPath(self) -> str:
         self.Load()
         if self.cp.has_option("General", "ProjectPath"):
             return self.cp.get("General", "ProjectPath")
         return ""
 
-    def SetImagePath(self, path):
+    def SetImagePath(self, path: str) -> None:
         self.Load()
         self.cp.set("General", "ImagePath", path)
         self.Save()
 
-    def GetImagePath(self):
+    def GetImagePath(self) -> str:
         self.Load()
         if self.cp.has_option("General", "ImagePath"):
             return self.cp.get("General", "ImagePath")
         return ""
 
-    def SetAudioPath(self, path):
+    def SetAudioPath(self, path: str) -> None:
         self.Load()
         self.cp.set("General", "AudioPath", path)
         self.Save()
 
-    def GetAudioPath(self):
+    def GetAudioPath(self) -> str:
         self.Load()
         if self.cp.has_option("General", "AudioPath"):
             return self.cp.get("General", "AudioPath")
         return ""
 
-    def SetLastProfile(self, profile):
+    def SetLastProfile(self, profile: str) -> None:
         self.Load()
         self.cp.set("General", "LastProfile", str(profile))
         self.Save()
 
-    def GetLastProfile(self):
+    def GetLastProfile(self) -> str | None:
         self.Load()
         if self.cp.has_option("General", "LastProfile"):
             try:
                 return self.cp.get("General", "LastProfile")
-            except:
+            except:  # noqa: S110
                 pass
         return None
 
-    def SetUsedRenderer(self, renderer):
+    def SetUsedRenderer(self, renderer: Any) -> None:
         self.Load()
         self.cp.set("General", "Renderer", str(renderer))
         self.Save()
 
-    def GetUsedRenderer(self):
+    def GetUsedRenderer(self) -> int | None:
         self.Load()
         if self.cp.has_option("General", "Renderer"):
             try:
                 return self.cp.getint("General", "Renderer")
-            except:
+            except:  # noqa: S110
                 pass
         return None
 
-    def SetLastKnownVersion(self, version):
+    def SetLastKnownVersion(self, version: str) -> None:
         self.Load()
         self.cp.set("General", "LastKnownVersion", version)
         self.Save()
 
-    def GetLastKnownVersion(self):
+    def GetLastKnownVersion(self) -> str:
         self.Load()
         if self.cp.has_option("General", "LastKnownVersion"):
             return self.cp.get("General", "LastKnownVersion")
         return "0.0.0"
 
-    def SetRenderProperties(self, renderer, props):
+    def SetRenderProperties(self, renderer: str, props: dict[str, str]) -> None:
         self.Load()
         if self.cp.has_section(renderer):
             self.cp.remove_section(renderer)
@@ -181,9 +178,9 @@ class Settings(Singleton):
             self.cp.set(renderer, prop, value)
         self.Save()
 
-    def GetRenderProperties(self, renderer):
+    def GetRenderProperties(self, renderer: str) -> dict[str, str]:
         self.Load()
-        result = {}
+        result: dict[str, str] = {}
         if not self.cp.has_section(renderer):
             return result
         for prop, value in self.cp.items(renderer):

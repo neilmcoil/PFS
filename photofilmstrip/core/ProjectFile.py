@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -13,8 +12,10 @@ import sqlite3
 from photofilmstrip.core import PILBackend
 from photofilmstrip.core.Aspect import Aspect
 from photofilmstrip.core.Picture import Picture
-
 from photofilmstrip.core.Project import Project
+
+LOGGER = logging.getLogger(__name__)
+
 
 SCHEMA_REV = 4
 """
@@ -70,11 +71,9 @@ CREATE TABLE `thumbnail` (
 
 
 class ProjectFile:
-
     def __init__(self, project=None, filename=None):
         self._project = project
         self._filename = filename
-#        project.GetFilename()
 
         self.__conn = None
         self.__altPaths = {}
@@ -82,7 +81,7 @@ class ProjectFile:
 
     def __del__(self):
         if self.__conn is not None:
-            logging.debug("database not closed properly: %s", self._filename)
+            LOGGER.debug("database not closed properly: %s", self._filename)
             self.__conn.close()
 
     def GetProject(self):
@@ -90,8 +89,10 @@ class ProjectFile:
 
     def __Connect(self):
         if self.__conn is None:
-            self.__conn = sqlite3.connect(self._filename,
-                                          detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES)
+            self.__conn = sqlite3.connect(
+                self._filename,
+                detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES,
+            )
         cur = self.__GetCursor()
 
         try:
@@ -155,38 +156,53 @@ class ProjectFile:
                 cur = self.__GetCursor()
                 cur.execute("SELECT * FROM `picture`")
                 return True
-            except BaseException as err:
-                logging.debug("IsOk(%s): %s", self._filename, err)
+            except sqlite3.DatabaseError as err:
+                LOGGER.debug("IsOk(%s): %s", self._filename, err)
                 return False
         finally:
             self.__Close()
 
-# save methods
+    # save methods
     def __PicToQuery(self, pic, includePics):
         if includePics:
-            fd = open(pic.GetFilename(), 'rb')
-            picData = fd.read()
-            fd.close()
+            with open(pic.GetFilename(), "rb") as fd:
+                picData = fd.read()
         else:
             picData = None
 
-        query = "INSERT INTO `picture` (" \
-                    "filename, width, height, " \
-                    "start_left, start_top, start_width, start_height, " \
-                    "target_left, target_top, target_width, target_height, " \
-                    "rotation, duration, movement, comment, effect, " \
-                    "transition, transition_duration, data" \
-                ") VALUES (" \
-                    "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?" \
-                ");"
+        query = (
+            "INSERT INTO `picture` ("
+            "filename, width, height, "
+            "start_left, start_top, start_width, start_height, "
+            "target_left, target_top, target_width, target_height, "
+            "rotation, duration, movement, comment, effect, "
+            "transition, transition_duration, data"
+            ") VALUES ("
+            "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?"
+            ");"
+        )
 
-        values = (pic.GetFilename(), pic.GetWidth(), pic.GetHeight(),
-                   pic.GetStartRect()[0], pic.GetStartRect()[1], pic.GetStartRect()[2], pic.GetStartRect()[3],
-                   pic.GetTargetRect()[0], pic.GetTargetRect()[1], pic.GetTargetRect()[2], pic.GetTargetRect()[3],
-                   pic.GetRotation(), pic.GetDuration(), pic.GetMovement(),
-                   pic.GetComment(), pic.GetEffect(),
-                   pic.GetTransition(), pic.GetTransitionDuration(rawValue=True),
-                   picData)
+        values = (
+            pic.GetFilename(),
+            pic.GetWidth(),
+            pic.GetHeight(),
+            pic.GetStartRect()[0],
+            pic.GetStartRect()[1],
+            pic.GetStartRect()[2],
+            pic.GetStartRect()[3],
+            pic.GetTargetRect()[0],
+            pic.GetTargetRect()[1],
+            pic.GetTargetRect()[2],
+            pic.GetTargetRect()[3],
+            pic.GetRotation(),
+            pic.GetDuration(),
+            pic.GetMovement(),
+            pic.GetComment(),
+            pic.GetEffect(),
+            pic.GetTransition(),
+            pic.GetTransitionDuration(rawValue=True),
+            picData,
+        )
         return query, values
 
     def __ThumbToQuery(self, picId, pic):
@@ -194,11 +210,13 @@ class ProjectFile:
         thumbWidth, thumbHeight = pilThumb.size
         thumbData = pilThumb.tobytes()
 
-        query = "INSERT INTO `thumbnail` (" \
-                    "picture_id, width, height, data" \
-                ") VALUES (" \
-                    "?, ?, ?, ?" \
-                ");"
+        query = (
+            "INSERT INTO `thumbnail` ("
+            "picture_id, width, height, data"
+            ") VALUES ("
+            "?, ?, ?, ?"
+            ");"
+        )
         values = (picId, thumbWidth, thumbHeight, thumbData)
         return query, values
 
@@ -225,26 +243,28 @@ class ProjectFile:
             try:
                 query, values = self.__ThumbToQuery(cur.lastrowid, pic)
                 cur.execute(query, values)
-            except Exception as err:
-                logging.warning("error while embedding thumbnail: %s", err, exc_info=err)
+            except BaseException as err:
+                LOGGER.warning("error while embedding thumbnail: %s", err, exc_info=err)
 
         query = "INSERT INTO `property` (name, value) VALUES (?, ?);"
-        for name, value in [('rev', SCHEMA_REV),
-                            ('aspect', self._project.GetAspect()),
-                            ('duration', self._project.GetDuration(False)),
-                            ('timelapse', int(self._project.GetTimelapse())),
-                            ('loop', int(self._project.GetLoop()))]:
+        for name, value in [
+            ("rev", SCHEMA_REV),
+            ("aspect", self._project.GetAspect()),
+            ("duration", self._project.GetDuration(False)),
+            ("timelapse", int(self._project.GetTimelapse())),
+            ("loop", int(self._project.GetLoop())),
+        ]:
             if value is not None:
                 cur.execute(query, (name, value))
 
         for audioFile in self._project.GetAudioFiles():
-            cur.execute(query, ('audiofile', audioFile))
+            cur.execute(query, ("audiofile", audioFile))
 
         self.__Close(commit=True)
 
         self._project.SetFilename(self._filename)
 
-# load methods
+    # load methods
     def _SelectAlternatePath(self, imgPath):
         pass
 
@@ -278,14 +298,15 @@ class ProjectFile:
             imgPath = os.path.dirname(imgFile)
             self._StepProgress(_("Loading '%s' ...") % (os.path.basename(imgFile)))
 
-            picData = self.__LoadSafe(row, 'data', None)
+            picData = self.__LoadSafe(row, "data", None)
             if picData is None:
                 if not (os.path.exists(imgPath) and os.path.isfile(imgFile)):
                     if imgPath not in self.__altPaths:
                         self._SelectAlternatePath(imgPath)
 
-                    imgFile = os.path.join(self.__altPaths.get(imgPath, imgPath),
-                                           os.path.basename(imgFile))
+                    imgFile = os.path.join(
+                        self.__altPaths.get(imgPath, imgPath), os.path.basename(imgFile)
+                    )
 
                 pic = Picture(imgFile)
 
@@ -295,30 +316,39 @@ class ProjectFile:
 
                 tmpImg = os.path.join(importPath, os.path.basename(imgFile))
                 if os.path.isfile(tmpImg):
-                    logging.debug('overwrite existing file: %s', tmpImg)
+                    LOGGER.debug("overwrite existing file: %s", tmpImg)
 
                 if not os.path.isdir(importPath):
                     os.makedirs(importPath)
 
-                fd = open(tmpImg, 'wb')
-                fd.write(picData)
-                fd.close()
+                with open(tmpImg, "wb") as fd:
+                    fd.write(picData)
                 pic = Picture(tmpImg)
 
-            pic.SetWidth(self.__LoadSafe(row, 'width', -1))
-            pic.SetHeight(self.__LoadSafe(row, 'height', -1))
-            rect = (row["start_left"], row["start_top"], row["start_width"], row["start_height"])
+            pic.SetWidth(self.__LoadSafe(row, "width", -1))
+            pic.SetHeight(self.__LoadSafe(row, "height", -1))
+            rect = (
+                row["start_left"],
+                row["start_top"],
+                row["start_width"],
+                row["start_height"],
+            )
             pic.SetStartRect(rect)
-            rect = (row["target_left"], row["target_top"], row["target_width"], row["target_height"])
+            rect = (
+                row["target_left"],
+                row["target_top"],
+                row["target_width"],
+                row["target_height"],
+            )
             pic.SetTargetRect(rect)
             pic.SetDuration(row["duration"])
             pic.SetMovement(self.__LoadSafe(row, "movement", Picture.MOVE_LINEAR))
             pic.SetComment(row["comment"])
-            pic.SetRotation(row['rotation'])
-            pic.SetEffect(self.__LoadSafe(row, 'effect', Picture.EFFECT_NONE))
+            pic.SetRotation(row["rotation"])
+            pic.SetEffect(self.__LoadSafe(row, "effect", Picture.EFFECT_NONE))
 
-            pic.SetTransition(self.__LoadSafe(row, 'transition', Picture.TRANS_FADE))
-            pic.SetTransitionDuration(self.__LoadSafe(row, 'transition_duration', 1.0))
+            pic.SetTransition(self.__LoadSafe(row, "transition", Picture.TRANS_FADE))
+            pic.SetTransitionDuration(self.__LoadSafe(row, "transition_duration", 1.0))
 
             self.__LoadThumbnail(pic, row["picture_id"])
 
@@ -329,7 +359,9 @@ class ProjectFile:
         if fileRev >= 2:
             project.SetAudioFiles(self.__LoadProperties(cur, "audiofile", str))
             project.SetDuration(self.__LoadProperty(cur, "duration", float))
-            project.SetAspect(self.__LoadProperty(cur, "aspect", str, Aspect.ASPECT_16_9))
+            project.SetAspect(
+                self.__LoadProperty(cur, "aspect", str, Aspect.ASPECT_16_9)
+            )
             project.SetTimelapse(self.__LoadProperty(cur, "timelapse", int, False))
             project.SetLoop(bool(self.__LoadProperty(cur, "loop", int, False)))
 
@@ -348,7 +380,9 @@ class ProjectFile:
                 thumbWidth = row["width"]
                 thumbHeight = row["height"]
                 thumbData = row["data"]
-                thumbNail = PILBackend.ImageFromBuffer((thumbWidth, thumbHeight), thumbData)
+                thumbNail = PILBackend.ImageFromBuffer(
+                    (thumbWidth, thumbHeight), thumbData
+                )
         if thumbNail is None:
             thumbNail = PILBackend.GetThumbnail(pic, height=120)
 
@@ -367,10 +401,10 @@ class ProjectFile:
             return default
 
     def __LoadProperties(self, cur, propName, typ):
-        cur.execute("SELECT value "
-                    "FROM `property` "
-                    "WHERE name=? "
-                    "ORDER BY property_id ASC", (propName,))
+        cur.execute(
+            "SELECT value FROM `property` WHERE name=? ORDER BY property_id ASC",
+            (propName,),
+        )
         result = []
         for row in cur:
             if row:

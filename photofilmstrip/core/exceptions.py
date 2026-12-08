@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,7 +6,6 @@
 
 
 class RenderException(Exception):
-
     def __init__(self, msg):
         Exception.__init__(self)
         self.message = msg

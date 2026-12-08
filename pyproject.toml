@@ -55,7 +55,7 @@ pot = "pybabel extract --project=PhotoFilmStrip --version 4.3.0 -o po/PhotoFilmS
 shell = """
   for f in po/*.po; do
     lang=$(basename "$f" .po)
-    pybabel update -i po/PhotoFilmStrip.pot -o "$f" -l "$lang"
+    pybabel update -N -i po/PhotoFilmStrip.pot -o "$f" -l "$lang"
   done
 """
 
@@ -99,3 +99,16 @@ python-gettext = ">=5"
 sphinx = ">=8"
 pytest = ">=8"
 pylint = ">=3"
+
+
+[tool.ruff]
+builtins = ["_"]
+exclude = ["photofilmstrip/res/images.py"]
+
+[tool.ruff.lint]
+# Skip module name rule
+ignore = ["N999", "E722"]
+
+[[tool.mypy.overrides]]
+module = ["gi", "gi.repository", "cairo"]
+ignore_missing_imports = true

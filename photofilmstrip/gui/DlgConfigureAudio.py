@@ -9,17 +9,14 @@ import os
 
 import wx
 
-from photofilmstrip.lib.Settings import Settings
-
 from photofilmstrip.core.AudioPlayer import AudioPlayer
-
 from photofilmstrip.gui.Art import Art
 from photofilmstrip.gui.ctrls.PnlDlgHeader import PnlDlgHeader
+from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.lib.util import FILE_EXTENSIONS_AUDIO, GetDataDir
 
 
 class DlgConfigureAudio(wx.Dialog):
-
     def _InitSizers(self):
         szMain = wx.BoxSizer(orient=wx.VERTICAL)
 
@@ -32,15 +29,29 @@ class DlgConfigureAudio(wx.Dialog):
 
         szMain.Add(self.pnlHdr, 0, border=0, flag=wx.EXPAND)
         szMain.Add(self.szMsg, 0, border=self.FromDIP(8), flag=wx.ALL | wx.EXPAND)
-        szMain.Add(szAudioChoice, 0, border=self.FromDIP(8), flag=wx.LEFT | wx.RIGHT | wx.EXPAND)
+        szMain.Add(
+            szAudioChoice,
+            0,
+            border=self.FromDIP(8),
+            flag=wx.LEFT | wx.RIGHT | wx.EXPAND,
+        )
         szMain.Add(szAudioList, 1, border=self.FromDIP(8), flag=wx.ALL | wx.EXPAND)
-        szMain.Add(self.cbAudio, 0, border=self.FromDIP(8), flag=wx.LEFT | wx.RIGHT | wx.EXPAND)
+        szMain.Add(
+            self.cbAudio, 0, border=self.FromDIP(8), flag=wx.LEFT | wx.RIGHT | wx.EXPAND
+        )
         szMain.Add(szCmds, 0, border=self.FromDIP(8), flag=wx.ALL | wx.ALIGN_RIGHT)
 
-        szAudioChoice.Add(self.choiceAudioFiles, 1, flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=self.FromDIP(4))
+        szAudioChoice.Add(
+            self.choiceAudioFiles,
+            1,
+            flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT,
+            border=self.FromDIP(4),
+        )
         szAudioChoice.Add(self.cmdAddMusic)
 
-        szAudioList.Add(self.lvAudio, 1, flag=wx.EXPAND | wx.RIGHT, border=self.FromDIP(4))
+        szAudioList.Add(
+            self.lvAudio, 1, flag=wx.EXPAND | wx.RIGHT, border=self.FromDIP(4)
+        )
         szAudioList.Add(szAudioCmds)
 
         szAudioCmds.Add(self.cmdAudioPreview, border=self.FromDIP(2), flag=wx.BOTTOM)
@@ -58,64 +69,94 @@ class DlgConfigureAudio(wx.Dialog):
         self.pnlHdr = PnlDlgHeader(self)
 
         self.szMsg = self.CreateTextSizer(
-            _("Configure your audio files that are used as a background music."))
+            _("Configure your audio files that are used as a background music.")
+        )
 
         self.choiceAudioFiles = wx.Choice(self)
 
         self.lvAudio = wx.ListBox(self, style=wx.LB_SINGLE)
         self.lvAudio.Bind(wx.EVT_LISTBOX, self.OnControlStatusAudio)
 
-        self.cmdAddMusic = wx.BitmapButton(self,
-              bitmap=Art.GetBitmapBundle("PFS_ADD", wx.ART_TOOLBAR),
-              name="cmdAddMusic", style=wx.BU_AUTODRAW)
+        self.cmdAddMusic = wx.BitmapButton(
+            self,
+            bitmap=Art.GetBitmapBundle("PFS_ADD", wx.ART_TOOLBAR),
+            name="cmdAddMusic",
+            style=wx.BU_AUTODRAW,
+        )
         self.cmdAddMusic.Bind(wx.EVT_BUTTON, self.OnCmdAddMusicButton)
 
-        self.cmdAudioPreview = wx.BitmapButton(self,
-              bitmap=Art.GetBitmapBundle('PFS_PLAY_PAUSE', wx.ART_TOOLBAR),
-              name="cmdAudioPreview", style=wx.BU_AUTODRAW)
-        self.cmdAudioPreview.SetBitmapDisabled(Art.GetBitmapBundle('PFS_PLAY_PAUSE_D', wx.ART_TOOLBAR))
+        self.cmdAudioPreview = wx.BitmapButton(
+            self,
+            bitmap=Art.GetBitmapBundle("PFS_PLAY_PAUSE", wx.ART_TOOLBAR),
+            name="cmdAudioPreview",
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdAudioPreview.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_PLAY_PAUSE_D", wx.ART_TOOLBAR)
+        )
         self.cmdAudioPreview.Bind(wx.EVT_BUTTON, self.OnCmdAudioPreviewButton)
 
-        self.cmdAudioMoveUp = wx.BitmapButton(self,
-              bitmap=Art.GetBitmapBundle('PFS_ARROW_UP', wx.ART_TOOLBAR),
-              name="cmdAudioMoveUp", style=wx.BU_AUTODRAW)
-        self.cmdAudioMoveUp.SetBitmapDisabled(Art.GetBitmapBundle('PFS_ARROW_UP_D', wx.ART_TOOLBAR))
+        self.cmdAudioMoveUp = wx.BitmapButton(
+            self,
+            bitmap=Art.GetBitmapBundle("PFS_ARROW_UP", wx.ART_TOOLBAR),
+            name="cmdAudioMoveUp",
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdAudioMoveUp.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_ARROW_UP_D", wx.ART_TOOLBAR)
+        )
         self.cmdAudioMoveUp.Bind(wx.EVT_BUTTON, self.OnCmdAudioMove)
 
-        self.cmdAudioMoveDown = wx.BitmapButton(self,
-              bitmap=Art.GetBitmapBundle('PFS_ARROW_DOWN', wx.ART_TOOLBAR),
-              name="cmdAudioMoveDown", style=wx.BU_AUTODRAW)
-        self.cmdAudioMoveDown.SetBitmapDisabled(Art.GetBitmapBundle('PFS_ARROW_DOWN_D', wx.ART_TOOLBAR))
+        self.cmdAudioMoveDown = wx.BitmapButton(
+            self,
+            bitmap=Art.GetBitmapBundle("PFS_ARROW_DOWN", wx.ART_TOOLBAR),
+            name="cmdAudioMoveDown",
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdAudioMoveDown.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_ARROW_DOWN_D", wx.ART_TOOLBAR)
+        )
         self.cmdAudioMoveDown.Bind(wx.EVT_BUTTON, self.OnCmdAudioMove)
 
-        self.cmdAudioDel = wx.BitmapButton(self,
-              bitmap=Art.GetBitmapBundle('PFS_REMOVE', wx.ART_TOOLBAR),
-              name="cmdAudioDel", style=wx.BU_AUTODRAW)
-        self.cmdAudioDel.SetBitmapDisabled(Art.GetBitmapBundle('PFS_REMOVE_D', wx.ART_TOOLBAR))
+        self.cmdAudioDel = wx.BitmapButton(
+            self,
+            bitmap=Art.GetBitmapBundle("PFS_REMOVE", wx.ART_TOOLBAR),
+            name="cmdAudioDel",
+            style=wx.BU_AUTODRAW,
+        )
+        self.cmdAudioDel.SetBitmapDisabled(
+            Art.GetBitmapBundle("PFS_REMOVE_D", wx.ART_TOOLBAR)
+        )
         self.cmdAudioDel.Bind(wx.EVT_BUTTON, self.OnCmdAudioDel)
 
-        self.cbAudio = wx.CheckBox(self, wx.ID_ANY,
-              label=_("Set the duration of your slideshow to fit your audio files"))
+        self.cbAudio = wx.CheckBox(
+            self,
+            wx.ID_ANY,
+            label=_("Set the duration of your slideshow to fit your audio files"),
+        )
 
-        self.cmdCancel = wx.Button(self, id=wx.ID_CANCEL, label=_("&Cancel"),
-              name="cmdCancel")
-        self.cmdCancel.Bind(wx.EVT_BUTTON, self.OnCmdCancelButton,
-              id=wx.ID_CANCEL)
+        self.cmdCancel = wx.Button(
+            self, id=wx.ID_CANCEL, label=_("&Cancel"), name="cmdCancel"
+        )
+        self.cmdCancel.Bind(wx.EVT_BUTTON, self.OnCmdCancelButton, id=wx.ID_CANCEL)
 
-        self.cmdOk = wx.Button(self, id=wx.ID_OK, label=_("&Ok"),
-              name="cmdOk")
+        self.cmdOk = wx.Button(self, id=wx.ID_OK, label=_("&Ok"), name="cmdOk")
         self.cmdOk.Bind(wx.EVT_BUTTON, self.OnCmdOkButton, id=wx.ID_OK)
 
     def __init__(self, parent, project):
-        wx.Dialog.__init__(self, parent, name="DlgConfigureAudio",
-                           style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
-                           title=_("Configure music"))
+        wx.Dialog.__init__(
+            self,
+            parent,
+            name="DlgConfigureAudio",
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+            title=_("Configure music"),
+        )
         self.Bind(wx.EVT_CLOSE, self.OnClose)
 
         self._InitCtrls()
 
         self.pnlHdr.SetTitle(_("Configure music"))
-        self.pnlHdr.SetBitmap(Art.GetBitmapBundle('PFS_MUSIC', wx.ART_MESSAGE_BOX))
+        self.pnlHdr.SetBitmap(Art.GetBitmapBundle("PFS_MUSIC", wx.ART_MESSAGE_BOX))
 
         self.lvAudio.SetMinSize(self.FromDIP(wx.Size(300, -1)))
 
@@ -123,8 +164,12 @@ class DlgConfigureAudio(wx.Dialog):
         self.__mediaCtrl = None
         self.__musicMap = {}
 
-        self.__idxSelectOption = self.choiceAudioFiles.Append("~ {} ~".format(_("Select an entry")))
-        self.__idxBrowseAudio = self.choiceAudioFiles.Append("~ {} ~".format(_("Browse for audio files")))
+        self.__idxSelectOption = self.choiceAudioFiles.Append(
+            "~ {} ~".format(_("Select an entry"))
+        )
+        self.__idxBrowseAudio = self.choiceAudioFiles.Append(
+            "~ {} ~".format(_("Browse for audio files"))
+        )
 
         self.__CreateProvidedMusicEntries()
 
@@ -154,7 +199,9 @@ class DlgConfigureAudio(wx.Dialog):
 
     def OnChoiceAudio(self, event):
         selIdx = event.GetInt()
-        self.cmdAddMusic.Enable(selIdx not in (self.__idxBrowseAudio, self.__idxSelectOption))
+        self.cmdAddMusic.Enable(
+            selIdx not in (self.__idxBrowseAudio, self.__idxSelectOption)
+        )
         if selIdx == self.__idxBrowseAudio:
             self.OnCmdBrowseAudioButton(event)
             self.choiceAudioFiles.Select(self.__idxSelectOption)
@@ -182,10 +229,14 @@ class DlgConfigureAudio(wx.Dialog):
                 self.choiceAudioFiles.Append(fname, audioFile)
 
     def OnCmdBrowseAudioButton(self, event):  # pylint: disable=unused-argument
-        dlg = wx.FileDialog(self, _("Select music"),
-                            Settings().GetAudioPath(), "",
-                            _("Audio files") + " (*.*)|*.*",
-                            wx.FD_OPEN | wx.FD_MULTIPLE)
+        dlg = wx.FileDialog(
+            self,
+            _("Select music"),
+            Settings().GetAudioPath(),
+            "",
+            _("Audio files") + " (*.*)|*.*",
+            wx.FD_OPEN | wx.FD_MULTIPLE,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             for path in dlg.GetPaths():
                 Settings().SetAudioPath(os.path.dirname(path))
@@ -221,7 +272,7 @@ class DlgConfigureAudio(wx.Dialog):
                 self.__UpdateAudioItem(selIdx, prevAudio)
                 self.__UpdateAudioItem(selIdx - 1, selAudio)
                 self.lvAudio.SetSelection(selIdx - 1)
-        elif evtObj is self.cmdAudioMoveDown:
+        elif evtObj is self.cmdAudioMoveDown:  # noqa: SIM102
             if selIdx < self.lvAudio.GetCount() - 1:
                 nextAudio = self.lvAudio.GetClientData(selIdx + 1)
                 self.__UpdateAudioItem(selIdx, nextAudio)
@@ -287,10 +338,12 @@ class DlgConfigureAudio(wx.Dialog):
         self.__CloseMediaCtrl()
 
         if not os.path.exists(path):
-            dlg = wx.MessageDialog(self,
-                                   _("Audio file '%s' does not exist!") % path,
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self,
+                _("Audio file '%s' does not exist!") % path,
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
 
@@ -299,20 +352,21 @@ class DlgConfigureAudio(wx.Dialog):
             self.__mediaCtrl = mediaCtrl
             self.__mediaCtrl.Play()
         else:
-            dlg = wx.MessageDialog(self,
-                                   _("Audio file not supported!"),
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self, _("Audio file not supported!"), _("Error"), wx.OK | wx.ICON_ERROR
+            )
             dlg.ShowModal()
             dlg.Destroy()
 
     def __ValidateAudioFile(self):
         for idx, basename, path in self.__IterAudioItems():
             if not os.path.exists(path):
-                dlg = wx.MessageDialog(self,
-                                       _("Audio file '%s' does not exist!") % path,
-                                       _("Error"),
-                                       wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(
+                    self,
+                    _("Audio file '%s' does not exist!") % path,
+                    _("Error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -322,7 +376,7 @@ class DlgConfigureAudio(wx.Dialog):
         if self.__mediaCtrl is not None:
             try:
                 self.__mediaCtrl.Close()
-            except:
+            except:  # noqa: S110
                 pass
         self.__mediaCtrl = None
 

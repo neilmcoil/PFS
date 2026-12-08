@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -9,50 +8,54 @@ import logging
 import os
 
 import wx
-import wx.aui
 import wx.adv
+import wx.aui
 from wx.lib.wordwrap import wordwrap
 
 from photofilmstrip import Constants
-
 from photofilmstrip.action.ActionI18N import ActionI18N
-
 from photofilmstrip.core.RenderJob import RenderJob
 from photofilmstrip.core.Story import Story
 from photofilmstrip.core.StoryFile import StoryFile
-
+from photofilmstrip.gui.ActionManager import ActionManager
+from photofilmstrip.gui.Art import Art
+from photofilmstrip.gui.DlgNewProject import DlgNewProject
+from photofilmstrip.gui.HelpViewer import HelpViewer
+from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
+from photofilmstrip.gui.PnlRenderJobVisual import PnlRenderJobVisual
+from photofilmstrip.gui.PnlSlideshow import PnlSlideshow
+from photofilmstrip.gui.PnlStory import PnlStory
+from photofilmstrip.gui.PnlTimelapse import PnlTimelapse
+from photofilmstrip.gui.PnlWelcome import PnlWelcome
+from photofilmstrip.gui.WxProjectFile import WxProjectFile
 from photofilmstrip.lib.common.ObserverPattern import Observer
-from photofilmstrip.lib.Settings import Settings
-
-from photofilmstrip.lib.jobimpl.WxVisualJobManager import (
-        WxVisualJobManager, EVT_REGISTER_JOB, EVT_REMOVE_JOB)
 from photofilmstrip.lib.jobimpl.JobManager import JobManager
 from photofilmstrip.lib.jobimpl.PnlJobManager import PnlJobManager
-
-from photofilmstrip.gui.Art import Art
-from photofilmstrip.gui.ActionManager import ActionManager
-from photofilmstrip.gui.PnlWelcome import PnlWelcome
-from photofilmstrip.gui.HelpViewer import HelpViewer
-from photofilmstrip.gui.DlgNewProject import DlgNewProject
-from photofilmstrip.gui.WxProjectFile import WxProjectFile
-from photofilmstrip.gui.PnlRenderJobVisual import PnlRenderJobVisual
-from photofilmstrip.gui.PnlStory import PnlStory
-from photofilmstrip.gui.PnlEditorPage import PnlEditorPage
-from photofilmstrip.gui.PnlTimelapse import PnlTimelapse
-from photofilmstrip.gui.PnlSlideshow import PnlSlideshow
-
+from photofilmstrip.lib.jobimpl.WxVisualJobManager import (
+    EVT_REGISTER_JOB,
+    EVT_REMOVE_JOB,
+    WxVisualJobManager,
+)
+from photofilmstrip.lib.Settings import Settings
 from photofilmstrip.res.license import licenseText
+
+LOGGER = logging.getLogger(__name__)
 
 ID_PAGE_UP = wx.NewIdRef()
 ID_PAGE_DOWN = wx.NewIdRef()
 
 
 class FrmMain(wx.Frame, Observer, WxVisualJobManager):
-
     def __init__(self):
-        wx.Frame.__init__(self, None, -1, name="FrmMain",
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.DEFAULT_FRAME_STYLE | wx.TAB_TRAVERSAL)
+        wx.Frame.__init__(
+            self,
+            None,
+            -1,
+            name="FrmMain",
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.DEFAULT_FRAME_STYLE | wx.TAB_TRAVERSAL,
+        )
         WxVisualJobManager.__init__(self)
         self.SetTitle(Constants.APP_NAME)
 
@@ -72,7 +75,9 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
         self._actionMgr = ActionManager(self, self.menuBar, self.toolBar)
 
-        self.notebook = wx.aui.AuiNotebook(self, -1, style=wx.aui.AUI_NB_CLOSE_ON_ACTIVE_TAB)
+        self.notebook = wx.aui.AuiNotebook(
+            self, -1, style=wx.aui.AUI_NB_CLOSE_ON_ACTIVE_TAB
+        )
         self.notebook.Bind(wx.aui.EVT_AUINOTEBOOK_PAGE_CHANGED, self.OnPageChanged)
         self.notebook.Bind(wx.aui.EVT_AUINOTEBOOK_PAGE_CLOSE, self.OnPageClose)
 
@@ -81,9 +86,13 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
         self.notebook.AddPage(self.pnlWelcome, _("Welcome"), True)
 
-        self.frmJobManager = wx.Frame(self, -1, _("Job queue"),
-                                      size=wx.Size(600, 400),
-                                      style=wx.DEFAULT_FRAME_STYLE | wx.STAY_ON_TOP)
+        self.frmJobManager = wx.Frame(
+            self,
+            -1,
+            _("Job queue"),
+            size=wx.Size(600, 400),
+            style=wx.DEFAULT_FRAME_STYLE | wx.STAY_ON_TOP,
+        )
         self.frmJobManager.SetIcons(Art.GetIconBundle("PFS_JOB_QUEUE"))
         self.frmJobManager.Bind(wx.EVT_CLOSE, self.OnCloseFrameJobManager)
         PnlJobManager(self.frmJobManager, pnlJobClass=PnlRenderJobVisual)
@@ -96,22 +105,25 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         self.Bind(wx.EVT_MENU, self.OnProjectLoad, id=wx.ID_OPEN)
         self.Bind(wx.EVT_MENU, self.OnProjectSave, id=wx.ID_SAVE)
         self.Bind(wx.EVT_MENU, self.OnProjectSaveAs, id=wx.ID_SAVEAS)
-        self.Bind(wx.EVT_MENU, self.OnProjectClose,
-                  id=ActionManager.ID_PROJECT_CLOSE)
+        self.Bind(wx.EVT_MENU, self.OnProjectClose, id=ActionManager.ID_PROJECT_CLOSE)
         self.Bind(wx.EVT_MENU, self.OnExit, id=wx.ID_EXIT)
 
         self.Bind(wx.EVT_MENU, self.OnAbout, id=wx.ID_ABOUT)
         self.Bind(wx.EVT_MENU, self.OnHelpIndex, id=wx.ID_HELP)
-        for wxId in ActionManager.LANG_MAP.keys():
+        for wxId in ActionManager.LANG_MAP:
             self.Bind(wx.EVT_MENU, self.OnChangeLanguage, id=wxId)
 
-        self.Bind(wx.EVT_MENU, self.OnShowFrameJobManager,
-                  id=ActionManager.ID_JOB_QUEUE)
+        self.Bind(
+            wx.EVT_MENU, self.OnShowFrameJobManager, id=ActionManager.ID_JOB_QUEUE
+        )
 
         self.Bind(wx.EVT_UPDATE_UI, self.OnCheckProjectChanged, id=wx.ID_SAVE)
         self.Bind(wx.EVT_UPDATE_UI, self.OnCheckProjectActive, id=wx.ID_SAVEAS)
-        self.Bind(wx.EVT_UPDATE_UI, self.OnCheckProjectActive,
-                  id=ActionManager.ID_PROJECT_CLOSE)
+        self.Bind(
+            wx.EVT_UPDATE_UI,
+            self.OnCheckProjectActive,
+            id=ActionManager.ID_PROJECT_CLOSE,
+        )
 
         self.Bind(wx.EVT_MENU, self.OnHelpContent, id=wx.ID_HELP_CONTENTS)
         self.Bind(wx.EVT_MENU, self.OnPageNext, id=ID_PAGE_DOWN)
@@ -119,9 +131,13 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
         self.SetInitialSize((720, 680))
 
-        at = wx.AcceleratorTable([(wx.ACCEL_NORMAL, wx.WXK_F1, wx.ID_HELP_CONTENTS),
-                                  (wx.ACCEL_CTRL, wx.WXK_PAGEDOWN, ID_PAGE_DOWN),
-                                  (wx.ACCEL_CTRL, wx.WXK_PAGEUP, ID_PAGE_UP)])
+        at = wx.AcceleratorTable(
+            [
+                (wx.ACCEL_NORMAL, wx.WXK_F1, wx.ID_HELP_CONTENTS),
+                (wx.ACCEL_CTRL, wx.WXK_PAGEDOWN, ID_PAGE_DOWN),
+                (wx.ACCEL_CTRL, wx.WXK_PAGEUP, ID_PAGE_UP),
+            ]
+        )
         self.SetAcceleratorTable(at)
 
         JobManager().AddVisual(self)
@@ -133,16 +149,16 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         self.Bind(wx.EVT_SYS_COLOUR_CHANGED, self.OnSysColourChanged)
 
     def OnSysColourChanged(self, event):
-        logging.info("OnSysColourChanged")
+        LOGGER.info("OnSysColourChanged")
 
-        Art.UpdateFromSystem('color')
+        Art.UpdateFromSystem("color")
 
         event.Skip()
 
     def OnDpiChanged(self, event):
-        logging.info("OnDpiChanged %s %s", event.GetNewDPI(), event.GetOldDPI())
+        LOGGER.info("OnDpiChanged %s %s", event.GetNewDPI(), event.GetOldDPI())
 
-        Art.UpdateFromSystem('dpi')
+        Art.UpdateFromSystem("dpi")
 
         self.toolBar.Realize()
         tabart = wx.aui.AuiDefaultTabArt()
@@ -155,8 +171,8 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         if obj is self.__GetCurrentProject():
             self.UpdateStatusText()
 
-#### Event-Handler - Begin #####################################################
-# Jobs
+    #### Event-Handler - Begin #####################################################
+    # Jobs
     def OnRegisterJob(self, event):
         job = event.GetJob()
         if isinstance(job, RenderJob):
@@ -171,7 +187,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
     def OnShowFrameJobManager(self, event):
         self.frmJobManager.Show()
 
-# Pages
+    # Pages
     def OnPageChanged(self, event):
         sel = event.GetSelection()
         page = None
@@ -183,7 +199,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
             self.notebook.SetWindowStyleFlag(wx.aui.AUI_NB_CLOSE_ON_ACTIVE_TAB)
 
             filepath = page.GetProject().GetFilename()
-            self.SetTitle(Constants.APP_NAME + ' - ' + filepath)
+            self.SetTitle(Constants.APP_NAME + " - " + filepath)
 
         self._actionMgr.UpdateActions(page)
         self.UpdateStatusText()
@@ -211,7 +227,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
             else:
                 event.Veto()
 
-# UpdateUI
+    # UpdateUI
     def OnCheckProjectActive(self, event):
         pnl = self.__GetCurrentPnlEditor()
         event.Enable(pnl is not None)
@@ -223,12 +239,14 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         else:
             event.Enable(False)
 
-# Misc
+    # Misc
     def OnStatusBarLeftDown(self, event):
         mpos = event.GetPosition()
 
-        if self.statusBar.GetFieldRect(3).Contains(mpos) \
-        and self.statusBar.GetStatusText(3) != "":
+        if (
+            self.statusBar.GetFieldRect(3).Contains(mpos)
+            and self.statusBar.GetStatusText(3) != ""
+        ):
             self.frmJobManager.Show()
             return
 
@@ -251,7 +269,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         self.frmJobManager.Destroy()
         event.Skip()
 
-# Menu
+    # Menu
     def OnSlideshow(self, event):
         dlg = DlgNewProject(self, _("Create new slideshow"))
         if dlg.ShowModal() == wx.ID_OK:
@@ -272,24 +290,29 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         self._NewStory(story)
 
     def OnProjectLoad(self, event):
-        dlg = wx.FileDialog(self, _("Select %s-Project") % Constants.APP_NAME,
-                            Settings().GetProjectPath(), "",
-                            Constants.APP_NAME + "-" + _("Files") + " (*.pfs;*.pfstory)|*.pfs;*.pfstory",
-                            wx.FD_OPEN)
+        dlg = wx.FileDialog(
+            self,
+            _("Select %s-Project") % Constants.APP_NAME,
+            Settings().GetProjectPath(),
+            "",
+            Constants.APP_NAME
+            + "-"
+            + _("Files")
+            + " (*.pfs;*.pfstory)|*.pfs;*.pfstory",
+            wx.FD_OPEN,
+        )
         if dlg.ShowModal() == wx.ID_OK:
             self.LoadProject(dlg.GetPath())
 
     def OnProjectSave(self, event):
         pnlEditor = self.__GetCurrentPnlEditor()
-        if pnlEditor:
-            if pnlEditor.OnSave():
-                self.AddFileToHistory(pnlEditor.GetSaveFilePath())
+        if pnlEditor and pnlEditor.OnSave():
+            self.AddFileToHistory(pnlEditor.GetSaveFilePath())
 
     def OnProjectSaveAs(self, event):
         pnlEditor = self.__GetCurrentPnlEditor()
-        if pnlEditor:
-            if pnlEditor.OnSaveAs():
-                self.AddFileToHistory(pnlEditor.GetSaveFilePath())
+        if pnlEditor and pnlEditor.OnSaveAs():
+            self.AddFileToHistory(pnlEditor.GetSaveFilePath())
 
     def OnProjectClose(self, event):
         sel = self.notebook.GetSelection()
@@ -311,10 +334,13 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         lang = ActionManager.LANG_MAP.get(event.GetId(), "en")
         Settings().SetLanguage(lang)
         ActionI18N().Execute()
-        dlg = wx.MessageDialog(self,
-                               _("You must restart %s for your new language setting to take effect.") % Constants.APP_NAME,
-                               _("Information"),
-                               wx.ICON_INFORMATION | wx.OK)
+        dlg = wx.MessageDialog(
+            self,
+            _("You must restart %s for your new language setting to take effect.")
+            % Constants.APP_NAME,
+            _("Information"),
+            wx.ICON_INFORMATION | wx.OK,
+        )
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -322,11 +348,18 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         info = wx.adv.AboutDialogInfo()
         info.Name = Constants.APP_NAME
         info.Version = Constants.APP_VERSION_FULL
-        info.Copyright = "(C) 2025 %s" % Constants.DEVELOPERS[0]
-        info.Description = wordwrap(_("PhotoFilmStrip creates movies out of your pictures in just 3 steps. First select your photos, customize the motion path and render the video. There are several output possibilities for VCD, SVCD, DVD up to FULL-HD."),
-                                    350,
-                                    wx.ClientDC(self))
-        info.WebSite = (Constants.APP_URL, "%s %s" % (Constants.APP_NAME, _("online")))
+        info.Copyright = f"(C) 2025 {Constants.DEVELOPERS[0]}"
+        info.Description = wordwrap(
+            _(
+                "PhotoFilmStrip creates movies out of your pictures in just 3 steps. First select your photos, customize the motion path and render the video. There are several output possibilities for VCD, SVCD, DVD up to FULL-HD."
+            ),
+            350,
+            wx.ClientDC(self),
+        )
+        info.WebSite = (
+            Constants.APP_URL,
+            "{} {}".format(Constants.APP_NAME, _("online")),
+        )
         info.Developers = Constants.DEVELOPERS
         info.Translators = Constants.TRANSLATORS
 
@@ -334,7 +367,7 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
 
         wx.adv.AboutBox(info)
 
-#### Event-Handler - END #######################################################
+    #### Event-Handler - END #######################################################
 
     def __GetCurrentPnlEditor(self):
         sel = self.notebook.GetSelection()
@@ -362,7 +395,9 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         page = self.__GetCurrentPnlEditor()
         if page is None:
             self.statusBar.SetStatusText(Constants.APP_URL, 1)
-            self.statusBar.SetStatusText("%s %s" % (Constants.APP_NAME, Constants.APP_VERSION), 2)
+            self.statusBar.SetStatusText(
+                f"{Constants.APP_NAME} {Constants.APP_VERSION}", 2
+            )
         else:
             self.statusBar.SetStatusText(page.GetStatusText(0), 1)
             self.statusBar.SetStatusText(page.GetStatusText(1), 2)
@@ -409,11 +444,13 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
             prjFile = WxProjectFile(self, filename=filepath)
         result = prjFile.Load()
         if not result:
-            dlg = wx.MessageDialog(self,
-                                   _("Invalid %(app)s-Project: %(file)s") % {"app": Constants.APP_NAME,
-                                                                             "file": filepath},
-                                   _("Error"),
-                                   wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(
+                self,
+                _("Invalid %(app)s-Project: %(file)s")
+                % {"app": Constants.APP_NAME, "file": filepath},
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -438,12 +475,11 @@ class FrmMain(wx.Frame, Observer, WxVisualJobManager):
         if not skipHistory:
             self.AddFileToHistory(filepath)
 
-#             self.pnlWelcome.RefreshPage() # crashes on unix
+            # self.pnlWelcome.RefreshPage() # crashes on unix
             wx.CallAfter(self.pnlWelcome.RefreshPage)
 
 
 class ProjectDropTarget(wx.FileDropTarget):
-
     def __init__(self, frmMain):
         wx.FileDropTarget.__init__(self)
         self.frmMain = frmMain
@@ -452,7 +488,7 @@ class ProjectDropTarget(wx.FileDropTarget):
         if len(filenames) == 1:
             path = filenames[0]
             ext = os.path.splitext(path)[1].lower()
-            if ext == '.pfs':
+            if ext == ".pfs":
                 self.frmMain.LoadProject(path)
                 return True
 

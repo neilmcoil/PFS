@@ -1,5 +1,4 @@
 # Boa:FramePanel:PnlDlgHeader
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,18 +6,21 @@
 #
 
 import wx
-
 from wx.lib.wordwrap import wordwrap
 
 from photofilmstrip.gui.Art import Art
 
-[wxID_PNLDLGHEADER, wxID_PNLDLGHEADERBMPLOGO, wxID_PNLDLGHEADERPNLHEADER,
- wxID_PNLDLGHEADERSLHDR, wxID_PNLDLGHEADERSTERRMSG, wxID_PNLDLGHEADERSTHEADER,
+[
+    wxID_PNLDLGHEADER,
+    wxID_PNLDLGHEADERBMPLOGO,
+    wxID_PNLDLGHEADERPNLHEADER,
+    wxID_PNLDLGHEADERSLHDR,
+    wxID_PNLDLGHEADERSTERRMSG,
+    wxID_PNLDLGHEADERSTHEADER,
 ] = [wx.NewIdRef() for _init_ctrls in range(6)]
 
 
 class PnlDlgHeader(wx.Panel):
-
     def _init_coll_szHeaderText_Items(self, parent):
         # generated method, don't edit
 
@@ -34,10 +36,18 @@ class PnlDlgHeader(wx.Panel):
     def _init_coll_szHeader_Items(self, parent):
         # generated method, don't edit
 
-        parent.Add(self.bmpLogo, 0, border=self.FromDIP(8),
-              flag=wx.ALIGN_CENTER_VERTICAL | wx.ALL)
-        parent.Add(self.szHeaderText, 0, border=self.FromDIP(8),
-              flag=wx.ALL | wx.ALIGN_CENTER_VERTICAL)
+        parent.Add(
+            self.bmpLogo,
+            0,
+            border=self.FromDIP(8),
+            flag=wx.ALIGN_CENTER_VERTICAL | wx.ALL,
+        )
+        parent.Add(
+            self.szHeaderText,
+            0,
+            border=self.FromDIP(8),
+            flag=wx.ALL | wx.ALIGN_CENTER_VERTICAL,
+        )
 
     def _init_sizers(self):
         # generated method, don't edit
@@ -56,37 +66,77 @@ class PnlDlgHeader(wx.Panel):
 
     def _init_ctrls(self, prnt):
         # generated method, don't edit
-        wx.Panel.__init__(self, id=wxID_PNLDLGHEADER, name="PnlDlgHeader",
-              parent=prnt, pos=wx.Point(-1, -1), size=wx.Size(-1, -1),
-              style=wx.TAB_TRAVERSAL)
+        wx.Panel.__init__(
+            self,
+            id=wxID_PNLDLGHEADER,
+            name="PnlDlgHeader",
+            parent=prnt,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.pnlHeader = wx.Panel(id=wxID_PNLDLGHEADERPNLHEADER,
-              name="pnlHeader", parent=self, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=wx.TAB_TRAVERSAL)
+        self.pnlHeader = wx.Panel(
+            id=wxID_PNLDLGHEADERPNLHEADER,
+            name="pnlHeader",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=wx.TAB_TRAVERSAL,
+        )
 
-        self.bmpLogo = wx.StaticBitmap(bitmap=Art.GetBitmapBundle(wx.ART_GO_HOME,
-              wx.ART_MESSAGE_BOX), id=wxID_PNLDLGHEADERBMPLOGO,
-              name="bmpLogo", parent=self.pnlHeader, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.bmpLogo = wx.StaticBitmap(
+            bitmap=Art.GetBitmapBundle(wx.ART_GO_HOME, wx.ART_MESSAGE_BOX),
+            id=wxID_PNLDLGHEADERBMPLOGO,
+            name="bmpLogo",
+            parent=self.pnlHeader,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stHeader = wx.StaticText(id=wxID_PNLDLGHEADERSTHEADER,
-              label="", name="stHeader", parent=self.pnlHeader,
-              pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.stHeader = wx.StaticText(
+            id=wxID_PNLDLGHEADERSTHEADER,
+            label="",
+            name="stHeader",
+            parent=self.pnlHeader,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
-        self.stErrMsg = wx.StaticText(id=wxID_PNLDLGHEADERSTERRMSG, label="",
-              name="stErrMsg", parent=self.pnlHeader, pos=wx.Point(-1, -1),
-              size=wx.Size(-1, -1), style=0)
+        self.stErrMsg = wx.StaticText(
+            id=wxID_PNLDLGHEADERSTERRMSG,
+            label="",
+            name="stErrMsg",
+            parent=self.pnlHeader,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
         self.stErrMsg.Show(False)
         self.stErrMsg.SetForegroundColour(wx.Colour(255, 0, 0))
 
-        self.slHdr = wx.StaticLine(id=wxID_PNLDLGHEADERSLHDR, name="slHdr",
-              parent=self, pos=wx.Point(-1, -1), size=wx.Size(-1, -1), style=0)
+        self.slHdr = wx.StaticLine(
+            id=wxID_PNLDLGHEADERSLHDR,
+            name="slHdr",
+            parent=self,
+            pos=wx.Point(-1, -1),
+            size=wx.Size(-1, -1),
+            style=0,
+        )
 
         self._init_sizers()
 
-    def __init__(self, parent, id=wx.ID_ANY,
-                 pos=wx.DefaultPosition, size=wx.DefaultSize,
-                 style=wx.TAB_TRAVERSAL, name="PnlDlgHeader"):
+    def __init__(
+        self,
+        parent,
+        id=wx.ID_ANY,
+        pos=wx.DefaultPosition,
+        size=wx.DefaultSize,
+        style=wx.TAB_TRAVERSAL,
+        name="PnlDlgHeader",
+    ):
         self._init_ctrls(parent)
         bgColor = wx.SystemSettings.GetColour(wx.SYS_COLOUR_BTNHIGHLIGHT)
         self.pnlHeader.SetBackgroundColour(bgColor)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -10,8 +9,11 @@ import logging
 import os
 import sqlite3
 
-from photofilmstrip.core.Story import Story
 from photofilmstrip.core.Media import Media
+from photofilmstrip.core.Story import Story
+
+LOGGER = logging.getLogger(__name__)
+
 
 SCHEMA_REV = 1
 """
@@ -35,8 +37,7 @@ CREATE TABLE `property` (
 """
 
 
-class StoryFile(object):
-
+class StoryFile:
     def __init__(self, story=None, filename=None):
         self._story = story
         self._filename = filename
@@ -46,13 +47,15 @@ class StoryFile(object):
 
     def __del__(self):
         if self.__conn is not None:
-            logging.debug("database not closed properly: %s", self._filename)
+            LOGGER.debug("database not closed properly: %s", self._filename)
             self.__conn.close()
 
     def __Connect(self):
         if self.__conn is None:
-            self.__conn = sqlite3.connect(self._filename,
-                                          detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES)
+            self.__conn = sqlite3.connect(
+                self._filename,
+                detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES,
+            )
         cur = self.__GetCursor()
         try:
             cur.execute("SELECT value FROM `property` WHERE name=?", ("rev",))
@@ -78,14 +81,15 @@ class StoryFile(object):
         return cur
 
     def __MediaToQuery(self, parentId, media):
-        query = "INSERT INTO `media` (" \
-                    "parent_media_id, filename, settings" \
-                ") VALUES (" \
-                    "?, ?, ?" \
-                ");"
+        query = (
+            "INSERT INTO `media` ("
+            "parent_media_id, filename, settings"
+            ") VALUES ("
+            "?, ?, ?"
+            ");"
+        )
 
-        values = (parentId, media.GetFilename(),
-                  json.dumps(media.GetProperties()))
+        values = (parentId, media.GetFilename(), json.dumps(media.GetProperties()))
         return query, values
 
     def __LoadProperty(self, cur, propName, typ, default=None):
@@ -106,8 +110,8 @@ class StoryFile(object):
                 cur = self.__GetCursor()
                 cur.execute("SELECT * FROM `media`")
                 return True
-            except BaseException as err:
-                logging.debug("IsOk(%s): %s", self._filename, err)
+            except sqlite3.DatabaseError as err:
+                LOGGER.debug("IsOk(%s): %s", self._filename, err)
                 return False
         finally:
             self.__Close()
@@ -134,7 +138,7 @@ class StoryFile(object):
                 cur.execute(query, values)
 
         query = "INSERT INTO `property` (name, value) VALUES (?, ?);"
-        for name, value in [('rev', SCHEMA_REV)]:
+        for name, value in [("rev", SCHEMA_REV)]:
             cur.execute(query, (name, value))
 
         self.__Close(commit=True)
@@ -149,7 +153,7 @@ class StoryFile(object):
         self.__Connect()
         cur = self.__GetCursor()
 
-#         fileRev = self.__LoadProperty(cur, "rev", int, 1)
+        # fileRev = self.__LoadProperty(cur, "rev", int, 1)
 
         try:
             cur.execute("SELECT * FROM `media` ORDER BY parent_media_id, media_id")

@@ -1,33 +1,40 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
 
 import logging
 import multiprocessing
 import queue
 import threading
+from typing import TYPE_CHECKING, Any, Self
 
 from photofilmstrip.lib.common.Singleton import Singleton
 from photofilmstrip.lib.DestructionManager import Destroyable
 
+from .IVisualJob import IVisualJob
 from .IVisualJobManager import IVisualJobManager
+from .JobAbortedException import JobAbortedException
 from .LogVisualJobManager import LogVisualJobManager
 from .Worker import Worker, WorkerAbortSignal
-from .JobAbortedException import JobAbortedException
+
+if TYPE_CHECKING:
+    from .IJobContext import IJobContext
+
+LOGGER = logging.getLogger(__name__)
 
 
 class _JobCtxGroup:
-    '''
+    """
     Handles the processing state of a JobContext and manages a queue with
     JobContexts that are waiting to be processed.
-    '''
+    """
 
-    def __init__(self, workers):
-        self.__idleQueue = queue.Queue()
+    def __init__(self, workers: list[Worker]) -> None:
+        self.__idleQueue: queue.Queue[IJobContext | None] = queue.Queue()
 
         # holds the JobContext that is currently active
-        self.__active = None
+        self.__active: IJobContext | None = None
 
         # counts how many workers has finished working on the active JobContext
         self.__doneCount = 0
@@ -40,96 +47,93 @@ class _JobCtxGroup:
 
         self.__lock = threading.Lock()
 
-    def Put(self, jobContext):
-        '''
+    def Put(self, jobContext: IJobContext | None) -> None:
+        """
         Adds a JobContext to the queue
         :param jobContext:
-        '''
+        """
         self.__idleQueue.put(jobContext)
 
-    def Get(self):
-        '''
+    def Get(self) -> IJobContext | None:
+        """
         Returns a JobContext from the queue. Blocks if no JobContext is waiting.
-        '''
+        """
         return self.__idleQueue.get()
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         self.__lock.acquire()
         return self
 
-    def __exit__(self, typ, value, traceback):
+    def __exit__(self, typ, value, traceback) -> None:
         self.__lock.release()
 
-    def Active(self):
-        '''
+    def Active(self) -> IJobContext | None:
+        """
         Return the currently active JobContext.
-        '''
+        """
         return self.__active
 
-    def SetActive(self, jobContext):
-        '''
+    def SetActive(self, jobContext: IJobContext | None) -> None:
+        """
         Sets the given JobContext as active. Resets the counter of finished
         workers and the doneEvent.
         :param jobContext:
-        '''
+        """
         self.__active = jobContext
         if jobContext is not None:
             self.__doneCount = 0
             self.__doneEvent.clear()
 
-    def DoneCount(self):
-        '''
+    def DoneCount(self) -> int:
+        """
         Returns the number of finished workers for the active JobContext.
         Only used for logging purposes.
-        '''
+        """
         return self.__doneCount
 
-    def CheckBusy(self):
-        '''
+    def CheckBusy(self) -> bool:
+        """
         Returns True if workers are still busy with the active JobContext.
-        '''
+        """
         return self.__doneCount < len(self.__workers)
 
-    def IncDoneCount(self):
-        '''
+    def IncDoneCount(self) -> None:
+        """
         Must be called when a worker finished the last workload of the active
         JobContext.
-        '''
+        """
         self.__doneCount += 1
 
-    def SetDoneEvent(self):
-        '''
+    def SetDoneEvent(self) -> None:
+        """
         Must be called when the last worker finished the last workload of the
         active JobContext.
-        '''
+        """
         self.__doneEvent.set()
 
-    def WaitDoneEvent(self):
-        '''
+    def WaitDoneEvent(self) -> None:
+        """
         Must be called to block a finished worker until the last worker has
         finished.
-        '''
+        """
         self.__doneEvent.wait()
 
-    def Workers(self):
+    def Workers(self) -> list[Worker]:
         return self.__workers
 
 
 class JobManager(Singleton, Destroyable):
-
     DEFAULT_CTXGROUP_ID = "general"
 
-    def __init__(self):
+    def __init__(self) -> None:
         Destroyable.__init__(self)
         self.__defaultVisual = LogVisualJobManager()
-        self.__visuals = [self.__defaultVisual]
+        self.__visuals: list[IVisualJobManager] = [self.__defaultVisual]
 
         self.__destroying = False
-        self.__jobCtxGroups = {}
+        self.__jobCtxGroups: dict[str, _JobCtxGroup] = {}
 
-        self.__logger = logging.getLogger("JobManager")
-
-    def AddVisual(self, visual):
+    def AddVisual(self, visual: IVisualJobManager) -> None:
         assert isinstance(visual, IVisualJobManager)
         if self.__defaultVisual in self.__visuals:
             self.__visuals.remove(self.__defaultVisual)
@@ -137,14 +141,14 @@ class JobManager(Singleton, Destroyable):
         if visual not in self.__visuals:
             self.__visuals.append(visual)
 
-    def RemoveVisual(self, visual):
+    def RemoveVisual(self, visual: IVisualJobManager) -> None:
         if visual in self.__visuals:
             self.__visuals.remove(visual)
 
         if len(self.__visuals) == 0:
             self.__visuals.append(self.__defaultVisual)
 
-    def Init(self, workerCtxGroup=None, workerCount=None):
+    def Init(self, workerCtxGroup=None, workerCount=None) -> None:
         if workerCtxGroup is None:
             workerCtxGroup = JobManager.DEFAULT_CTXGROUP_ID
         if workerCount is None:
@@ -156,7 +160,7 @@ class JobManager(Singleton, Destroyable):
         workers = []
         i = 0
         while i < workerCount:
-            self.__logger.debug("creating worker for group %s", workerCtxGroup)
+            LOGGER.debug("creating worker for group %s", workerCtxGroup)
             worker = Worker(self, workerCtxGroup, i)
             workers.append(worker)
 
@@ -168,27 +172,30 @@ class JobManager(Singleton, Destroyable):
         for worker in workers:
             worker.start()
 
-    def EnqueueContext(self, jobContext):
+    def EnqueueContext(self, jobContext: IJobContext) -> None:
         if jobContext.GetGroupId() not in self.__jobCtxGroups:
-            raise RuntimeError("job group %s not available" % jobContext.GetGroupId())
+            raise RuntimeError(f"job group {jobContext.GetGroupId()} not available")
 
-        self.__logger.debug("%s: register job", jobContext)
+        LOGGER.debug("%s: register job", jobContext)
 
         jcGroup = self.__jobCtxGroups[jobContext.GetGroupId()]
         jcGroup.Put(jobContext)
 
         for visual in self.__visuals:
-            try:
-                visual.RegisterJob(jobContext)
-            except Exception:
-                self.__logger.error("RegisterJob for visual <%s> failed",  # IGNORE:W0702
-                    visual, exc_info=1)
+            if isinstance(jobContext, IVisualJob):
+                try:
+                    visual.RegisterJob(jobContext)
+                except Exception:
+                    LOGGER.exception(
+                        "RegisterJob for visual <%s> failed",
+                        visual,
+                    )
 
-    def _GetWorkLoad(self, workerCtxGroup):
-        '''
+    def _GetWorkLoad(self, workerCtxGroup) -> Any:
+        """
         Retrieves a workload of the given context group.
         :param workerCtxGroup:
-        '''
+        """
         jcGroup = self.__jobCtxGroups[workerCtxGroup]
 
         try:
@@ -205,6 +212,7 @@ class JobManager(Singleton, Destroyable):
                     # the except section and get FinishCtx() called
                     raise queue.Empty()
                 jobCtxActive = jcGroup.Active()
+                assert jobCtxActive is not None
                 workLoad = jobCtxActive.GetWorkLoad()
                 return jobCtxActive, workLoad  # FIXME: no tuple
         except queue.Empty:
@@ -214,13 +222,17 @@ class JobManager(Singleton, Destroyable):
                 jcGroup.IncDoneCount()
 
             if jcGroup.CheckBusy():
-                self.__logger.debug("<%s> block until ready... %s",
-                                    threading.current_thread().name,
-                                    jcGroup.DoneCount())
+                LOGGER.debug(
+                    "<%s> block until ready... %s",
+                    threading.current_thread().name,
+                    jcGroup.DoneCount(),
+                )
                 jcGroup.WaitDoneEvent()
-                self.__logger.debug("<%s> block released continuing... %s",
-                                    threading.current_thread().name,
-                                    jcGroup.DoneCount())
+                LOGGER.debug(
+                    "<%s> block released continuing... %s",
+                    threading.current_thread().name,
+                    jcGroup.DoneCount(),
+                )
             else:
                 with jcGroup:
                     jobCtxActive = jcGroup.Active()
@@ -228,9 +240,11 @@ class JobManager(Singleton, Destroyable):
                         jcGroup.SetActive(None)
                         self.__FinishCtx(jobCtxActive)
 
-                self.__logger.debug("<%s> set done... %s",
-                                    threading.current_thread().name,
-                                    jcGroup.DoneCount())
+                LOGGER.debug(
+                    "<%s> set done... %s",
+                    threading.current_thread().name,
+                    jcGroup.DoneCount(),
+                )
                 jcGroup.SetDoneEvent()
 
             if self.__destroying:
@@ -238,48 +252,48 @@ class JobManager(Singleton, Destroyable):
             else:
                 raise queue.Empty()
 
-    def __StartCtx(self, ctx):
-        self.__logger.debug("<%s> starting %s...",
-                            threading.current_thread().name, ctx.GetName())
+    def __StartCtx(self, ctx) -> bool:
+        LOGGER.debug(
+            "<%s> starting %s...", threading.current_thread().name, ctx.GetName()
+        )
         try:
             ctx._Begin()  # pylint: disable=protected-access
         except JobAbortedException:
             return False
         except Exception as exc:
-            self.__logger.error("<%s> not started %s",  # IGNORE:W0702
-                                threading.current_thread().name, ctx.GetName(), exc_info=1)
+            LOGGER.exception("error starting %s", ctx.GetName())
             try:
-                ctx.Abort("Error: %s" % exc)
+                ctx.Abort(f"Error: {exc}")
             except:
-                self.__logger.error("<%s> error while aborting faulty started %s",  # IGNORE:W0702
-                                    threading.current_thread().name, ctx.GetName(), exc_info=1)
+                LOGGER.exception(
+                    "error while aborting faulty started %s",
+                    ctx.GetName(),
+                )
             return False
 
-        self.__logger.debug("<%s> started %s",
-                            threading.current_thread().name, ctx.GetName())
+        LOGGER.debug("started %s", ctx.GetName())
         return True
 
-    def __FinishCtx(self, ctx):
-        self.__logger.debug("<%s> finalizing %s...",
-                            threading.current_thread().name, ctx.GetName())
+    def __FinishCtx(self, ctx) -> None:
+        LOGGER.debug(
+            "<%s> finalizing %s...", threading.current_thread().name, ctx.GetName()
+        )
         try:
             ctx._Done()  # pylint: disable=protected-access
         except:
-            self.__logger.error("<%s> error %s",  # IGNORE:W0702
-                                threading.current_thread().name, ctx.GetName(), exc_info=1)
+            LOGGER.exception("error finishing %s", ctx.GetName())
         finally:
-            self.__logger.debug("<%s> finished %s",
-                                threading.current_thread().name, ctx.GetName())
+            LOGGER.debug("finished %s", ctx.GetName())
 
         for visual in self.__visuals:
-            try:
-                visual.RemoveJob(ctx)
-            except Exception:
-                self.__logger.error("RemoveJob for visual <%s> failed",  # IGNORE:W0702
-                    visual, exc_info=1)
+            if isinstance(ctx, IVisualJob):
+                try:
+                    visual.RemoveJob(ctx)
+                except Exception:
+                    LOGGER.exception("RemoveJob for visual <%s> failed", visual)
 
-    def Destroy(self):
-        self.__logger.debug("start destroying")
+    def Destroy(self) -> None:
+        LOGGER.debug("start destroying")
         self.__destroying = True
         for jcGroup in self.__jobCtxGroups.values():
             for worker in jcGroup.Workers():
@@ -287,11 +301,11 @@ class JobManager(Singleton, Destroyable):
                 jcGroup.Put(None)
 
             for worker in jcGroup.Workers():
-                self.__logger.debug("<%s> joining...", worker.name)
+                LOGGER.debug("<%s> joining...", worker.name)
                 worker.join(3)
                 if worker.is_alive():
-                    self.__logger.warning("<%s> join failed", worker.name)
+                    LOGGER.warning("<%s> join failed", worker.name)
                 else:
-                    self.__logger.debug("<%s> joined!", worker.name)
+                    LOGGER.debug("<%s> joined!", worker.name)
 
-        self.__logger.debug("destroyed")
+        LOGGER.debug("destroyed")

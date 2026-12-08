@@ -1,32 +1,39 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2018 Jens Goepfert
 #
+from __future__ import annotations
 
 import logging
 import queue
+from collections.abc import Collection
+from typing import Any, Callable
 
 from .IJobContext import IJobContext
-from .WorkLoad import WorkLoad
 from .IWorkLoad import IWorkLoad
-from .ResultObject import NoResultObject
 from .JobAbortedException import JobAbortedException
+from .ResultObject import NoResultObject
+from .WorkLoad import WorkLoad
 
 
 class Job(IJobContext):
-    '''
+    """
     A Job implements the JobContext interface and handles the smaller workloads
     in a queue.
-    '''
+    """
 
-    def __init__(self, target=None, args=None, kwargs=None,
-                 groupId="general"):
+    def __init__(
+        self,
+        target: Callable | None = None,
+        args: Collection[Any] | None = None,
+        kwargs: dict[str, Any] | None = None,
+        groupId: str = "general",
+    ) -> None:
         IJobContext.__init__(self)
         self.__groupId = groupId
 
-        self.__logger = logging.getLogger("Job<%s> %s" % (groupId, self))
+        self.__logger = logging.getLogger(f"{__name__}.job.{groupId}:{self}")
 
-        self.__workQueue = queue.Queue()
+        self.__workQueue: queue.Queue[IWorkLoad] = queue.Queue()
         self.__resultObject = NoResultObject(WorkLoad())
 
         self.__done = False
@@ -36,14 +43,14 @@ class Job(IJobContext):
         if target:
             self.AddWorkLoad(SingleWorkLoad(self, target, args, kwargs))
 
-    def GetGroupId(self):
+    def GetGroupId(self) -> str:
         return self.__groupId
 
-    def AddWorkLoad(self, workLoad):
+    def AddWorkLoad(self, workLoad: IWorkLoad) -> None:
         assert isinstance(workLoad, IWorkLoad)
         self.__workQueue.put(workLoad)
 
-    def GetWorkLoad(self):
+    def GetWorkLoad(self) -> IWorkLoad:
         if self.__aborted:
             while 1:
                 self.__logger.debug("emptying task queue")
@@ -54,10 +61,10 @@ class Job(IJobContext):
         else:
             return self.__workQueue.get(False)
 
-    def PushResult(self, resultObject):
+    def PushResult(self, resultObject: Any) -> None:
         self.__resultObject = resultObject
 
-    def _Begin(self):
+    def _Begin(self) -> None:
         if self.__aborted:
             self.__done = True
             raise JobAbortedException()
@@ -65,28 +72,28 @@ class Job(IJobContext):
         self.Begin()
         self.__idle = False
 
-    def Begin(self):
+    def Begin(self) -> None:
         pass
 
-    def IsIdle(self):
+    def IsIdle(self) -> bool:
         return self.__idle
 
-    def _Done(self):
+    def _Done(self) -> None:
         try:
             self.Done()
         finally:
             self.__done = True
 
-    def Done(self):
+    def Done(self) -> None:
         pass
 
-    def IsDone(self):
+    def IsDone(self) -> bool:
         return self.__done
 
-    def IsAborted(self):
+    def IsAborted(self) -> bool:
         return self.__aborted
 
-    def Abort(self, msg=None):
+    def Abort(self, msg: str | None = None) -> bool:
         if self.__aborted:
             return False
 
@@ -106,19 +113,25 @@ class Job(IJobContext):
 
         return True
 
-    def GetResultObject(self):  # , block=True):
+    def GetResultObject(self) -> Any:  # , block=True):
         return self.__resultObject
 
-    def GetName(self):
+    def GetName(self) -> str:
         return "generic job"
 
 
 class SingleWorkLoad(WorkLoad):
-    '''
+    """
     A helper class to wrap a simple method call as a Workload.
-    '''
+    """
 
-    def __init__(self, job, target, args=None, kwargs=None):
+    def __init__(
+        self,
+        job: Job,
+        target: Callable,
+        args: Collection[Any] | None = None,
+        kwargs: dict[str, Any] | None = None,
+    ) -> None:
         WorkLoad.__init__(self)
         if args is None:
             args = []
@@ -126,18 +139,16 @@ class SingleWorkLoad(WorkLoad):
             kwargs = {}
 
         assert callable(target), "target must be callable"
-        assert isinstance(args, list) or isinstance(args, tuple), \
-                    "args must be of type list or tuple"
-        assert isinstance(kwargs, dict), \
-                    "kwargs must be of type dict"
+        assert isinstance(args, (list, tuple)), "args must be of type list or tuple"
+        assert isinstance(kwargs, dict), "kwargs must be of type dict"
 
         self.__job = job
         self.__target = target
         self.__args = args
         self.__kwargs = kwargs
 
-    def Run(self, jobContext):
+    def Run(self, jobContext: IJobContext) -> Any:
         return self.__target(*self.__args, job=jobContext, **self.__kwargs)
 
-    def GetJob(self):
+    def GetJob(self) -> Job:
         return self.__job

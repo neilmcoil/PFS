@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  PhotoFilmStrip\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 22:13+0100\n"
+"POT-Creation-Date: 2026-11-22 15:30+0100\n"
 "PO-Revision-Date: 2026-11-09 21:36+0100\n"
 "Last-Translator: Jens Göpfert <jens@sg-dev.de>\n"
 "Language: ko\n"
@@ -14,56 +14,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: photofilmstrip/action/ActionAutoPath.py:23
-#: photofilmstrip/gui/PnlPfsProject.py:117
+#: photofilmstrip/action/ActionAutoPath.py:20
+#: photofilmstrip/gui/PnlPfsProject.py:115
 msgid "Random motion"
 msgstr "무작위 모션"
 
-#: photofilmstrip/action/ActionCenterPath.py:21
+#: photofilmstrip/action/ActionCenterPath.py:18
 msgid "Centralize motion"
 msgstr "모션 중앙 정렬"
 
-#: photofilmstrip/action/ActionI18N.py:24
-#: photofilmstrip/gui/ActionManager.py:175
+#: photofilmstrip/action/ActionI18N.py:20
+#: photofilmstrip/gui/ActionManager.py:219
 msgid "Language"
 msgstr "언어"
 
-#: photofilmstrip/action/ActionOpenFolder.py:20
+#: photofilmstrip/action/ActionOpenFolder.py:18
 #: photofilmstrip/gui/PnlRenderJobVisual.py:29
 msgid "Open folder"
 msgstr "폴더 열기"
 
-#: photofilmstrip/action/ActionPlayVideo.py:20
-#: photofilmstrip/gui/PnlRenderJobVisual.py:23 photofilmstrip/ux/gnome.py:46
-#: photofilmstrip/ux/gnome.py:49
+#: photofilmstrip/action/ActionPlayVideo.py:18
+#: photofilmstrip/gui/PnlRenderJobVisual.py:21 photofilmstrip/ux/gnome.py:46
+#: photofilmstrip/ux/gnome.py:52
 msgid "Play video"
 msgstr "비디오 재생"
 
-#: photofilmstrip/action/ActionRender.py:38
+#: photofilmstrip/action/ActionRender.py:36
 msgid "Start"
 msgstr "시작(&S)"
 
-#: photofilmstrip/action/ActionRender.py:84
+#: photofilmstrip/action/ActionRender.py:83
 msgid "The following audio files are invalid or missing:"
 msgstr "다음 오디오 파일이 잘못되었거나 없거나 합니다:"
 
-#: photofilmstrip/cli/Main.py:46 photofilmstrip/cli/Main.py:202
+#: photofilmstrip/cli/Main.py:45 photofilmstrip/cli/Main.py:239
 msgid "all done"
 msgstr "모두 완성"
 
-#: photofilmstrip/cli/Main.py:64
+#: photofilmstrip/cli/Main.py:63
 msgid "processing project"
 msgstr "프로젝트 처리"
 
-#: photofilmstrip/cli/Main.py:65
+#: photofilmstrip/cli/Main.py:64
 msgid "using renderer"
 msgstr "렌더러 사용"
 
-#: photofilmstrip/cli/Main.py:66
+#: photofilmstrip/cli/Main.py:65
 msgid "output format"
 msgstr "출력 포맷"
 
-#: photofilmstrip/cli/Main.py:68
+#: photofilmstrip/cli/Main.py:67
 msgid "framerate"
 msgstr "프레임율"
 
@@ -71,161 +71,161 @@ msgstr "프레임율"
 msgid "specifies the project file"
 msgstr "프로젝트 파일 지정"
 
-#: photofilmstrip/cli/Main.py:102
+#: photofilmstrip/cli/Main.py:105
 msgid "The path where to save the output files. Use - for stdout."
 msgstr "출력 파일을 저장할 경로입니다. 표준 출력 사용."
 
-#: photofilmstrip/cli/Main.py:104 photofilmstrip/cli/Main.py:128
+#: photofilmstrip/cli/Main.py:114 photofilmstrip/cli/Main.py:162
 msgid "Option videonorm is deprecated, use an appropriate profile!"
 msgstr "옵션 비디오 표준은 사용 중단되었습니다. 적절한 프로필을 사용하십시오!"
 
-#: photofilmstrip/cli/Main.py:106
+#: photofilmstrip/cli/Main.py:129
 msgid "enable draft mode"
 msgstr "초안 모드 사용"
 
-#: photofilmstrip/cli/Main.py:106 photofilmstrip/gui/DlgRender.py:168
+#: photofilmstrip/cli/Main.py:131 photofilmstrip/gui/DlgRender.py:242
 msgid ""
 "Activate this option to generate a preview of your PhotoFilmStrip. The "
 "rendering process will speed up dramatically, but results in lower "
 "quality."
 msgstr "PhotoFilmStrip의 미리보기를 위해 이 옵션을 활성화하십시오. 렌더링 결과는 낮은 품질이지만, 속도는 매우 빠릅니다."
 
-#: photofilmstrip/cli/Main.py:119
+#: photofilmstrip/cli/Main.py:153
 #, python-format
 msgid "project file does not exist: %s"
 msgstr "프로젝트 파일이 존재하지 않습니다: %s"
 
-#: photofilmstrip/cli/Main.py:123
+#: photofilmstrip/cli/Main.py:157
 msgid "no project file specified!"
 msgstr "프로젝트 파일이 지정되지 않았습니다!"
 
-#: photofilmstrip/cli/Main.py:133
+#: photofilmstrip/cli/Main.py:167
 #, python-format
 msgid "invalid format specified: %s"
 msgstr "잘못된 포맷 지정: %s"
 
-#: photofilmstrip/cli/Main.py:139
+#: photofilmstrip/cli/Main.py:173
 #, python-format
 msgid "invalid profile specified: %s"
 msgstr "잘못된 프로필 지정: %s"
 
-#: photofilmstrip/cli/Main.py:145
+#: photofilmstrip/cli/Main.py:179
 msgid "cannot load project"
 msgstr "프로젝트를 불러올 수 없습니다"
 
-#: photofilmstrip/cli/Main.py:158
+#: photofilmstrip/cli/Main.py:192
 #, python-format
 msgid "cannot create output path: %s"
 msgstr "출력 경로를 만들 수 없습니다: %s"
 
-#: photofilmstrip/cli/Main.py:168
+#: photofilmstrip/cli/Main.py:203
 #, python-format
 msgid "The selected profile '%s' is not available in portrait mode!"
 msgstr "선택한 프로필 '%s'는 세로 모드에서 사용할 수 없습니다!"
 
-#: photofilmstrip/cli/Main.py:175 photofilmstrip/gui/DlgConfigureAudio.py:291
-#: photofilmstrip/gui/DlgConfigureAudio.py:313
+#: photofilmstrip/cli/Main.py:212 photofilmstrip/gui/DlgConfigureAudio.py:343
+#: photofilmstrip/gui/DlgConfigureAudio.py:366
 #, python-format
 msgid "Audio file '%s' does not exist!"
 msgstr "'%s' 오디오 파일은 존재하지 않습니다!"
 
-#: photofilmstrip/cli/Main.py:196
+#: photofilmstrip/cli/Main.py:233
 msgid "...aborted!"
 msgstr "...중지되었습니다!"
 
-#: photofilmstrip/core/BaseRenderer.py:50
+#: photofilmstrip/core/BaseRenderer.py:47
 #, python-format
 msgid "Unknown property: %s"
 msgstr "알 수없는 속성: %s"
 
-#: photofilmstrip/core/BaseRenderer.py:58
+#: photofilmstrip/core/BaseRenderer.py:55
 msgid "<default>"
 msgstr "<기본값>"
 
-#: photofilmstrip/core/BaseRenderer.py:73
+#: photofilmstrip/core/BaseRenderer.py:70
 msgid "no"
 msgstr "아니오"
 
-#: photofilmstrip/core/Media.py:119
+#: photofilmstrip/core/Media.py:118
 msgid "Auto detect"
 msgstr "자동 감지"
 
-#: photofilmstrip/core/Media.py:120
+#: photofilmstrip/core/Media.py:119
 msgid "Rotate left"
 msgstr "왼쪽으로 회전"
 
-#: photofilmstrip/core/Media.py:121
+#: photofilmstrip/core/Media.py:120
 msgid "Rotate right"
 msgstr "오른쪽으로 회전"
 
-#: photofilmstrip/core/Media.py:122
+#: photofilmstrip/core/Media.py:121
 msgid "Upside down"
 msgstr "거꾸로"
 
-#: photofilmstrip/core/Media.py:147
+#: photofilmstrip/core/Media.py:145
 msgid "Muted"
 msgstr "음소거됨"
 
-#: photofilmstrip/core/Media.py:148
+#: photofilmstrip/core/Media.py:146
 msgid "Silent"
 msgstr "무음"
 
-#: photofilmstrip/core/Media.py:149
+#: photofilmstrip/core/Media.py:147
 msgid "Medium"
 msgstr "중간"
 
-#: photofilmstrip/core/Media.py:150
+#: photofilmstrip/core/Media.py:148
 msgid "Loud"
 msgstr "크게"
 
-#: photofilmstrip/core/Media.py:151
+#: photofilmstrip/core/Media.py:149
 msgid "Full"
 msgstr "최대"
 
-#: photofilmstrip/core/ProjectFile.py:221
+#: photofilmstrip/core/ProjectFile.py:239
 #, python-format
 msgid "Saving '%s' ..."
 msgstr "'%s' 저장 중..."
 
-#: photofilmstrip/core/ProjectFile.py:279
+#: photofilmstrip/core/ProjectFile.py:299
 #, python-format
 msgid "Loading '%s' ..."
 msgstr "'%s' 불러오기..."
 
-#: photofilmstrip/core/RenderEngine.py:123
-#: photofilmstrip/core/RenderEngine.py:218
+#: photofilmstrip/core/RenderEngine.py:121
+#: photofilmstrip/core/RenderEngine.py:227
 #, python-format
 msgid "processing transition %d/%d"
 msgstr "전환 처리 %d/%d"
 
-#: photofilmstrip/core/RenderEngine.py:133
-#: photofilmstrip/core/RenderEngine.py:227
+#: photofilmstrip/core/RenderEngine.py:135
+#: photofilmstrip/core/RenderEngine.py:242
 #, python-format
 msgid "processing image %d/%d"
 msgstr "이미지 처리 %d/%d"
 
-#: photofilmstrip/core/RenderEngine.py:155
+#: photofilmstrip/core/RenderEngine.py:157
 msgid "processing loop transition"
 msgstr "루프 전환 처리"
 
-#: photofilmstrip/core/StoryEngine.py:68
+#: photofilmstrip/core/StoryEngine.py:64
 msgid "Prepare rendering..."
 msgstr "렌더링 준비 중..."
 
-#: photofilmstrip/core/StoryEngine.py:86 photofilmstrip/gui/FrmMain.py:163
+#: photofilmstrip/core/StoryEngine.py:82 photofilmstrip/gui/FrmMain.py:179
 msgid "Rendering in progress..."
 msgstr "렌더링 진행 중..."
 
-#: photofilmstrip/core/tasks.py:48
+#: photofilmstrip/core/tasks.py:44
 msgid "generating subtitle"
 msgstr "자막 만들기"
 
-#: photofilmstrip/core/renderer/CairoRenderer.py:35
-#: photofilmstrip/gui/PnlStory.py:314
+#: photofilmstrip/core/renderer/CairoRenderer.py:34
+#: photofilmstrip/gui/PnlStory.py:350
 msgid "Preview"
 msgstr "미리보기"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:55
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:50
 msgid "GStreamer (python-gst-1.0) required!"
 msgstr "GStreamer (python-gst-1.0) 필요!"
 
@@ -233,223 +233,223 @@ msgstr "GStreamer (python-gst-1.0) 필요!"
 msgid "Bitrate must be a number!"
 msgstr "비트 전송률은 숫자여야 합니다!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:565
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:648
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:718
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:818
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:867
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:919
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:601
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:687
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:759
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:858
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:906
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:957
 msgid "libav (gstreamer1.0-libav) required!"
 msgstr "libav (gstreamer1.0-libav) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:569
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:652
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:605
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:691
 msgid "x264-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "x264-코덱 (gstreamer1.0-plugins-ugly) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:573
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:726
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:609
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:767
 msgid "MKV-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "MKV-멀티플렉서 (gstreamer1.0-plugins-good) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:656
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:695
 msgid "MP4-Muxer (gstreamer1.0-plugins-good) required!"
 msgstr "MP4-멀티플렉서 (gstreamer1.0-plugins-good) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:722
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:763
 msgid "x265-Codec (gstreamer1.0-plugins-ugly) required!"
 msgstr "x265-코덱 (gstreamer1.0-plugins-ugly) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:764
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:804
 msgid "Theora-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Theora-코덱 (gstreamer1.0-plugins-base) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:768
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:808
 msgid "Vorbis-Codec (gstreamer1.0-plugins-base) required!"
 msgstr "Vorbis-코덱 (gstreamer1.0-plugins-base) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:772
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:812
 msgid "OGV-Muxer (gstreamer1.0-plugins-base) required!"
 msgstr "OGV-멀티플렉서 (gstreamer1.0-plugins-base) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:814
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:863
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:915
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:854
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:902
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:953
 msgid "MPEG-1/2-Codec (gstreamer1.0-libav) required!"
 msgstr "MPEG-1/2-코덱 (gstreamer1.0-libav) 필요!"
 
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:822
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:871
-#: photofilmstrip/core/renderer/GStreamerRenderer.py:923
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:862
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:910
+#: photofilmstrip/core/renderer/GStreamerRenderer.py:961
 msgid "MPEG-Muxer (gstreamer1.0-plugins-bad) required!"
 msgstr "MPEG-멀티플렉서 (gstreamer1.0-plugins-bad) 필요!"
 
-#: photofilmstrip/core/renderer/SingleFileRenderer.py:21
+#: photofilmstrip/core/renderer/SingleFileRenderer.py:19
 msgid "Single pictures"
 msgstr "단일 사진"
 
-#: photofilmstrip/gui/ActionManager.py:64
-#: photofilmstrip/gui/ActionManager.py:195
+#: photofilmstrip/gui/ActionManager.py:69
+#: photofilmstrip/gui/ActionManager.py:242
 msgid "&File"
 msgstr "파일(&E)"
 
-#: photofilmstrip/gui/ActionManager.py:65
-#: photofilmstrip/gui/ActionManager.py:196
+#: photofilmstrip/gui/ActionManager.py:70
+#: photofilmstrip/gui/ActionManager.py:243
 msgid "&Edit"
 msgstr "편집(&E)"
 
-#: photofilmstrip/gui/ActionManager.py:66
-#: photofilmstrip/gui/ActionManager.py:158 photofilmstrip/gui/DlgRender.py:142
-#: photofilmstrip/gui/DlgRendererProps.py:88
+#: photofilmstrip/gui/ActionManager.py:71
+#: photofilmstrip/gui/ActionManager.py:198 photofilmstrip/gui/DlgRender.py:196
+#: photofilmstrip/gui/DlgRendererProps.py:117
 msgid "&Help"
 msgstr "도움말(&H)"
 
-#: photofilmstrip/gui/ActionManager.py:80
+#: photofilmstrip/gui/ActionManager.py:87
 msgid "New Slideshow"
 msgstr "새 슬라이드 쇼"
 
-#: photofilmstrip/gui/ActionManager.py:85
+#: photofilmstrip/gui/ActionManager.py:95
 msgid "Open"
 msgstr "열기"
 
-#: photofilmstrip/gui/ActionManager.py:91
+#: photofilmstrip/gui/ActionManager.py:104
 msgid "Save"
 msgstr "저장"
 
-#: photofilmstrip/gui/ActionManager.py:101
+#: photofilmstrip/gui/ActionManager.py:118
 msgid "Show job queue"
 msgstr "작업 대기열 표시"
 
-#: photofilmstrip/gui/ActionManager.py:110
-#: photofilmstrip/gui/PnlSlideshow.py:26
+#: photofilmstrip/gui/ActionManager.py:131
+#: photofilmstrip/gui/PnlSlideshow.py:29
 msgid "Slideshow"
 msgstr "슬라이드 쇼"
 
-#: photofilmstrip/gui/ActionManager.py:112
-#: photofilmstrip/gui/PnlTimelapse.py:20
+#: photofilmstrip/gui/ActionManager.py:137
+#: photofilmstrip/gui/PnlTimelapse.py:21
 msgid "Timelapse"
 msgstr "타임랩스"
 
-#: photofilmstrip/gui/ActionManager.py:115
+#: photofilmstrip/gui/ActionManager.py:141
 msgid "Story"
 msgstr "스토리"
 
-#: photofilmstrip/gui/ActionManager.py:120
+#: photofilmstrip/gui/ActionManager.py:146
 msgid "New"
 msgstr "새로 만들기"
 
-#: photofilmstrip/gui/ActionManager.py:122
+#: photofilmstrip/gui/ActionManager.py:150
 msgid "&Open"
 msgstr "열기(&O)"
 
-#: photofilmstrip/gui/ActionManager.py:127
+#: photofilmstrip/gui/ActionManager.py:158
 msgid "&Save"
 msgstr "저장(&S)"
 
-#: photofilmstrip/gui/ActionManager.py:140
+#: photofilmstrip/gui/ActionManager.py:174
 msgid "&Close"
 msgstr "닫기(&C)"
 
-#: photofilmstrip/gui/ActionManager.py:145
+#: photofilmstrip/gui/ActionManager.py:182
 msgid "E&xit"
 msgstr "종료(&x)"
 
-#: photofilmstrip/gui/ActionManager.py:178
+#: photofilmstrip/gui/ActionManager.py:224
 msgid "&About"
 msgstr "정보(&A)"
 
-#: photofilmstrip/gui/DlgBugReport.py:54
+#: photofilmstrip/gui/DlgBugReport.py:51
 msgid "An unexpected error occured"
 msgstr "예기치 않은 오류가 발생했습니다"
 
-#: photofilmstrip/gui/DlgBugReport.py:57
+#: photofilmstrip/gui/DlgBugReport.py:56
 #, python-format
 msgid ""
 "An unexpected error occured. Do you want to send this bug report to the "
 "developers of %s?"
 msgstr "예기치 않은 오류가 발생했습니다. 이 버그 리포트를 %s의 개발자에게 보내시겠습니까?"
 
-#: photofilmstrip/gui/DlgBugReport.py:112
+#: photofilmstrip/gui/DlgBugReport.py:121
 msgid "Bug-Report send. Thank you for your support."
 msgstr "버그 리포트를 보냅니다. 당신의 지원에 감사합니다."
 
-#: photofilmstrip/gui/DlgBugReport.py:113 photofilmstrip/gui/FrmMain.py:316
+#: photofilmstrip/gui/DlgBugReport.py:122 photofilmstrip/gui/FrmMain.py:341
 msgid "Information"
 msgstr "정보"
 
-#: photofilmstrip/gui/DlgBugReport.py:119
+#: photofilmstrip/gui/DlgBugReport.py:130
 msgid "Sorry, this function is temporary not available.."
 msgstr "죄송합니다. 이 기능은 일시적으로 사용할 수 없습니다.."
 
-#: photofilmstrip/gui/DlgBugReport.py:120
-#: photofilmstrip/gui/DlgConfigureAudio.py:292
-#: photofilmstrip/gui/DlgConfigureAudio.py:304
-#: photofilmstrip/gui/DlgConfigureAudio.py:314
-#: photofilmstrip/gui/DlgNewProject.py:180
-#: photofilmstrip/gui/DlgNewProject.py:191
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:209
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:217
-#: photofilmstrip/gui/FrmMain.py:415 photofilmstrip/gui/PnlPfsProject.py:478
-#: photofilmstrip/gui/PnlTimelapse.py:115
+#: photofilmstrip/gui/DlgBugReport.py:131
+#: photofilmstrip/gui/DlgConfigureAudio.py:344
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
+#: photofilmstrip/gui/DlgConfigureAudio.py:367
+#: photofilmstrip/gui/DlgNewProject.py:197
+#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:214
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:226
+#: photofilmstrip/gui/FrmMain.py:451 photofilmstrip/gui/PnlPfsProject.py:622
+#: photofilmstrip/gui/PnlTimelapse.py:130
 msgid "Error"
 msgstr "오류"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:61
+#: photofilmstrip/gui/DlgConfigureAudio.py:72
 msgid "Configure your audio files that are used as a background music."
 msgstr "배경 음악으로 사용할 오디오 파일을 설정하십시오."
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:98
+#: photofilmstrip/gui/DlgConfigureAudio.py:135
 msgid "Set the duration of your slideshow to fit your audio files"
 msgstr "오디오 파일에 맞춰 슬라이드 쇼의 지속시간을 설정하십시오"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:100
-#: photofilmstrip/gui/DlgNewProject.py:89
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:51
-#: photofilmstrip/gui/DlgPositionInput.py:244
-#: photofilmstrip/gui/DlgRender.py:148
-#: photofilmstrip/gui/DlgRendererProps.py:94
-#: photofilmstrip/gui/DlgSlideshowProperties.py:77
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:97
+#: photofilmstrip/gui/DlgConfigureAudio.py:139
+#: photofilmstrip/gui/DlgNewProject.py:94
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:56
+#: photofilmstrip/gui/DlgPositionInput.py:381
+#: photofilmstrip/gui/DlgRender.py:207
+#: photofilmstrip/gui/DlgRendererProps.py:128
+#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:162
 msgid "&Cancel"
 msgstr "취소(&C)"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:105
-#: photofilmstrip/gui/DlgNewProject.py:91
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
-#: photofilmstrip/gui/DlgPositionInput.py:250
-#: photofilmstrip/gui/DlgRendererProps.py:99
-#: photofilmstrip/gui/DlgSlideshowProperties.py:79
+#: photofilmstrip/gui/DlgConfigureAudio.py:143
+#: photofilmstrip/gui/DlgNewProject.py:96
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:57
+#: photofilmstrip/gui/DlgPositionInput.py:392
+#: photofilmstrip/gui/DlgRendererProps.py:141
+#: photofilmstrip/gui/DlgSlideshowProperties.py:89
 msgid "&Ok"
 msgstr "확인(&O)"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:112
-#: photofilmstrip/gui/DlgConfigureAudio.py:117
-#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
-#: photofilmstrip/gui/PnlTimelapse.py:35 photofilmstrip/gui/PnlTimelapse.py:36
+#: photofilmstrip/gui/DlgConfigureAudio.py:152
+#: photofilmstrip/gui/DlgConfigureAudio.py:158
+#: photofilmstrip/gui/PnlSlideshow.py:59 photofilmstrip/gui/PnlSlideshow.py:60
+#: photofilmstrip/gui/PnlTimelapse.py:41 photofilmstrip/gui/PnlTimelapse.py:42
 msgid "Configure music"
 msgstr "음악 설정"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:126
+#: photofilmstrip/gui/DlgConfigureAudio.py:168
 msgid "Select an entry"
 msgstr "항목 선택"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:127
+#: photofilmstrip/gui/DlgConfigureAudio.py:171
 msgid "Browse for audio files"
 msgstr "오디오 파일 찾기"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:185
+#: photofilmstrip/gui/DlgConfigureAudio.py:234
 msgid "Select music"
 msgstr "음악 선택"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:187
+#: photofilmstrip/gui/DlgConfigureAudio.py:237
 msgid "Audio files"
 msgstr "오디오 파일"
 
-#: photofilmstrip/gui/DlgConfigureAudio.py:303
+#: photofilmstrip/gui/DlgConfigureAudio.py:356
 msgid "Audio file not supported!"
 msgstr "오디오 파일이 지원되지 않습니다!"
 
-#: photofilmstrip/gui/DlgNewProject.py:64
+#: photofilmstrip/gui/DlgNewProject.py:65
 msgid "Project name:"
 msgstr "프로젝트명:"
 
@@ -457,59 +457,59 @@ msgstr "프로젝트명:"
 msgid "Folder:"
 msgstr "폴더:"
 
-#: photofilmstrip/gui/DlgNewProject.py:81
+#: photofilmstrip/gui/DlgNewProject.py:83
 msgid "Aspect ratio:"
 msgstr "화면 비율:"
 
-#: photofilmstrip/gui/DlgNewProject.py:85
+#: photofilmstrip/gui/DlgNewProject.py:88
 msgid "Portrait mode"
 msgstr "세로 모드"
 
-#: photofilmstrip/gui/DlgNewProject.py:121
+#: photofilmstrip/gui/DlgNewProject.py:129
 msgid "Unnamed project"
 msgstr "이름 없음 프로젝트"
 
-#: photofilmstrip/gui/DlgNewProject.py:125
+#: photofilmstrip/gui/DlgNewProject.py:133
 msgid "My PhotoFilmStrips"
 msgstr "내 PhotoFilmStrips"
 
-#: photofilmstrip/gui/DlgNewProject.py:150
+#: photofilmstrip/gui/DlgNewProject.py:158
 msgid "Browse for folder"
 msgstr "폴더 찾기"
 
-#: photofilmstrip/gui/DlgNewProject.py:169
+#: photofilmstrip/gui/DlgNewProject.py:178
 #, python-format
 msgid "Folder does not exists! Do you want %s to create it?"
 msgstr "폴더가 존재하지 않습니다! %s 폴더를 만드시겠습니까?"
 
-#: photofilmstrip/gui/DlgNewProject.py:170
-#: photofilmstrip/gui/PnlEditorPage.py:29
-#: photofilmstrip/gui/PnlEditorPage.py:49
-#: photofilmstrip/gui/PnlEditorPage.py:88
-#: photofilmstrip/gui/WxProjectFile.py:101
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:227
+#: photofilmstrip/gui/DlgNewProject.py:180
+#: photofilmstrip/gui/PnlEditorPage.py:34
+#: photofilmstrip/gui/PnlEditorPage.py:56
+#: photofilmstrip/gui/PnlEditorPage.py:101
+#: photofilmstrip/gui/WxProjectFile.py:107
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:284
 msgid "Question"
 msgstr "질문"
 
-#: photofilmstrip/gui/DlgNewProject.py:179
+#: photofilmstrip/gui/DlgNewProject.py:196
 #, python-format
 msgid "Cannot create folder: %s"
 msgstr "폴더를 만들 수 없습니다: %s"
 
-#: photofilmstrip/gui/DlgNewProject.py:190
+#: photofilmstrip/gui/DlgNewProject.py:209
 msgid "Cannot write into folder!"
 msgstr "폴더에 쓰기 권한이 없습니다!"
 
-#: photofilmstrip/gui/DlgNewProject.py:204
+#: photofilmstrip/gui/DlgNewProject.py:224
 msgid "The project name must be filled."
 msgstr "프로젝트명을 입력해야 합니다."
 
-#: photofilmstrip/gui/DlgNewProject.py:210
+#: photofilmstrip/gui/DlgNewProject.py:236
 msgid "The project name contains invalid characters."
 msgstr "프로젝트명에 잘못된 문자가 포함되어 있습니다."
 
 #: photofilmstrip/gui/DlgPicDurationByAudio.py:24
-#: photofilmstrip/gui/PnlSlideshow.py:55 photofilmstrip/gui/PnlSlideshow.py:56
+#: photofilmstrip/gui/PnlSlideshow.py:69 photofilmstrip/gui/PnlSlideshow.py:70
 msgid "Adjust picture durations"
 msgstr "사진 지속시간 조정"
 
@@ -517,7 +517,7 @@ msgstr "사진 지속시간 조정"
 msgid "Adjust picture durations to audio file"
 msgstr "오디오 파일에 맞춰 사진 지속시간 조정"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:31
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:34
 msgid ""
 "Find your picture duration by playing the audio file of your project and\n"
 "pressing the hit button to apply the current playing time."
@@ -525,180 +525,180 @@ msgstr ""
 "프로젝트의 오디오 파일을 재생하고,\n"
 "현재 재생 시간을 적용하려면 히트 버튼을 눌러 사진 지속시간을 찾으십시오."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:44
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:154
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:49
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:158
 msgid "Play"
 msgstr "재생"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:47
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:52
 msgid "Hit"
 msgstr "히트"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:101
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:105
 msgid "Stop"
 msgstr "정지"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:180
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:184
 msgid "Playing time"
 msgstr "재생 시간"
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:208
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:213
 msgid "Your project does not have an audio file configured."
 msgstr "프로젝트에 오디오 파일이 설정되어 있지 않습니다."
 
-#: photofilmstrip/gui/DlgPicDurationByAudio.py:216
+#: photofilmstrip/gui/DlgPicDurationByAudio.py:224
 msgid ""
 "Your project uses more than one audio file. Currently the durations can "
 "be adjusted only for one audio file."
 msgstr "프로젝트가 둘 이상의 오디오 파일을 사용합니다. 현재 지속시간은 하나의 오디오 파일만 조정할 수 있습니다."
 
-#: photofilmstrip/gui/DlgPositionInput.py:146
+#: photofilmstrip/gui/DlgPositionInput.py:156
 msgid "Motion positions"
 msgstr "모션 위치"
 
-#: photofilmstrip/gui/DlgPositionInput.py:153
+#: photofilmstrip/gui/DlgPositionInput.py:170
 msgid "Start position"
 msgstr "시작 위치"
 
-#: photofilmstrip/gui/DlgPositionInput.py:161
-#: photofilmstrip/gui/DlgPositionInput.py:205
+#: photofilmstrip/gui/DlgPositionInput.py:189
+#: photofilmstrip/gui/DlgPositionInput.py:288
 msgid "Location:"
 msgstr "위치:"
 
-#: photofilmstrip/gui/DlgPositionInput.py:179
-#: photofilmstrip/gui/DlgPositionInput.py:221
+#: photofilmstrip/gui/DlgPositionInput.py:229
+#: photofilmstrip/gui/DlgPositionInput.py:328
 msgid "Size:"
 msgstr "크기:"
 
-#: photofilmstrip/gui/DlgPositionInput.py:197
+#: photofilmstrip/gui/DlgPositionInput.py:269
 msgid "End position"
 msgstr "종료 위치"
 
-#: photofilmstrip/gui/DlgPositionInput.py:239
+#: photofilmstrip/gui/DlgPositionInput.py:368
 msgid "Reset"
 msgstr "재설정"
 
-#: photofilmstrip/gui/DlgPositionInput.py:258
+#: photofilmstrip/gui/DlgPositionInput.py:405
 msgid "Adjust motion positions directly"
 msgstr "모션 위치 직접 조정"
 
-#: photofilmstrip/gui/DlgRender.py:97
+#: photofilmstrip/gui/DlgRender.py:101
 msgid "Render project"
 msgstr "프로젝트 렌더링"
 
-#: photofilmstrip/gui/DlgRender.py:108
+#: photofilmstrip/gui/DlgRender.py:124
 msgid "Format:"
 msgstr "포맷:"
 
-#: photofilmstrip/gui/DlgRender.py:123
+#: photofilmstrip/gui/DlgRender.py:155
 msgid "Properties"
 msgstr "속성"
 
-#: photofilmstrip/gui/DlgRender.py:128
+#: photofilmstrip/gui/DlgRender.py:164
 msgid "Profile:"
 msgstr "프로필:"
 
-#: photofilmstrip/gui/DlgRender.py:137
+#: photofilmstrip/gui/DlgRender.py:185
 msgid "Draft"
 msgstr "초안"
 
-#: photofilmstrip/gui/DlgRender.py:153
+#: photofilmstrip/gui/DlgRender.py:220
 msgid "&Start"
 msgstr "시작(&S)"
 
-#: photofilmstrip/gui/DlgRender.py:165
+#: photofilmstrip/gui/DlgRender.py:237
 msgid "Configure output and start render process"
 msgstr "출력을 설정하고 렌더링 과정 시작"
 
-#: photofilmstrip/gui/DlgRendererProps.py:52
+#: photofilmstrip/gui/DlgRendererProps.py:55
 msgid "Property"
 msgstr "속성"
 
-#: photofilmstrip/gui/DlgRendererProps.py:54
+#: photofilmstrip/gui/DlgRendererProps.py:61
 msgid "Value"
 msgstr "값"
 
-#: photofilmstrip/gui/DlgRendererProps.py:73
+#: photofilmstrip/gui/DlgRendererProps.py:86
 msgid "Output properties"
 msgstr "출력 속성"
 
-#: photofilmstrip/gui/DlgRendererProps.py:115
+#: photofilmstrip/gui/DlgRendererProps.py:167
 msgid "Edit extended output properties"
 msgstr "확장 출력 속성 편집"
 
-#: photofilmstrip/gui/DlgRendererProps.py:149
+#: photofilmstrip/gui/DlgRendererProps.py:205
 msgid "Edit property"
 msgstr "속성 편집"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:51
+#: photofilmstrip/gui/DlgSlideshowProperties.py:50
 msgid "Total length:"
 msgstr "총 길이:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:53
+#: photofilmstrip/gui/DlgSlideshowProperties.py:55
 msgid ""
 "Overrides the duration of single pictures and gives the project this "
 "total length."
 msgstr "단일 사진의 지속시간을 무시하고 프로젝트에 이 총 길이를 부여합니다."
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:57
+#: photofilmstrip/gui/DlgSlideshowProperties.py:60
 msgid "User defined:"
 msgstr "사용자 정의:"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:68
+#: photofilmstrip/gui/DlgSlideshowProperties.py:77
 msgid "Fit to audio files"
 msgstr "오디오 파일에 맞춤"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:72
+#: photofilmstrip/gui/DlgSlideshowProperties.py:81
 msgid "Create seamless loop"
 msgstr "매끄러운 루프 만들기"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:73
+#: photofilmstrip/gui/DlgSlideshowProperties.py:82
 msgid "Last image transitions back to first image"
 msgstr "마지막 이미지가 첫 번째 이미지로 전환"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:87
+#: photofilmstrip/gui/DlgSlideshowProperties.py:99
 msgid "Slideshow properties"
 msgstr "슬라이드 쇼 속성"
 
-#: photofilmstrip/gui/DlgSlideshowProperties.py:91
+#: photofilmstrip/gui/DlgSlideshowProperties.py:104
 msgid "Configure slideshow properties"
 msgstr "슬라이드 쇼 속성 설정"
 
-#: photofilmstrip/gui/FrmMain.py:82
+#: photofilmstrip/gui/FrmMain.py:87
 msgid "Welcome"
 msgstr "환영"
 
-#: photofilmstrip/gui/FrmMain.py:84
+#: photofilmstrip/gui/FrmMain.py:92
 msgid "Job queue"
 msgstr "작업 대기열"
 
-#: photofilmstrip/gui/FrmMain.py:256 photofilmstrip/gui/PnlWelcome.py:59
+#: photofilmstrip/gui/FrmMain.py:274 photofilmstrip/gui/PnlWelcome.py:60
 msgid "Create new slideshow"
 msgstr "새 슬라이드 쇼 만들기"
 
-#: photofilmstrip/gui/FrmMain.py:263
+#: photofilmstrip/gui/FrmMain.py:281
 msgid "Create new timelapse"
 msgstr "새 타임랩스 만들기"
 
-#: photofilmstrip/gui/FrmMain.py:271
+#: photofilmstrip/gui/FrmMain.py:289
 msgid "New Story"
 msgstr "새 스토리"
 
-#: photofilmstrip/gui/FrmMain.py:275
+#: photofilmstrip/gui/FrmMain.py:295
 #, python-format
 msgid "Select %s-Project"
 msgstr "%s-프로젝트 선택"
 
-#: photofilmstrip/gui/FrmMain.py:277
+#: photofilmstrip/gui/FrmMain.py:300
 msgid "Files"
 msgstr "파일"
 
-#: photofilmstrip/gui/FrmMain.py:315
+#: photofilmstrip/gui/FrmMain.py:339
 #, python-format
 msgid "You must restart %s for your new language setting to take effect."
 msgstr "새 언어 설정을 적용하려면 %s 을 다시 시작해야 합니다."
 
-#: photofilmstrip/gui/FrmMain.py:326
+#: photofilmstrip/gui/FrmMain.py:354
 msgid ""
 "PhotoFilmStrip creates movies out of your pictures in just 3 steps. First"
 " select your photos, customize the motion path and render the video. "
@@ -707,20 +707,20 @@ msgstr ""
 "PhotoFilmStrip은 3단계로 사진을 영화로 만들 수 있습니다. 처음으로 사진을 선택하고, 사용자 모션 경로를 정의하고 "
 "비디오를 렌더합니다. VCD, SVCD, DVD, 풀 HD 등 출력 가능한 몇 가지가 있습니다."
 
-#: photofilmstrip/gui/FrmMain.py:329
+#: photofilmstrip/gui/FrmMain.py:361
 msgid "online"
 msgstr "온라인"
 
-#: photofilmstrip/gui/FrmMain.py:413
+#: photofilmstrip/gui/FrmMain.py:449
 #, python-format
 msgid "Invalid %(app)s-Project: %(file)s"
 msgstr "잘못된 %(app)s-프로젝트 %(file)s"
 
-#: photofilmstrip/gui/PnlAddPics.py:52 photofilmstrip/gui/PnlWelcome.py:31
+#: photofilmstrip/gui/PnlAddPics.py:64 photofilmstrip/gui/PnlWelcome.py:28
 msgid "Welcome to PhotoFilmStrip"
 msgstr "PhotoFilmStrip에 오신 것을 환영합니다"
 
-#: photofilmstrip/gui/PnlAddPics.py:54
+#: photofilmstrip/gui/PnlAddPics.py:67
 msgid ""
 "Drag some pictures onto this text or\n"
 "click the button below\n"
@@ -730,108 +730,108 @@ msgstr ""
 "아래 버튼을 클릭하여\n"
 "PhotoFilmStrip에 새 사진을 추가할 수 있습니다."
 
-#: photofilmstrip/gui/PnlEditPicture.py:142
+#: photofilmstrip/gui/PnlEditPicture.py:154
 msgid "Settings"
 msgstr "설정"
 
-#: photofilmstrip/gui/PnlEditPicture.py:146
+#: photofilmstrip/gui/PnlEditPicture.py:164
 msgid "Rotation:"
 msgstr "회전:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:166
+#: photofilmstrip/gui/PnlEditPicture.py:210
 msgid "Effect:"
 msgstr "효과:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:180
+#: photofilmstrip/gui/PnlEditPicture.py:242
 msgid "Process"
 msgstr "과정"
 
-#: photofilmstrip/gui/PnlEditPicture.py:184
+#: photofilmstrip/gui/PnlEditPicture.py:252
 msgid "Movement:"
 msgstr "이동:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:196
-#: photofilmstrip/gui/PnlEditPicture.py:212
-#: photofilmstrip/gui/PnlEditPicture.py:359
+#: photofilmstrip/gui/PnlEditPicture.py:281
+#: photofilmstrip/gui/PnlEditPicture.py:320
+#: photofilmstrip/gui/PnlEditPicture.py:491
 msgid "sec"
 msgstr "초"
 
-#: photofilmstrip/gui/PnlEditPicture.py:200
+#: photofilmstrip/gui/PnlEditPicture.py:291
 msgid "Transition:"
 msgstr "전환:"
 
-#: photofilmstrip/gui/PnlEditPicture.py:220
+#: photofilmstrip/gui/PnlEditPicture.py:339
 msgid "Subtitle"
 msgstr "자막"
 
-#: photofilmstrip/gui/PnlEditPicture.py:240
+#: photofilmstrip/gui/PnlEditPicture.py:371
 msgid "Linear"
 msgstr "선형"
 
-#: photofilmstrip/gui/PnlEditPicture.py:241
+#: photofilmstrip/gui/PnlEditPicture.py:372
 msgid "Accelerated"
 msgstr "가속화됨"
 
-#: photofilmstrip/gui/PnlEditPicture.py:242
+#: photofilmstrip/gui/PnlEditPicture.py:373
 msgid "Delayed"
 msgstr "지연됨"
 
-#: photofilmstrip/gui/PnlEditPicture.py:250
+#: photofilmstrip/gui/PnlEditPicture.py:381
 msgid "No effect"
 msgstr "효과 없음"
 
-#: photofilmstrip/gui/PnlEditPicture.py:251
+#: photofilmstrip/gui/PnlEditPicture.py:382
 msgid "Black and White"
 msgstr "흑백"
 
-#: photofilmstrip/gui/PnlEditPicture.py:252
+#: photofilmstrip/gui/PnlEditPicture.py:383
 msgid "Sepia tone"
 msgstr "암갈색 톤"
 
-#: photofilmstrip/gui/PnlEditPicture.py:258
+#: photofilmstrip/gui/PnlEditPicture.py:389
 msgid "None"
 msgstr "없음"
 
-#: photofilmstrip/gui/PnlEditPicture.py:259
+#: photofilmstrip/gui/PnlEditPicture.py:390
 msgid "Fade"
 msgstr "투명하게"
 
-#: photofilmstrip/gui/PnlEditPicture.py:260
+#: photofilmstrip/gui/PnlEditPicture.py:391
 msgid "Roll"
 msgstr "이동"
 
-#: photofilmstrip/gui/PnlEditPicture.py:354
+#: photofilmstrip/gui/PnlEditPicture.py:484
 msgid "fpp"
 msgstr "fpp"
 
-#: photofilmstrip/gui/PnlEditPicture.py:355
+#: photofilmstrip/gui/PnlEditPicture.py:486
 msgid "frames per picture - the number of frames each picture will be shown"
 msgstr "사진당 프레임 수 - 각 사진이 표시될 프레임의 수"
 
-#: photofilmstrip/gui/PnlEditorPage.py:26
+#: photofilmstrip/gui/PnlEditorPage.py:31
 #, python-format
 msgid "Could not save the file '%(file)s': %(errMsg)s"
 msgstr "'%(file)s' 파일을 저장할 수 없습니다: %(errMsg)s"
 
-#: photofilmstrip/gui/PnlEditorPage.py:45
+#: photofilmstrip/gui/PnlEditorPage.py:51
 msgid "New file"
 msgstr "새 파일"
 
-#: photofilmstrip/gui/PnlEditorPage.py:48
+#: photofilmstrip/gui/PnlEditorPage.py:55
 #, python-format
 msgid "'%s' has been modified. Save changes?"
 msgstr "'%s' 파일이 수정되었습니다. 저장하시겠습니까?"
 
-#: photofilmstrip/gui/PnlEditorPage.py:74
+#: photofilmstrip/gui/PnlEditorPage.py:82
 #, python-format
 msgid "Save %s"
 msgstr "%s 저장"
 
-#: photofilmstrip/gui/PnlEditorPage.py:77
+#: photofilmstrip/gui/PnlEditorPage.py:87
 msgid "File"
 msgstr "파일"
 
-#: photofilmstrip/gui/PnlEditorPage.py:87
+#: photofilmstrip/gui/PnlEditorPage.py:100
 #, python-format
 msgid "Overwrite existing file '%s'?"
 msgstr "기존의 '%s' 파일을 덮어 쓰시겠습니까?"
@@ -841,113 +841,113 @@ msgstr "기존의 '%s' 파일을 덮어 쓰시겠습니까?"
 msgid "Set motion start to end"
 msgstr "끝 모션을 시작에 설정"
 
-#: photofilmstrip/gui/PnlPfsProject.py:124
 #: photofilmstrip/gui/PnlPfsProject.py:126
+#: photofilmstrip/gui/PnlPfsProject.py:128
 msgid "Set motion end to start"
 msgstr "모션 종료를 시작으로 설정"
 
-#: photofilmstrip/gui/PnlPfsProject.py:128
-#: photofilmstrip/gui/PnlPfsProject.py:130
+#: photofilmstrip/gui/PnlPfsProject.py:132
+#: photofilmstrip/gui/PnlPfsProject.py:134
 msgid "Swap motion"
 msgstr "모션 교환"
 
-#: photofilmstrip/gui/PnlPfsProject.py:133
-#: photofilmstrip/gui/PnlPfsProject.py:135
+#: photofilmstrip/gui/PnlPfsProject.py:139
+#: photofilmstrip/gui/PnlPfsProject.py:141
 msgid "Adjust motion manual"
 msgstr "모션 수동 조정"
 
-#: photofilmstrip/gui/PnlPfsProject.py:138
-#: photofilmstrip/gui/PnlPfsProject.py:140
+#: photofilmstrip/gui/PnlPfsProject.py:146
+#: photofilmstrip/gui/PnlPfsProject.py:148
 msgid "Preserve image dimension"
 msgstr "이미지 크기 유지"
 
-#: photofilmstrip/gui/PnlPfsProject.py:301
+#: photofilmstrip/gui/PnlPfsProject.py:392
 msgid "&Import Pictures"
 msgstr "사진 수입(&I)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:306
+#: photofilmstrip/gui/PnlPfsProject.py:400
 msgid "Move picture &left"
 msgstr "왼쪽으로 사진 이동(&l)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:310
+#: photofilmstrip/gui/PnlPfsProject.py:407
 msgid "Move picture &right"
 msgstr "오른쪽으로 사진 이동(&r)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:315
+#: photofilmstrip/gui/PnlPfsProject.py:415
 msgid "R&emove Picture"
 msgstr "사진 제거(&E)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:320
+#: photofilmstrip/gui/PnlPfsProject.py:423
 msgid "Rotate &clockwise"
 msgstr "오른쪽으로 회전(&c)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:324
+#: photofilmstrip/gui/PnlPfsProject.py:430
 msgid "Rotate counter clock&wise"
 msgstr "왼쪽으로 회전(&w)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:329
+#: photofilmstrip/gui/PnlPfsProject.py:438
 msgid "Random &motion"
 msgstr "무작위 모션(&M)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:333
+#: photofilmstrip/gui/PnlPfsProject.py:445
 msgid "Centralize m&otion"
 msgstr "모션 중앙 정렬(&O)"
 
-#: photofilmstrip/gui/PnlPfsProject.py:393
+#: photofilmstrip/gui/PnlPfsProject.py:532
 msgid "Export slideshow"
 msgstr "슬라이드 쇼 내보내기"
 
-#: photofilmstrip/gui/PnlPfsProject.py:396
-#: photofilmstrip/gui/PnlPfsProject.py:409
+#: photofilmstrip/gui/PnlPfsProject.py:535
+#: photofilmstrip/gui/PnlPfsProject.py:552
 msgid "Portable slideshow"
 msgstr "휴대용 슬라이드 쇼"
 
-#: photofilmstrip/gui/PnlPfsProject.py:407
+#: photofilmstrip/gui/PnlPfsProject.py:549
 msgid "Import Slideshow"
 msgstr "슬라이드 쇼 수입"
 
-#: photofilmstrip/gui/PnlPfsProject.py:418
+#: photofilmstrip/gui/PnlPfsProject.py:564
 msgid "Import images"
 msgstr "이미지 수입"
 
-#: photofilmstrip/gui/PnlPfsProject.py:420
+#: photofilmstrip/gui/PnlPfsProject.py:567
 msgid "Image files"
 msgstr "이미지 파일"
 
-#: photofilmstrip/gui/PnlPfsProject.py:666
+#: photofilmstrip/gui/PnlPfsProject.py:811
 #, python-format
 msgid "Audio file '%s' does not exist! Continue anyway?"
 msgstr "'%s' 오디오 파일이 존재하지 않습니다! 계속하시겠습니까?"
 
-#: photofilmstrip/gui/PnlPfsProject.py:667
+#: photofilmstrip/gui/PnlPfsProject.py:812
 msgid "Warning"
 msgstr "경고"
 
-#: photofilmstrip/gui/PnlSlideshow.py:31
+#: photofilmstrip/gui/PnlSlideshow.py:36
 msgid "&Properties"
 msgstr "속성(&P)"
 
-#: photofilmstrip/gui/PnlSlideshow.py:40 photofilmstrip/gui/PnlSlideshow.py:41
-#: photofilmstrip/gui/PnlTimelapse.py:27 photofilmstrip/gui/PnlTimelapse.py:28
+#: photofilmstrip/gui/PnlSlideshow.py:48 photofilmstrip/gui/PnlSlideshow.py:49
+#: photofilmstrip/gui/PnlTimelapse.py:30 photofilmstrip/gui/PnlTimelapse.py:31
 msgid "Import Pictures"
 msgstr "사진 수입"
 
-#: photofilmstrip/gui/PnlSlideshow.py:63 photofilmstrip/gui/PnlSlideshow.py:64
-#: photofilmstrip/gui/PnlStory.py:319 photofilmstrip/gui/PnlStory.py:320
-#: photofilmstrip/gui/PnlTimelapse.py:43 photofilmstrip/gui/PnlTimelapse.py:44
+#: photofilmstrip/gui/PnlSlideshow.py:80 photofilmstrip/gui/PnlSlideshow.py:81
+#: photofilmstrip/gui/PnlStory.py:358 photofilmstrip/gui/PnlStory.py:359
+#: photofilmstrip/gui/PnlTimelapse.py:52 photofilmstrip/gui/PnlTimelapse.py:53
 msgid "Render filmstrip"
 msgstr "필름스트립 렌더링"
 
-#: photofilmstrip/gui/PnlSlideshow.py:91 photofilmstrip/gui/PnlTimelapse.py:68
+#: photofilmstrip/gui/PnlSlideshow.py:113 photofilmstrip/gui/PnlTimelapse.py:78
 msgid "Images"
 msgstr "이미지"
 
-#: photofilmstrip/gui/PnlSlideshow.py:96
+#: photofilmstrip/gui/PnlSlideshow.py:118
 msgid "Duration"
 msgstr "지속기간"
 
-#: photofilmstrip/gui/PnlStory.py:99 photofilmstrip/gui/PnlStory.py:274
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:98 photofilmstrip/gui/PnlStory.py:279
+#: photofilmstrip/gui/PnlStory.py:310
 msgid "Add media"
 msgstr "미디어 추가"
 
@@ -955,112 +955,117 @@ msgstr "미디어 추가"
 msgid "Media files"
 msgstr "미디어 파일"
 
-#: photofilmstrip/gui/PnlStory.py:177
+#: photofilmstrip/gui/PnlStory.py:180
 msgid "Video file"
 msgstr "비디오 파일"
 
-#: photofilmstrip/gui/PnlStory.py:179
+#: photofilmstrip/gui/PnlStory.py:183
 msgid "Video files"
 msgstr "비디오 파일"
 
-#: photofilmstrip/gui/PnlStory.py:198
+#: photofilmstrip/gui/PnlStory.py:203
 #, python-format
 msgid "Generate video %s"
 msgstr "%s 비디오 생성"
 
-#: photofilmstrip/gui/PnlStory.py:226
+#: photofilmstrip/gui/PnlStory.py:230
 msgid "An audio stream needs to contain at least one video stream!"
 msgstr "오디오 스트림은 적어도 하나의 비디오 스트림을 포함해야 합니다!"
 
-#: photofilmstrip/gui/PnlStory.py:279 photofilmstrip/gui/PnlStory.py:297
+#: photofilmstrip/gui/PnlStory.py:287 photofilmstrip/gui/PnlStory.py:318
 msgid "Move up"
 msgstr "위로 이동"
 
-#: photofilmstrip/gui/PnlStory.py:282 photofilmstrip/gui/PnlStory.py:300
+#: photofilmstrip/gui/PnlStory.py:293 photofilmstrip/gui/PnlStory.py:324
 msgid "Move down"
 msgstr "아래로 이동"
 
-#: photofilmstrip/gui/PnlStory.py:285 photofilmstrip/gui/PnlStory.py:310
+#: photofilmstrip/gui/PnlStory.py:299 photofilmstrip/gui/PnlStory.py:343
 msgid "Remove"
 msgstr "제거"
 
-#: photofilmstrip/gui/PnlStory.py:293
+#: photofilmstrip/gui/PnlStory.py:311
 msgid "Add clip"
 msgstr "클립 추가"
 
-#: photofilmstrip/gui/PnlStory.py:303
+#: photofilmstrip/gui/PnlStory.py:330
 msgid "Move out"
 msgstr "밖으로 이동"
 
-#: photofilmstrip/gui/PnlStory.py:306
+#: photofilmstrip/gui/PnlStory.py:336
 msgid "Move in"
 msgstr "안으로 이동"
 
-#: photofilmstrip/gui/PnlStory.py:472
+#: photofilmstrip/gui/PnlStory.py:522
 msgid "It's not allowed to create more than two levels!"
 msgstr "두 단계 이상 생성하는 것은 허용되지 않습니다!"
 
-#: photofilmstrip/gui/PnlStory.py:478
+#: photofilmstrip/gui/PnlStory.py:529
 msgid "It's not allowed to put a video stream inside a video stream!"
 msgstr "비디오 스트림 안에 비디오 스트림을 넣는 것은 허용되지 않습니다!"
 
-#: photofilmstrip/gui/PnlStory.py:480
+#: photofilmstrip/gui/PnlStory.py:533
 msgid "It's not allowed to put an audio stream inside an audio stream!"
 msgstr "오디오 스트림 안에 오디오 스트림을 넣는 것은 허용되지 않습니다!"
 
-#: photofilmstrip/gui/PnlStory.py:736
+#: photofilmstrip/gui/PnlStory.py:783
 msgid "Orientation"
 msgstr "방향"
 
-#: photofilmstrip/gui/PnlStory.py:749
+#: photofilmstrip/gui/PnlStory.py:795
 msgid "Audio"
 msgstr "오디오"
 
-#: photofilmstrip/gui/PnlTimelapse.py:71
+#: photofilmstrip/gui/PnlTimelapse.py:81
 msgid "Frames"
 msgstr "프레임"
 
-#: photofilmstrip/gui/PnlTimelapse.py:94
+#: photofilmstrip/gui/PnlTimelapse.py:105
 #, python-format
 msgid "The picture counter is not increasing: %s"
 msgstr "사진 카운터가 증가하지 않습니다: %s"
 
-#: photofilmstrip/gui/PnlTimelapse.py:112
+#: photofilmstrip/gui/PnlTimelapse.py:125
 #, python-format
 msgid ""
 "Filename '%s' does not match a number pattern which is necessary for a "
 "time lapse slide show!"
 msgstr "'%s' 파일 이름은 타임랩스 슬라이드 쇼에 필요한 숫자 패턴과 일치하지 않습니다!"
 
-#: photofilmstrip/gui/PnlWelcome.py:38 photofilmstrip/gui/PnlWelcome.py:113
+#: photofilmstrip/gui/PnlWelcome.py:35 photofilmstrip/gui/PnlWelcome.py:116
 msgid "Recent projects"
 msgstr "최근 프로젝트"
 
-#: photofilmstrip/gui/PnlWelcome.py:63
+#: photofilmstrip/gui/PnlWelcome.py:66
 msgid "Open existing project"
 msgstr "기존 프로젝트 열기"
 
-#: photofilmstrip/gui/PnlWelcome.py:119
+#: photofilmstrip/gui/PnlWelcome.py:122
 msgid "How to start..."
 msgstr "시작 방법..."
 
-#: photofilmstrip/gui/PnlWelcome.py:120
+#: photofilmstrip/gui/PnlWelcome.py:123
 msgid "Create a new project or load an existing one."
 msgstr "새 프로젝트를 만들거나 기존의 프로젝트를 불러오십시오."
 
-#: photofilmstrip/gui/PnlWelcome.py:153
+#: photofilmstrip/gui/PnlWelcome.py:159
 msgid "Update available"
 msgstr "업데이트 사용 가능"
 
-#: photofilmstrip/gui/PnlWelcome.py:156
+#: photofilmstrip/gui/PnlWelcome.py:162
 msgid "The following changes has been made:"
 msgstr "다음과 같이 변경되었습니다:"
 
-#: photofilmstrip/gui/PnlWelcome.py:247
+#: photofilmstrip/gui/PnlWelcome.py:235
+#, python-brace-format
+msgid "{} images"
+msgstr "{} 이미지"
+
+#: photofilmstrip/gui/PnlWelcome.py:270
 msgid "Clear list"
 msgstr "목록 지우기"
 
-#: photofilmstrip/gui/PnlWelcome.py:250
+#: photofilmstrip/gui/PnlWelcome.py:274
 msgid "Removes all entries from this list. The project files are kept."
 msgstr "이 목록의 모든 항목을 제거합니다. 프로젝트 파일은 보존됩니다."
 
@@ -1069,12 +1074,12 @@ msgstr "이 목록의 모든 항목을 제거합니다. 프로젝트 파일은 �
 msgid "Loading project %s"
 msgstr "프로젝트 %s 불러오기"
 
-#: photofilmstrip/gui/WxProjectFile.py:75
+#: photofilmstrip/gui/WxProjectFile.py:76
 #, python-format
 msgid "Saving project %s"
 msgstr "프로젝트 %s 저장"
 
-#: photofilmstrip/gui/WxProjectFile.py:100
+#: photofilmstrip/gui/WxProjectFile.py:104
 #, python-format
 msgid ""
 "Some images does not exist in the folder '%s' anymore. If the files has "
@@ -1083,58 +1088,58 @@ msgstr ""
 "일부 이미지는 '%s' 폴더에 더 이상 존재하지 않습니다. 만약 파일이 이동되었다면 새 경로를 선택할 수 있습니다. 새 경로를 "
 "선택하시겠습니까?"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:64
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:82
 msgid "Info"
 msgstr "정보"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:73
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:102
 msgid "Elapsed time"
 msgstr "경과 시간"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:85
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:132
 msgid "Remaining time"
 msgstr "남은 시간"
 
-#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:203
+#: photofilmstrip/lib/jobimpl/DlgJobVisual.py:272
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: photofilmstrip/lib/jobimpl/PnlJobManager.py:50
+#: photofilmstrip/lib/jobimpl/PnlJobManager.py:65
 msgid "&Clear list"
 msgstr "목록 지우기(&C)"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:130
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:182
 msgid "Abort"
 msgstr "중단"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:136
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:190
 msgid "Remove from list"
 msgstr "목록에서 제거"
 
-#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:226
+#: photofilmstrip/lib/jobimpl/PnlJobVisual.py:283
 msgid "Abort selected process?"
 msgstr "선택된 과정을 중단하시겠습니까?"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:29
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:25
+#: photofilmstrip/lib/jobimpl/VisualJob.py:33
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:22
 msgid "Waiting..."
 msgstr "대기 중..."
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:68
-#: photofilmstrip/lib/jobimpl/VisualJob.py:85
-#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:60
+#: photofilmstrip/lib/jobimpl/VisualJob.py:73
+#: photofilmstrip/lib/jobimpl/VisualJob.py:90
+#: photofilmstrip/lib/jobimpl/VisualJobMixin.py:59
 msgid "Aborted"
 msgstr "중단됨"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:70
+#: photofilmstrip/lib/jobimpl/VisualJob.py:75
 msgid "Done"
 msgstr "완료"
 
-#: photofilmstrip/lib/jobimpl/VisualJob.py:79
+#: photofilmstrip/lib/jobimpl/VisualJob.py:84
 msgid "Aborting..."
 msgstr "중단 중..."
 
-#: photofilmstrip/ux/gnome.py:62 photofilmstrip/ux/uwp.py:66
+#: photofilmstrip/ux/gnome.py:65 photofilmstrip/ux/uwp.py:67
 msgid "Slideshow created!"
 msgstr "슬라이드 쇼 생성 완료!"
 

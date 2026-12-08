@@ -1,16 +1,17 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
 # Copyright (C) 2010 Jens Goepfert
 #
 
-import logging
 import io
+import logging
 
 from PIL import Image, ImageDraw
 
 from photofilmstrip.core.Picture import Picture
+
+LOGGER = logging.getLogger(__name__)
 
 
 def ImageToStream(pilImg, imgFormat="JPEG"):
@@ -21,7 +22,7 @@ def ImageToStream(pilImg, imgFormat="JPEG"):
 
 
 def ImageFromBuffer(size, buffr):
-    pilImg = Image.frombuffer("RGB", size, buffr, 'raw', "RGB", 0, 1)
+    pilImg = Image.frombuffer("RGB", size, buffr, "raw", "RGB", 0, 1)
     return pilImg
 
 
@@ -35,7 +36,7 @@ def RotateExif(pilImg):
     except AttributeError:
         pass
     except Exception as err:
-        logging.debug("PILBackend.RotateExif(): %s", err, exc_info=1)
+        LOGGER.debug("RotateExif(): %s", err, exc_info=1)
 
     if rotation == 2:
         # flip horizontal
@@ -69,11 +70,12 @@ def CropAndResize(pilImg, rect, size, draft=False):
         filtr = Image.Resampling.NEAREST
     else:
         filtr = Image.Resampling.BILINEAR
-    img = pilImg.transform(size,
-                           Image.Transform.AFFINE,
-                           [rect[2] / size[0], 0, rect[0],
-                            0, rect[3] / size[1], rect[1]],
-                           filtr)
+    img = pilImg.transform(
+        size,
+        Image.Transform.AFFINE,
+        [rect[2] / size[0], 0, rect[0], 0, rect[3] / size[1], rect[1]],
+        filtr,
+    )
     return img
 
 
@@ -102,7 +104,7 @@ def __CreateDummyImage(message):
 
     draw = ImageDraw.Draw(img)
     font = draw.getfont()
-    font.size = int(round(font.size * 1.4))
+    font.size = round(font.size * 1.4)
 
     blankCount = message.count(" ")
     for splitCount in range(blankCount):
@@ -120,16 +122,26 @@ def __CreateDummyImage(message):
         "\n".join(lines),
         fill=(0, 0, 0),
         spacing=0,
-        font_size=fontSize)
+        font_size=fontSize,
+    )
 
     sz = width // 2
-    draw.ellipse(((width - sz) // 2, (height - sz) // 2,
-                  (width + sz) // 2, (height + sz) // 2),
-                  fill=(255, 0, 0))
+    draw.ellipse(
+        ((width - sz) // 2, (height - sz) // 2, (width + sz) // 2, (height + sz) // 2),
+        fill=(255, 0, 0),
+    )
 
     sz = width // 7
-    draw.line((width // 2 - sz, height // 2 - sz, width // 2 + sz, height // 2 + sz), fill=(255, 255, 255), width=20)
-    draw.line((width // 2 + sz, height // 2 - sz, width // 2 - sz, height // 2 + sz), fill=(255, 255, 255), width=20)
+    draw.line(
+        (width // 2 - sz, height // 2 - sz, width // 2 + sz, height // 2 + sz),
+        fill=(255, 255, 255),
+        width=20,
+    )
+    draw.line(
+        (width // 2 + sz, height // 2 - sz, width // 2 - sz, height // 2 + sz),
+        fill=(255, 255, 255),
+        width=20,
+    )
 
     del draw
 
@@ -146,7 +158,7 @@ def __GetImage(picture):
         img = Image.open(picture.GetFilename())
         picture.SetDummy(False)
     except Exception as err:
-        logging.debug("PILBackend.GetImage(%s): %s", picture.GetFilename(), err, exc_info=1)
+        LOGGER.debug("GetImage(%s): %s", picture.GetFilename(), err, exc_info=1)
         img = __CreateDummyImage(str(err))
         picture.SetDummy(True)
     return img
@@ -198,7 +210,7 @@ def GetExifRotation(pilImg):
     except AttributeError:
         pass
     except Exception as err:
-        logging.debug("PILBackend.RotateExif(): %s", err, exc_info=1)
+        LOGGER.debug("RotateExif(): %s", err, exc_info=1)
 
     if rotation == 3:
         # rotate 180
@@ -238,21 +250,24 @@ def GetThumbnail(picture, width=None, height=None):
         thumbHeight = height
     elif width is not None:
         thumbWidth = width
-        thumbHeight = int(round(thumbWidth / aspect))
+        thumbHeight = round(thumbWidth / aspect)
     elif height is not None:
         thumbHeight = height
-        thumbWidth = int(round(thumbHeight * aspect))
+        thumbWidth = round(thumbHeight * aspect)
 
     # prescale image to speed up processing
-    img.thumbnail((max(thumbWidth, thumbHeight), max(thumbWidth, thumbHeight)), Image.Resampling.NEAREST)
+    img.thumbnail(
+        (max(thumbWidth, thumbHeight), max(thumbWidth, thumbHeight)),
+        Image.Resampling.NEAREST,
+    )
     img = __ProcessImage(img, picture)
 
     # make the real thumbnail
     img.thumbnail((thumbWidth, thumbHeight), Image.Resampling.NEAREST)
 
-#    newImg = Image.new("RGB", (thumbWidth, thumbHeight), 0)
-#    newImg.paste(img, (abs(thumbWidth - img.size[0]) / 2,
-#                       abs(thumbHeight - img.size[1]) / 2))
-#    img = newImg
+    # newImg = Image.new("RGB", (thumbWidth, thumbHeight), 0)
+    # newImg.paste(img, (abs(thumbWidth - img.size[0]) / 2,
+    #                   abs(thumbHeight - img.size[1]) / 2))
+    # img = newImg
 
     return img

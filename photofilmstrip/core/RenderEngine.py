@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # PhotoFilmStrip - Creates movies out of your pictures.
 #
@@ -7,14 +6,13 @@
 
 import os
 
-from photofilmstrip.core.tasks import TaskCropResize, TaskTrans, TaskSubtitle
+from photofilmstrip.core.exceptions import RenderException
 from photofilmstrip.core.Picture import Picture
 from photofilmstrip.core.PicturePattern import PicturePattern
-from photofilmstrip.core.exceptions import RenderException
+from photofilmstrip.core.tasks import TaskCropResize, TaskSubtitle, TaskTrans
 
 
 class RenderEngine:
-
     def __init__(self, profile, pics, draftMode):
         self._profile = profile
         self._pics = pics
@@ -31,7 +29,6 @@ class RenderEngine:
 
 
 class RenderEngineSlideshow(RenderEngine):
-
     def __init__(self, profile, pics, draftMode, totalLength, loop=False):
         RenderEngine.__init__(self, profile, pics, draftMode)
         self.__targetLengthSecs = totalLength
@@ -58,31 +55,32 @@ class RenderEngineSlideshow(RenderEngine):
         returns the number of pictures
         """
         fr = self._profile.GetFrameRate().AsFloat()
-        return int(round(pic.GetDuration() * \
-                         fr * \
-                         self.__picCountFactor))
+        return round(pic.GetDuration() * fr * self.__picCountFactor)
 
     def __GetTransCount(self, pic):
         """
         returns the number of pictures needed for the transition
         """
         fr = self._profile.GetFrameRate().AsFloat()
-        return int(round(pic.GetTransitionDuration() * \
-                         fr * \
-                         self.__picCountFactor))
+        return round(pic.GetTransitionDuration() * fr * self.__picCountFactor)
 
-    def __TransAndFinal(self, infoText, trans,
-                        picFrom, picTo,
-                        pathRectsFrom, pathRectsTo):
+    def __TransAndFinal(
+        self, infoText, trans, picFrom, picTo, pathRectsFrom, pathRectsTo
+    ):
         if len(pathRectsFrom) != len(pathRectsTo):
             raise RuntimeError()
 
         count = len(pathRectsFrom)
         for idx in range(count):
-            task = TaskTrans(trans, idx / count,
-                             picFrom.Copy(), pathRectsFrom[idx],
-                             picTo.Copy(), pathRectsTo[idx],
-                             self._profile.GetResolution())
+            task = TaskTrans(
+                trans,
+                idx / count,
+                picFrom.Copy(),
+                pathRectsFrom[idx],
+                picTo.Copy(),
+                pathRectsTo[idx],
+                self._profile.GetResolution(),
+            )
             task.SetInfo(infoText)
             task.SetDraft(self._draftMode)
             self._tasks.append(task)
@@ -125,10 +123,14 @@ class RenderEngineSlideshow(RenderEngine):
                 if transCountBefore > 0:
                     phase2a = pathRectsBefore[-transCountBefore:]
                     phase2b = pathRects[:transCountBefore]
-                    self.__TransAndFinal(infoText,
-                                         pics[idxPic - 1].GetTransition(),
-                                         picBefore, pic,
-                                         phase2a, phase2b)
+                    self.__TransAndFinal(
+                        infoText,
+                        pics[idxPic - 1].GetTransition(),
+                        picBefore,
+                        pic,
+                        phase2a,
+                        phase2b,
+                    )
 
             infoText = _("processing image %d/%d") % (idxPic + 1, len(pics))
 
@@ -140,8 +142,7 @@ class RenderEngineSlideshow(RenderEngine):
                 _pathRects = pathRects[transCountBefore:]
 
             for rect in _pathRects:
-                task = TaskCropResize(pic.Copy(), rect,
-                                      self._profile.GetResolution())
+                task = TaskCropResize(pic.Copy(), rect, self._profile.GetResolution())
                 task.SetInfo(infoText)
                 task.SetDraft(self._draftMode)
                 self._tasks.append(task)
@@ -152,15 +153,17 @@ class RenderEngineSlideshow(RenderEngine):
 
         if self.__loop and transCountBefore > 0:
             # Continue the first image's original movement across the loop boundary.
-            self.__TransAndFinal(_("processing loop transition"),
-                                 picBefore.GetTransition(),
-                                 picBefore, pics[0],
-                                 pathRectsBefore[-transCountBefore:],
-                                 pathRectsFirst[:transCountBefore])
+            self.__TransAndFinal(
+                _("processing loop transition"),
+                picBefore.GetTransition(),
+                picBefore,
+                pics[0],
+                pathRectsBefore[-transCountBefore:],
+                pathRectsFirst[:transCountBefore],
+            )
 
 
 class RenderEngineTimelapse(RenderEngine):
-
     def _PrepareTasks(self, pics):
         picBefore = None
 
@@ -172,9 +175,10 @@ class RenderEngineTimelapse(RenderEngine):
             picPattern = PicturePattern.Create(pic.GetFilename())
             if not picPattern.IsOk():
                 raise RenderException(
-                    ("Filename '%s' does not match a number pattern "
-                     "which is necessary for a time lapse "
-                     "slide show!") % pic.GetFilename())
+                    f"Filename '{pic.GetFilename()}' does not match a number pattern "
+                    "which is necessary for a time lapse "
+                    "slide show!"
+                )
 
             picNum = picPattern.num
             picDur = int(pic.GetDuration())
@@ -190,8 +194,8 @@ class RenderEngineTimelapse(RenderEngine):
             picCount = nextPicPattern.num - picNum
             if picCount < 0:
                 raise RenderException(
-                    ("The picture counter is not "
-                     "increasing: %s") % nextPic.GetFilename())
+                    f"The picture counter is not increasing: {nextPic.GetFilename()}"
+                )
 
             if idxPic + 1 == len(pics) - 1:
                 # next pic is the last one so incluse the last pic
@@ -205,26 +209,35 @@ class RenderEngineTimelapse(RenderEngine):
                 picCopy = pic.Copy()
                 picCopy._filename = os.path.join(
                     picDir,
-                    "{0}{1}{2}".format(picPattern.prefix,
-                                       ("%%0%dd" % picPattern.digits) % picNum,
-                                       picPattern.postfix))
+                    f"{picPattern.prefix}{picNum:0{picPattern.digits}d}{picPattern.postfix}",
+                )
 
                 if transDur > 0 and picBefore:
                     for idxTrans in range(transDur):
-                        task = TaskTrans(pic.GetTransition(), (idxTrans + 1) / (transDur + 1),
-                                         picBefore.Copy(), pathRects[idxRect],
-                                         picCopy.Copy(), pathRects[idxRect],
-                                         self._profile.GetResolution())
-                        task.SetInfo(_("processing transition %d/%d") % (picNum, idxTrans + 1))
+                        task = TaskTrans(
+                            pic.GetTransition(),
+                            (idxTrans + 1) / (transDur + 1),
+                            picBefore.Copy(),
+                            pathRects[idxRect],
+                            picCopy.Copy(),
+                            pathRects[idxRect],
+                            self._profile.GetResolution(),
+                        )
+                        task.SetInfo(
+                            _("processing transition %d/%d") % (picNum, idxTrans + 1)
+                        )
                         task.SetDraft(self._draftMode)
                         self._tasks.append(task)
                         idxRect += 1
 
                 if idxRect < len(pathRects):
-                    for __ in range(picDur):
-                        task = TaskCropResize(picCopy.Copy(), pathRects[idxRect],
-                                              self._profile.GetResolution())
-                        task.SetInfo(_("processing image %d/%d") % (picNum, __ + 1))
+                    for n in range(picDur):
+                        task = TaskCropResize(
+                            picCopy.Copy(),
+                            pathRects[idxRect],
+                            self._profile.GetResolution(),
+                        )
+                        task.SetInfo(_("processing image %d/%d") % (picNum, n + 1))
                         task.SetDraft(self._draftMode)
                         self._tasks.append(task)
                         idxRect += 1
@@ -237,7 +250,6 @@ class RenderEngineTimelapse(RenderEngine):
 
 
 class ComputePath:
-
     def __init__(self, pic, picCount):
         px1, py1 = pic.GetStartRect()[:2]
         w1, h1 = pic.GetStartRect()[2:]
@@ -269,10 +281,7 @@ class ComputePath:
             width = mW.Get(step)
             height = mH.Get(step)
 
-            rect = (px - width / 2.0,
-                    py - height / 2.0,
-                    width,
-                    height)
+            rect = (px - width / 2.0, py - height / 2.0, width, height)
 
             pathRects.append(rect)
         self.pathRects = pathRects
@@ -282,7 +291,6 @@ class ComputePath:
 
 
 class LinearMovement:
-
     def __init__(self, s, t, s0):
         self._s = float(s)
         self._t = float(t)
@@ -300,7 +308,6 @@ class LinearMovement:
 
 
 class AccelMovement:
-
     def __init__(self, s, t, s0):
         self._s = float(s)
         self._t = float(t)
@@ -313,17 +320,16 @@ class AccelMovement:
         # RB 3: f''(t/2) = 0 --> b = -3 * a * t
         # RB 4: f(t) = s --> a = (s - b*t^2) / t^3
 
-        self._a = -2.0 * self._s / (self._t ** 3)
+        self._a = -2.0 * self._s / (self._t**3)
         self._b = -3 * self._a * (self._t / 2.0)
         self._c = 0
         self._d = float(s0)
 
     def Get(self, t):
-        return self._a * t ** 3 + self._b * t ** 2 + self._c * t + self._d
+        return self._a * t**3 + self._b * t**2 + self._c * t + self._d
 
 
 class DelayedMovement(AccelMovement):
-
     def __init__(self, s, t, s0):
         AccelMovement.__init__(self, s, t / 2, s0)
         self._t4th = t / 4
